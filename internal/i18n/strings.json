@@ -77,7 +77,6 @@
   "sched.lunch_in_m": "Almuerzo en {m} min",
   "sched.work_ends": "Fin laboral en {h}h {m}m",
   "sched.work_ends_m": "Fin laboral en {m} min",
-  "app.already_running": "OpenAlive ya está en ejecución.",
   "engine.sim_unavailable": "Simulado (backend no disponible)",
   "engine.key_action": "+ tecla [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}"
@@ -160,7 +159,6 @@
   "sched.lunch_in_m": "Lunch in {m} min",
   "sched.work_ends": "Work ends in {h}h {m}m",
   "sched.work_ends_m": "Work ends in {m} min",
-  "app.already_running": "OpenAlive is already running.",
   "engine.sim_unavailable": "Simulated (input backend unavailable)",
   "engine.key_action": "+ key [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}"
@@ -243,7 +241,6 @@
   "sched.lunch_in_m": "Almoço em {m} min",
   "sched.work_ends": "Trabalho termina em {h}h {m}m",
   "sched.work_ends_m": "Trabalho termina em {m} min",
-  "app.already_running": "OpenAlive já está em execução.",
   "engine.sim_unavailable": "Simulado (backend indisponível)",
   "engine.key_action": "+ tecla [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}"
@@ -326,7 +323,6 @@
   "sched.lunch_in_m": "Déjeuner dans {m} min",
   "sched.work_ends": "Fin du travail dans {h}h {m}m",
   "sched.work_ends_m": "Fin du travail dans {m} min",
-  "app.already_running": "OpenAlive est déjà en cours d'exécution.",
   "engine.sim_unavailable": "Simulé (backend d'entrée indisponible)",
   "engine.key_action": "+ touche [{key}]",
   "engine.mouse_action": "Souris ±{px}px{extra}"
@@ -409,7 +405,6 @@
   "sched.lunch_in_m": "{m}分後に昼休み",
   "sched.work_ends": "{h}時間{m}分後に勤務終了",
   "sched.work_ends_m": "{m}分後に勤務終了",
-  "app.already_running": "OpenAlive はすでに実行中です。",
   "engine.sim_unavailable": "シミュレート (入力バックエンド利用不可)",
   "engine.key_action": "+ キー [{key}]",
   "engine.mouse_action": "マウス ±{px}px{extra}"
@@ -492,7 +487,6 @@
   "sched.lunch_in_m": "{m}分钟后午休",
   "sched.work_ends": "{h}小时{m}分钟后结束工作",
   "sched.work_ends_m": "{m}分钟后结束工作",
-  "app.already_running": "OpenAlive 已在运行。",
   "engine.sim_unavailable": "模拟 (输入后端不可用)",
   "engine.key_action": "+ 键 [{key}]",
   "engine.mouse_action": "鼠标 ±{px}px{extra}"
@@ -575,7 +569,6 @@
   "sched.lunch_in_m": "{m}분 후 점심",
   "sched.work_ends": "{h}시간 {m}분 후 근무 종료",
   "sched.work_ends_m": "{m}분 후 근무 종료",
-  "app.already_running": "OpenAlive가 이미 실행 중입니다.",
   "engine.sim_unavailable": "시뮬레이션 (입력 백엔드 사용 불가)",
   "engine.key_action": "+ 키 [{key}]",
   "engine.mouse_action": "마우스 ±{px}px{extra}"
@@ -658,7 +651,6 @@
   "sched.lunch_in_m": "Déjene nan {m} min",
   "sched.work_ends": "Travay fini nan {h}h {m}m",
   "sched.work_ends_m": "Travay fini nan {m} min",
-  "app.already_running": "OpenAlive deja ap kouri.",
   "engine.sim_unavailable": "Simile (backend pa disponib)",
   "engine.key_action": "+ tach [{key}]",
   "engine.mouse_action": "Sourit ±{px}px{extra}"

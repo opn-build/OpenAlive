@@ -10,6 +10,7 @@ import (
 	"runtime/debug"
 
 	"github.com/tailscale/walk"
+	"github.com/tailscale/win"
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
@@ -33,7 +34,7 @@ func main() {
 	debug.SetGCPercent(20)
 
 	if alreadyRunning() {
-		messageBox("OpenAlive", i18n.T("app.already_running"))
+		signalRunningInstance()
 		return
 	}
 
@@ -61,7 +62,7 @@ func (a *App) run() {
 		return
 	}
 
-	win, err := ui.New(ui.Deps{
+	mainWin, err := ui.New(ui.Deps{
 		Cfg:          a.cfg,
 		Sched:        a.sched,
 		OnToggle:     a.toggleActive,
@@ -75,7 +76,8 @@ func (a *App) run() {
 		messageBox("OpenAlive", err.Error())
 		return
 	}
-	a.win = win
+	a.win = mainWin
+	walk.App().AddGlobalPreTranslateHandler(showRequestHandler{show: a.showWindow})
 
 	a.tray, err = tray.New(a.showWindow, a.toggleFromTray, a.quit)
 	if err != nil {
@@ -91,8 +93,8 @@ func (a *App) run() {
 	// decoding); return that transient memory to the OS before settling in.
 	go debug.FreeOSMemory()
 
-	win.Show() // first launch shows the window (mirrors the Python app)
-	win.Run()  // blocks on walk's message loop until Exit
+	mainWin.Show() // first launch shows the window (mirrors the Python app)
+	mainWin.Run()  // blocks on walk's message loop until Exit
 }
 
 // ── Callbacks ────────────────────────────────────────────────────────────────
@@ -204,6 +206,37 @@ func (a *App) setAutostart(enabled bool) error {
 }
 
 // ── Single instance ──────────────────────────────────────────────────────────
+
+// showWindowMsg is broadcast by a second launch to ask the running instance to
+// bring its window to the front.
+var showWindowMsg = func() uint32 {
+	name, _ := windows.UTF16PtrFromString("OpenAlive.ShowWindow.v1")
+	return win.RegisterWindowMessage(name)
+}()
+
+var procAllowSetForegroundWindow = windows.NewLazySystemDLL("user32.dll").NewProc("AllowSetForegroundWindow")
+
+// signalRunningInstance asks the running instance to show itself. The new
+// process was started by the user, so it holds foreground rights and passes
+// them on (ASFW_ANY) so the running instance may activate its window.
+func signalRunningInstance() {
+	const asfwAny = ^uintptr(0)
+	_, _, _ = procAllowSetForegroundWindow.Call(asfwAny)
+	win.PostMessage(win.HWND_BROADCAST, showWindowMsg, 0, 0)
+}
+
+// showRequestHandler reacts to showWindowMsg in walk's main message loop. The
+// broadcast reaches every top-level window, hidden ones included, so the
+// window may be asked more than once; Show is idempotent.
+type showRequestHandler struct{ show func() }
+
+func (h showRequestHandler) OnPreTranslate(msg *win.MSG) bool {
+	if msg.Message != showWindowMsg {
+		return false
+	}
+	h.show()
+	return true
+}
 
 func alreadyRunning() bool {
 	name, _ := windows.UTF16PtrFromString("OpenAliveSingleInstance_v1")
