@@ -12,15 +12,6 @@ import (
 	"image/png"
 )
 
-//go:embed icon_app.png
-var appIconPNG []byte
-
-// AppIcon returns the application's heartbeat icon (used for the window title bar).
-func AppIcon() image.Image {
-	img, _ := png.Decode(bytes.NewReader(appIconPNG))
-	return img
-}
-
 //go:embed paypal_donate.png
 var paypalPNG []byte
 

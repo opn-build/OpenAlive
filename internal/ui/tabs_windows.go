@@ -67,7 +67,7 @@ func (w *Window) statusPage() TabPage {
 		Title:    i18n.T("tab.status"),
 		Layout:   VBox{},
 		Children: []Widget{
-			CustomWidget{AssignTo: &w.statusBadge, MinSize: Size{Height: 66}, MaxSize: Size{Height: 66}, Paint: w.paintBadge},
+			CustomWidget{AssignTo: &w.statusBadge, MinSize: Size{Height: 66}, MaxSize: Size{Height: 66}, Paint: w.paintBadge, PaintMode: PaintBuffered},
 			Composite{Layout: HBox{MarginsZero: true}, Children: []Widget{
 				HSpacer{},
 				Label{AssignTo: &w.nextEventLbl, Text: ""},
@@ -79,7 +79,7 @@ func (w *Window) statusPage() TabPage {
 				HSpacer{},
 			}},
 			VSpacer{},
-			CustomWidget{AssignTo: &w.logWidget, MinSize: Size{Height: 90}, MaxSize: Size{Height: 90}, Paint: w.paintLog},
+			CustomWidget{AssignTo: &w.logWidget, MinSize: Size{Height: 90}, MaxSize: Size{Height: 90}, Paint: w.paintLog, PaintMode: PaintBuffered},
 		},
 	}
 }

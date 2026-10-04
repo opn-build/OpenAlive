@@ -56,7 +56,9 @@ func New(onShow, onToggle, onExit func()) (*Tray, error) {
 	_ = acts.Add(t.exitA)
 
 	// Left click restores the window (the menu's default action in Python).
-	ni.MouseDown().Attach(func(_, _ int, button walk.MouseButton) {
+	// walk publishes MouseUp(LeftButton) for NIN_SELECT and NIN_KEYSELECT, so
+	// this also works from the keyboard (Win+B, arrows, Enter).
+	ni.MouseUp().Attach(func(_, _ int, button walk.MouseButton) {
 		if button == walk.LeftButton {
 			onShow()
 		}

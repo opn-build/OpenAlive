@@ -6,6 +6,7 @@
 package ui
 
 import (
+	"context"
 	"fmt"
 	"os/exec"
 	"time"
@@ -21,6 +22,9 @@ import (
 )
 
 const paypalURL = "https://paypal.me/fcapuz"
+
+// idiApplication is the resource ID goversioninfo assigns to the app icon.
+const idiApplication = 32512
 
 var keyOptions = []string{"shift", "ctrl", "alt", "f13", "f14", "f15", "f16", "scrolllock", "numlock", "capslock"}
 
@@ -48,7 +52,6 @@ type Window struct {
 	mw        *walk.MainWindow
 	deps      Deps
 	allowExit bool
-	done      chan struct{}
 
 	retranslators []func()
 
@@ -74,13 +77,13 @@ type Window struct {
 	logHlBrush         *walk.SolidColorBrush
 
 	// terminal log widget (3 lines: prev / current / next)
-	logWidget      *walk.CustomWidget
-	logPrev        string
-	logCurrent     string
-	logNext        string
-	logNextLine    string     // "→ " + logNext, pre-built in UpdateStatus
-	logFont        *walk.Font // Consolas 9
-	logHeaderFont  *walk.Font // Segoe UI 8
+	logWidget     *walk.CustomWidget
+	logPrev       string
+	logCurrent    string
+	logNext       string
+	logNextLine   string     // "→ " + logNext, pre-built in UpdateStatus
+	logFont       *walk.Font // Consolas 9
+	logHeaderFont *walk.Font // Segoe UI 8
 
 	// schedule tab
 	schedEnable *walk.CheckBox
@@ -103,8 +106,8 @@ type Window struct {
 	setMsg      *walk.Label
 
 	// schedule tab — groups tracked for enable/disable
-	workHoursGroup    *walk.GroupBox
-	lunchSectionGroup *walk.GroupBox
+	workHoursGroup     *walk.GroupBox
+	lunchSectionGroup  *walk.GroupBox
 	lunchTimeComposite *walk.Composite
 
 	// support tab
@@ -114,7 +117,7 @@ type Window struct {
 
 // New builds and creates the main window (initially hidden).
 func New(deps Deps) (*Window, error) {
-	w := &Window{deps: deps, done: make(chan struct{})}
+	w := &Window{deps: deps}
 
 	if img := icons.PaypalDonate(); img != nil {
 		if bmp, err := walk.NewBitmapFromImage(img); err == nil {
@@ -123,10 +126,12 @@ func New(deps Deps) (*Window, error) {
 	}
 
 	if err := (MainWindow{
-		AssignTo: &w.mw,
-		Title:    "OpenAlive " + version(),
-		Size:     Size{Width: 440, Height: 320},
-		Layout:   VBox{},
+		AssignTo:        &w.mw,
+		Title:           "OpenAlive " + version(),
+		Size:            Size{Width: 440, Height: 320},
+		Layout:          VBox{},
+		DisableMaximize: true, // fixed-size window: no use for maximize or resizing
+		DisableResizing: true,
 		Children: []Widget{
 			TabWidget{
 				AssignTo:              &w.tabWidget,
@@ -143,12 +148,9 @@ func New(deps Deps) (*Window, error) {
 		return nil, err
 	}
 
-	// Remove the maximize button; the fixed-size window has no use for it.
-	hwnd := w.mw.Handle()
-	style := win.GetWindowLong(hwnd, win.GWL_STYLE)
-	win.SetWindowLong(hwnd, win.GWL_STYLE, style&^win.WS_MAXIMIZEBOX)
-
-	if ic, err := walk.NewIconFromImage(icons.AppIcon()); err == nil {
+	// The title-bar icon comes straight from the exe's resources (goversioninfo
+	// embeds icon.ico as IDI_APPLICATION), so no PNG is embedded or decoded.
+	if ic, err := walk.NewIconFromResourceId(idiApplication); err == nil {
 		w.windowIcon = ic
 		_ = w.mw.SetIcon(ic)
 	}
@@ -240,12 +242,7 @@ func (w *Window) Exit() {
 		w.windowIcon.Dispose()
 	}
 	w.allowExit = true
-	select {
-	case <-w.done:
-	default:
-		close(w.done)
-	}
-	walk.App().Exit(0)
+	walk.App().Exit(0) // cancels walk.App().Context(), stopping the refresh loop
 }
 
 // SafeUpdate marshals fn onto the GUI thread (mirror of Tk after(0, fn)).
@@ -321,19 +318,55 @@ func (w *Window) onTabChanged() {
 	// Revert to the dirty tab so the dialog shows in its context.
 	w.setIndexGuarded(prev)
 
-	title := i18n.T("dialog.unsaved_title")
-	msg := i18n.T("dialog.unsaved_msg", "tab", tabTitle(prev))
-	if walk.MsgBox(w.mw, title, msg, walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == win.IDYES {
+	switch w.askUnsaved(prev) {
+	case unsavedSave:
 		if !w.saveAt(prev) {
 			return // validation failed -> stay on the dirty tab
 		}
-	} else {
-		w.loadValues() // discard edits
+	case unsavedDiscard:
+		w.loadValues()
+	default:
+		return // canceled -> stay on the dirty tab, edits kept
 	}
 
 	w.prevTabIndex = newIdx
 	w.setIndexGuarded(newIdx)
 	w.clearTabMsgs()
+}
+
+type unsavedChoice int
+
+const (
+	unsavedCancel unsavedChoice = iota
+	unsavedSave
+	unsavedDiscard
+)
+
+// askUnsaved asks what to do with the dirty tab's edits using a TaskDialog with
+// explicit Save / Discard buttons (plus Cancel / Esc to stay on the tab).
+func (w *Window) askUnsaved(tab int) unsavedChoice {
+	choice := unsavedCancel
+	opts := walk.TaskDialogOpts{
+		Owner:         w.mw,
+		Title:         "OpenAlive",
+		IconSystem:    walk.TaskDialogSystemIconWarning,
+		Instruction:   i18n.T("dialog.unsaved_title"),
+		Content:       i18n.T("dialog.unsaved_msg", "tab", tabTitle(tab)),
+		CommonButtons: win.TDCBF_CANCEL_BUTTON,
+		CustomButtons: []walk.TaskDialogCustomButton{
+			{MainText: i18n.T("dialog.save"), Default: true},
+			{MainText: i18n.T("dialog.discard")},
+		},
+		DefaultButton: walk.TaskDialogDefaultButtonCustom,
+	}
+	// Returning false from a Clicked handler closes the dialog.
+	opts.CustomButtons[0].Clicked().Attach(func() bool { choice = unsavedSave; return false })
+	opts.CustomButtons[1].Clicked().Attach(func() bool { choice = unsavedDiscard; return false })
+
+	if res, err := walk.NewTaskDialog().Show(opts); err != nil || res.Canceled {
+		return unsavedCancel
+	}
+	return choice
 }
 
 func (w *Window) setIndexGuarded(i int) {
@@ -374,14 +407,15 @@ func tabTitle(idx int) string {
 
 // ── Periodic refresh ─────────────────────────────────────────────────────────
 
-
+// startRefreshLoop runs under walk.App().Go so walk waits for it on exit; it
+// stops when the app context is canceled by walk.App().Exit.
 func (w *Window) startRefreshLoop() {
-	go func() {
+	walk.App().Go(func(ctx context.Context) {
 		t := time.NewTicker(10 * time.Second)
 		defer t.Stop()
 		for {
 			select {
-			case <-w.done:
+			case <-ctx.Done():
 				return
 			case <-t.C:
 				// Skip the refresh (and its paint/alloc work) while hidden in
@@ -393,7 +427,7 @@ func (w *Window) startRefreshLoop() {
 				})
 			}
 		}
-	}()
+	})
 }
 
 func (w *Window) refresh() {
