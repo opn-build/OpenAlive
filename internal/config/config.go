@@ -34,6 +34,24 @@ type Config struct {
 	TrayHintShown        bool   `json:"tray_hint_shown"`
 }
 
+// KeyOptions lists, in display order, the keys the keystroke simulation may
+// tap. Toggle keys (Caps/Num/Scroll Lock) are excluded because each tap flips
+// keyboard state, and Alt because a lone tap focuses the active app's menu bar.
+var KeyOptions = []string{"shift", "ctrl", "f13", "f14", "f15", "f16"}
+
+// fallbackKey replaces a saved key that is no longer offered: F15 exists on
+// almost no physical keyboard, so tapping it has no visible side effect.
+const fallbackKey = "f15"
+
+func supportedKey(k string) bool {
+	for _, o := range KeyOptions {
+		if o == k {
+			return true
+		}
+	}
+	return false
+}
+
 // Defaults returns the baseline config, mirroring config/defaults.py.
 func Defaults() Config {
 	return Config{
@@ -45,7 +63,7 @@ func Defaults() Config {
 		MouseMovePixels:      25,
 		MouseIntervalSeconds: 30,
 		KeystrokeEnabled:     false,
-		KeystrokeKey:         "shift",
+		KeystrokeKey:         fallbackKey,
 		MinimizeOnClose:      true,
 		StartActive:          false,
 		StartWithWindows:     false,
@@ -81,6 +99,9 @@ func Load(path string) *Store {
 		// Unmarshal over the defaults: keys present in the file override,
 		// absent keys keep their default value.
 		_ = json.Unmarshal(b, &data)
+	}
+	if !supportedKey(data.KeystrokeKey) {
+		data.KeystrokeKey = fallbackKey
 	}
 	return &Store{path: path, data: data}
 }

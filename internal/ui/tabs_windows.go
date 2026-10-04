@@ -172,7 +172,7 @@ func (w *Window) settingsPage() TabPage {
 			w.groupTr("settings.keyboard", HBox{},
 				w.checkTr(&w.keyEnable, "settings.key_toggle", func() { w.syncKeyEnabled() }),
 				w.labelTr("settings.key_label"),
-				ComboBox{AssignTo: &w.keyCombo, Model: keyOptions},
+				ComboBox{AssignTo: &w.keyCombo, Model: config.KeyOptions},
 			),
 			w.groupTr("settings.language", Grid{Columns: 2},
 				w.labelTr("settings.lang_label"), ComboBox{AssignTo: &w.langCombo, Model: langLabels},
@@ -267,7 +267,7 @@ func (w *Window) loadValues() {
 	_ = w.pixels.SetValue(float64(c.MouseMovePixels))
 	_ = w.interval.SetValue(float64(c.MouseIntervalSeconds))
 	w.keyEnable.SetChecked(c.KeystrokeEnabled)
-	_ = w.keyCombo.SetCurrentIndex(indexOf(keyOptions, c.KeystrokeKey, 0))
+	_ = w.keyCombo.SetCurrentIndex(indexOf(config.KeyOptions, c.KeystrokeKey, 0))
 
 	saved := c.Language
 	if saved == "" {
@@ -361,7 +361,7 @@ func (w *Window) saveSettings() bool {
 		return false
 	}
 	keyIdx := w.keyCombo.CurrentIndex()
-	if keyIdx < 0 || keyIdx >= len(keyOptions) {
+	if keyIdx < 0 || keyIdx >= len(config.KeyOptions) {
 		w.showSetMsg(i18n.T("settings.err_invalid_key"), false)
 		return false
 	}
@@ -377,7 +377,7 @@ func (w *Window) saveSettings() bool {
 		c.MouseMovePixels = px
 		c.MouseIntervalSeconds = iv
 		c.KeystrokeEnabled = w.keyEnable.Checked()
-		c.KeystrokeKey = keyOptions[keyIdx]
+		c.KeystrokeKey = config.KeyOptions[keyIdx]
 		c.MinimizeOnClose = w.minimize.Checked()
 		c.StartWithWindows = w.autostart.Checked()
 		c.StartActive = w.startActive.Checked()
@@ -413,7 +413,7 @@ func (w *Window) settingsDirty() bool {
 		w.startActive.Checked() != c.StartActive {
 		return true
 	}
-	if i := w.keyCombo.CurrentIndex(); i >= 0 && i < len(keyOptions) && keyOptions[i] != c.KeystrokeKey {
+	if i := w.keyCombo.CurrentIndex(); i >= 0 && i < len(config.KeyOptions) && config.KeyOptions[i] != c.KeystrokeKey {
 		return true
 	}
 	// Language: compare the selected code against the saved one (empty == not set).

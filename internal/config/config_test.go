@@ -67,3 +67,42 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 		t.Fatalf("round-trip mismatch: %+v", got)
 	}
 }
+
+// Toggle keys (Caps/Num/Scroll Lock) flip keyboard state on every tap and Alt
+// focuses the active app's menu bar, so they are no longer offered; configs
+// saved with them (or any unknown key) migrate to f15.
+func TestLoadMigratesUnsupportedKeyToF15(t *testing.T) {
+	for _, key := range []string{"capslock", "numlock", "scrolllock", "alt", "bogus"} {
+		path := filepath.Join(t.TempDir(), "config.json")
+		if err := os.WriteFile(path, []byte(`{"keystroke_key": "`+key+`"}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if got := Load(path).Snapshot().KeystrokeKey; got != "f15" {
+			t.Errorf("key %q loaded as %q, want f15", key, got)
+		}
+	}
+}
+
+func TestLoadKeepsSupportedKey(t *testing.T) {
+	for _, key := range KeyOptions {
+		path := filepath.Join(t.TempDir(), "config.json")
+		if err := os.WriteFile(path, []byte(`{"keystroke_key": "`+key+`"}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if got := Load(path).Snapshot().KeystrokeKey; got != key {
+			t.Errorf("key %q loaded as %q", key, got)
+		}
+	}
+}
+
+func TestKeyOptionsExcludeToggleAndAlt(t *testing.T) {
+	for _, k := range KeyOptions {
+		switch k {
+		case "capslock", "numlock", "scrolllock", "alt":
+			t.Errorf("KeyOptions must not offer %q", k)
+		}
+	}
+	if Defaults().KeystrokeKey != "f15" {
+		t.Errorf("default key = %q, want f15", Defaults().KeystrokeKey)
+	}
+}

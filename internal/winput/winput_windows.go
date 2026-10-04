@@ -21,12 +21,11 @@ const (
 	keyeventfKeyUp  = 0x0002
 )
 
-// VKCodes maps the keystroke options exposed in Settings to virtual-key codes.
-// Mirror of VK_CODES in core/win_input.py.
+// VKCodes maps the keystroke options exposed in Settings (config.KeyOptions)
+// to virtual-key codes.
 var VKCodes = map[string]uint16{
-	"shift": 0x10, "ctrl": 0x11, "alt": 0x12,
+	"shift": 0x10, "ctrl": 0x11,
 	"f13": 0x7C, "f14": 0x7D, "f15": 0x7E, "f16": 0x7F,
-	"scrolllock": 0x91, "numlock": 0x90, "capslock": 0x14,
 }
 
 // INPUT structs laid out to match the Win32 ABI on amd64. Both variants are the

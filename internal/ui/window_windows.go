@@ -26,8 +26,6 @@ const paypalURL = "https://paypal.me/fcapuz"
 // idiApplication is the resource ID goversioninfo assigns to the app icon.
 const idiApplication = 32512
 
-var keyOptions = []string{"shift", "ctrl", "alt", "f13", "f14", "f15", "f16", "scrolllock", "numlock", "capslock"}
-
 type langOption struct{ label, code string }
 
 var langOptions = []langOption{
