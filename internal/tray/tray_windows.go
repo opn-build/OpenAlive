@@ -6,7 +6,7 @@
 package tray
 
 import (
-	"github.com/lxn/walk"
+	"github.com/tailscale/walk"
 
 	"openalive/internal/i18n"
 	"openalive/internal/icons"
@@ -20,9 +20,10 @@ type Tray struct {
 	showA, toggleA, exitA *walk.Action
 }
 
-// New creates the tray icon attached to form. Callbacks fire on the GUI thread.
-func New(form walk.Form, onShow, onToggle, onExit func()) (*Tray, error) {
-	ni, err := walk.NewNotifyIcon(form)
+// New creates the tray icon. walk gives it its own hidden window, so it does not
+// depend on the main window's lifetime. Callbacks fire on the GUI thread.
+func New(onShow, onToggle, onExit func()) (*Tray, error) {
+	ni, err := walk.NewNotifyIcon()
 	if err != nil {
 		return nil, err
 	}

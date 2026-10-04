@@ -9,6 +9,7 @@ import (
 	"os"
 	"runtime/debug"
 
+	"github.com/tailscale/walk"
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
@@ -54,6 +55,12 @@ type App struct {
 }
 
 func (a *App) run() {
+	// walk must be initialised on the UI thread before any window is created.
+	if _, err := walk.InitApp(); err != nil {
+		messageBox("OpenAlive", err.Error())
+		return
+	}
+
 	win, err := ui.New(ui.Deps{
 		Cfg:          a.cfg,
 		Sched:        a.sched,
@@ -70,7 +77,7 @@ func (a *App) run() {
 	}
 	a.win = win
 
-	a.tray, err = tray.New(win.Form(), a.showWindow, a.toggleFromTray, a.quit)
+	a.tray, err = tray.New(a.showWindow, a.toggleFromTray, a.quit)
 	if err != nil {
 		messageBox("OpenAlive", err.Error())
 		return

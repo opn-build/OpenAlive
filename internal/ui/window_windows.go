@@ -10,9 +10,9 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/lxn/walk"
-	. "github.com/lxn/walk/declarative"
-	"github.com/lxn/win"
+	"github.com/tailscale/walk"
+	. "github.com/tailscale/walk/declarative"
+	"github.com/tailscale/win"
 
 	"openalive/internal/config"
 	"openalive/internal/i18n"
@@ -205,7 +205,7 @@ func SetVersion(v string) {
 // Run shows nothing by itself; it enters walk's message loop. The window starts
 // hidden (lives in the tray) unless Show is called first.
 func (w *Window) Run() int {
-	return w.mw.Run()
+	return walk.App().Run()
 }
 
 // Show restores and focuses the window (also un-minimizes if needed).
@@ -587,6 +587,3 @@ func (w *Window) Retranslate() {
 func openURL(url string) {
 	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
 }
-
-// Form returns the underlying walk form (used to attach the tray icon).
-func (w *Window) Form() walk.Form { return w.mw }
