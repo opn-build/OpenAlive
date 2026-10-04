@@ -79,7 +79,9 @@
   "sched.work_ends_m": "Fin laboral en {m} min",
   "engine.sim_unavailable": "Simulado (backend no disponible)",
   "engine.key_action": "+ tecla [{key}]",
-  "engine.mouse_action": "Mouse ±{px}px{extra}"
+  "engine.mouse_action": "Mouse ±{px}px{extra}",
+  "engine.paused_locked": "Sesión bloqueada: en pausa hasta desbloquear",
+  "engine.input_failed": "Error al simular input: {err}"
  },
  "en": {
   "tab.status": "Status",
@@ -161,7 +163,9 @@
   "sched.work_ends_m": "Work ends in {m} min",
   "engine.sim_unavailable": "Simulated (input backend unavailable)",
   "engine.key_action": "+ key [{key}]",
-  "engine.mouse_action": "Mouse ±{px}px{extra}"
+  "engine.mouse_action": "Mouse ±{px}px{extra}",
+  "engine.paused_locked": "Session locked: paused until unlocked",
+  "engine.input_failed": "Input simulation failed: {err}"
  },
  "pt-BR": {
   "tab.status": "Status",
@@ -243,7 +247,9 @@
   "sched.work_ends_m": "Trabalho termina em {m} min",
   "engine.sim_unavailable": "Simulado (backend indisponível)",
   "engine.key_action": "+ tecla [{key}]",
-  "engine.mouse_action": "Mouse ±{px}px{extra}"
+  "engine.mouse_action": "Mouse ±{px}px{extra}",
+  "engine.paused_locked": "Sessão bloqueada: pausado até desbloquear",
+  "engine.input_failed": "Falha ao simular entrada: {err}"
  },
  "fr": {
   "tab.status": "Statut",
@@ -325,7 +331,9 @@
   "sched.work_ends_m": "Fin du travail dans {m} min",
   "engine.sim_unavailable": "Simulé (backend d'entrée indisponible)",
   "engine.key_action": "+ touche [{key}]",
-  "engine.mouse_action": "Souris ±{px}px{extra}"
+  "engine.mouse_action": "Souris ±{px}px{extra}",
+  "engine.paused_locked": "Session verrouillée : en pause jusqu'au déverrouillage",
+  "engine.input_failed": "Échec de la simulation d'entrée : {err}"
  },
  "ja": {
   "tab.status": "状態",
@@ -407,7 +415,9 @@
   "sched.work_ends_m": "{m}分後に勤務終了",
   "engine.sim_unavailable": "シミュレート (入力バックエンド利用不可)",
   "engine.key_action": "+ キー [{key}]",
-  "engine.mouse_action": "マウス ±{px}px{extra}"
+  "engine.mouse_action": "マウス ±{px}px{extra}",
+  "engine.paused_locked": "セッションがロック中: ロック解除まで一時停止",
+  "engine.input_failed": "入力のシミュレーションに失敗しました: {err}"
  },
  "zh-CN": {
   "tab.status": "状态",
@@ -489,7 +499,9 @@
   "sched.work_ends_m": "{m}分钟后结束工作",
   "engine.sim_unavailable": "模拟 (输入后端不可用)",
   "engine.key_action": "+ 键 [{key}]",
-  "engine.mouse_action": "鼠标 ±{px}px{extra}"
+  "engine.mouse_action": "鼠标 ±{px}px{extra}",
+  "engine.paused_locked": "会话已锁定：解锁前暂停",
+  "engine.input_failed": "模拟输入失败：{err}"
  },
  "ko": {
   "tab.status": "상태",
@@ -571,7 +583,9 @@
   "sched.work_ends_m": "{m}분 후 근무 종료",
   "engine.sim_unavailable": "시뮬레이션 (입력 백엔드 사용 불가)",
   "engine.key_action": "+ 키 [{key}]",
-  "engine.mouse_action": "마우스 ±{px}px{extra}"
+  "engine.mouse_action": "마우스 ±{px}px{extra}",
+  "engine.paused_locked": "세션 잠김: 잠금 해제까지 일시 중지",
+  "engine.input_failed": "입력 시뮬레이션 실패: {err}"
  },
  "ht": {
   "tab.status": "Estati",
@@ -653,6 +667,8 @@
   "sched.work_ends_m": "Travay fini nan {m} min",
   "engine.sim_unavailable": "Simile (backend pa disponib)",
   "engine.key_action": "+ tach [{key}]",
-  "engine.mouse_action": "Sourit ±{px}px{extra}"
+  "engine.mouse_action": "Sourit ±{px}px{extra}",
+  "engine.paused_locked": "Sesyon an fèmen: an poz jiskaske ou louvri l",
+  "engine.input_failed": "Simulasyon antre a echwe: {err}"
  }
 }
