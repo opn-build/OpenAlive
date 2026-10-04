@@ -23,7 +23,7 @@ import (
 )
 
 // Version is the app version shown in the title bar and installer.
-const Version = "1.3.0"
+const Version = "1.4.0"
 
 const runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 
@@ -83,6 +83,12 @@ func (a *App) run() {
 	if err != nil {
 		messageBox("OpenAlive", err.Error())
 		return
+	}
+
+	// Portable builds have no uninstaller and may be moved: keep the HKCU Run
+	// entry pointing at the current exe while autostart is enabled.
+	if a.cfg.Snapshot().StartWithWindows {
+		_ = a.setAutostart(true)
 	}
 
 	a.engine = engine.New(a.cfg, a.sched, a.onEngineAction, a.onEngineStatusChange)

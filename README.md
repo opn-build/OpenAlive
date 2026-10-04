@@ -15,7 +15,7 @@
 
 OpenAlive prevents your workstation from going idle by simulating subtle mouse movements and optional keystrokes at configurable intervals — so your status stays green and your screen stays on while you work.
 
-No installation of runtimes required. Single `.exe` — ~4 MB installer, ~6.5 MB installed, ~5–15 MB of RAM at idle.
+Portable: no installer and no runtimes. A single ~7 MB `.exe` (~2.5 MB zipped), ~5–15 MB of RAM at idle.
 
 ---
 
@@ -27,8 +27,9 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 ## Features
 
-- **Mouse activity simulation** — moves the cursor by a configurable number of pixels and returns it to the exact position, imperceptibly
-- **Keystroke simulation** — optionally sends a configurable key (e.g. Shift) alongside the mouse movement
+- **Mouse activity simulation** — moves the cursor by a configurable number of pixels and puts it back at the exact same position
+- **Only when you're idle** — never moves the mouse while you're using the PC, and pauses while the session is locked
+- **Keystroke simulation** — optionally taps a configurable key (F15 by default, which has no visible effect) alongside the mouse movement
 - **Work schedule** — activates only during your configured work hours; pauses automatically outside them
 - **Lunch break** — define a lunch window inside your work hours and OpenAlive pauses itself during it
 - **Manual toggle** — enable or disable at any time regardless of the schedule
@@ -53,13 +54,13 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 ## Download
 
-**[⬇ Installer — OpenAlive_Setup_v1.3.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v1.3.0/OpenAlive_Setup_v1.3.0.exe)** (3.7 MB)
-
-**[⬇ Portable — OpenAlive_Portable_v1.3.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v1.3.0/OpenAlive_Portable_v1.3.0.zip)** (2.4 MB)
+**[⬇ OpenAlive_Portable_v1.4.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip)** (2.5 MB) · [SHA-256](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip.sha256)
 
 Or browse all versions on the [Releases](https://github.com/opn-build/OpenAlive/releases) page.
 
-Run the installer, launch OpenAlive, and it will appear in your system tray. The portable build works the same way: unzip anywhere (including a USB drive), run `OpenAlive.exe`, and it will create its `config.json` right next to itself.
+Unzip anywhere you can write to (your user folder, a USB drive), run `OpenAlive.exe`, and it will appear in your system tray. It creates its `config.json` right next to itself.
+
+To remove it, turn off **Start with Windows** in Settings (if you enabled it), exit from the tray menu, and delete the folder.
 
 ---
 
@@ -102,6 +103,18 @@ go vet ./...
 ---
 
 ## Changelog
+
+### v1.4.0
+- Distribution: portable zip only (the installer is gone), with a SHA-256 checksum per release
+- Input: the cursor is put back at its exact position (relative moves drifted with "Enhance pointer precision")
+- Input: no actions while you're using the PC, and a pause (logged once) while the session is locked
+- Input: failed input injection is logged as an error instead of a success
+- Keys: Caps/Num/Scroll Lock and Alt removed (they toggled keyboard state / focused menu bars); saved configs migrate to F15, the new default
+- UI: GUI toolkit migrated from the unmaintained `lxn/walk` to `tailscale/walk`
+- UI: launching a second copy now brings the running window to the front
+- UI: unsaved-changes prompt offers Save / Discard / Cancel
+- UI: tray icon usable from the keyboard; flicker-free status and log; sharp on mixed-DPI multi-monitor setups
+- Autostart entry follows the exe if you move the portable folder
 
 ### v1.3.0
 - Fix: program icon embedded again in the compiled binary (`build_release.sh` was missing the `goversioninfo -icon` flag)

@@ -190,8 +190,8 @@ func New(deps Deps) (*Window, error) {
 
 func version() string { return appVersion }
 
-// appVersion is set by the main package at startup.
-var appVersion = "1.2.0"
+// appVersion is set by the main package at startup (main.Version).
+var appVersion string
 
 // SetVersion overrides the version shown in the title bar.
 func SetVersion(v string) {
