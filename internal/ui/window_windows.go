@@ -152,6 +152,7 @@ func New(deps Deps) (*Window, error) {
 	if tb := w.mw.ToolBar(); tb != nil && tb.Actions().Len() == 0 {
 		tb.SetVisible(false)
 	}
+	assignTabPageCtrlIDs(w.tabWidget)
 
 	// The title-bar icon comes straight from the exe's resources (goversioninfo
 	// embeds icon.ico as IDI_APPLICATION), so no PNG is embedded or decoded.
