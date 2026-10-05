@@ -146,6 +146,13 @@ func New(deps Deps) (*Window, error) {
 		return nil, err
 	}
 
+	// tailscale/walk creates the MainWindow's (empty) ToolBar with WS_VISIBLE.
+	// Layout reserves no space for it without actions, so it sits on top of
+	// the content and clips the top of the TabWidget, hiding the tab titles.
+	if tb := w.mw.ToolBar(); tb != nil && tb.Actions().Len() == 0 {
+		tb.SetVisible(false)
+	}
+
 	// The title-bar icon comes straight from the exe's resources (goversioninfo
 	// embeds icon.ico as IDI_APPLICATION), so no PNG is embedded or decoded.
 	if ic, err := walk.NewIconFromResourceId(idiApplication); err == nil {
