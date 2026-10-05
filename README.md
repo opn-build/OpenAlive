@@ -110,6 +110,7 @@ go vet ./...
 - Input: no actions while you're using the PC, and a pause (logged once) while the session is locked
 - Input: failed input injection is logged as an error instead of a success
 - Keys: Caps/Num/Scroll Lock and Alt removed (they toggled keyboard state / focused menu bars); saved configs migrate to F15, the new default
+- Keys: right Shift and right Ctrl added to the key options
 - UI: GUI toolkit migrated from the unmaintained `lxn/walk` to `tailscale/walk`
 - UI: launching a second copy now brings the running window to the front
 - UI: unsaved-changes prompt offers Save / Discard / Cancel

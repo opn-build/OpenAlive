@@ -37,7 +37,7 @@ type Config struct {
 // KeyOptions lists, in display order, the keys the keystroke simulation may
 // tap. Toggle keys (Caps/Num/Scroll Lock) are excluded because each tap flips
 // keyboard state, and Alt because a lone tap focuses the active app's menu bar.
-var KeyOptions = []string{"shift", "ctrl", "f13", "f14", "f15", "f16"}
+var KeyOptions = []string{"shift", "rshift", "ctrl", "rctrl", "f13", "f14", "f15", "f16"}
 
 // fallbackKey replaces a saved key that is no longer offered: F15 exists on
 // almost no physical keyboard, so tapping it has no visible side effect.

@@ -106,3 +106,15 @@ func TestKeyOptionsExcludeToggleAndAlt(t *testing.T) {
 		t.Errorf("default key = %q, want f15", Defaults().KeystrokeKey)
 	}
 }
+
+func TestKeyOptionsOfferRightModifiers(t *testing.T) {
+	want := []string{"shift", "rshift", "ctrl", "rctrl", "f13", "f14", "f15", "f16"}
+	if len(KeyOptions) != len(want) {
+		t.Fatalf("KeyOptions = %v, want %v", KeyOptions, want)
+	}
+	for i, k := range want {
+		if KeyOptions[i] != k {
+			t.Fatalf("KeyOptions = %v, want %v", KeyOptions, want)
+		}
+	}
+}

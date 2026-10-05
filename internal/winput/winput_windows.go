@@ -19,12 +19,15 @@ const (
 
 	mouseeventfMove = 0x0001
 	keyeventfKeyUp  = 0x0002
+
+	keyeventfExtendedKey = 0x0001
+	vkRControl           = 0xA3
 )
 
 // VKCodes maps the keystroke options exposed in Settings (config.KeyOptions)
 // to virtual-key codes.
 var VKCodes = map[string]uint16{
-	"shift": 0x10, "ctrl": 0x11,
+	"shift": 0x10, "rshift": 0xA1, "ctrl": 0x11, "rctrl": vkRControl,
 	"f13": 0x7C, "f14": 0x7D, "f15": 0x7E, "f16": 0x7F,
 }
 
@@ -103,11 +106,21 @@ func MoveMouse(dx, dy int) error {
 // TapKey presses and releases the given virtual-key code in a single
 // SendInput call, so no other input can be interleaved between the two.
 func TapKey(vk uint16) error {
-	ins := [2]keybdInput{
-		{typ: inputKeyboard, wVk: vk},
-		{typ: inputKeyboard, wVk: vk, dwFlags: keyeventfKeyUp},
-	}
+	ins := keyTapInputs(vk)
 	return sendInput(len(ins), unsafe.Pointer(&ins[0]), unsafe.Sizeof(ins[0]))
+}
+
+// keyTapInputs builds the key-down/key-up pair for vk. Right Ctrl is an
+// extended key; without KEYEVENTF_EXTENDEDKEY applications see the left Ctrl.
+func keyTapInputs(vk uint16) [2]keybdInput {
+	var flags uint32
+	if vk == vkRControl {
+		flags = keyeventfExtendedKey
+	}
+	return [2]keybdInput{
+		{typ: inputKeyboard, wVk: vk, dwFlags: flags},
+		{typ: inputKeyboard, wVk: vk, dwFlags: flags | keyeventfKeyUp},
+	}
 }
 
 type point struct{ x, y int32 }
