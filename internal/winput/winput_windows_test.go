@@ -21,26 +21,37 @@ func TestVKCodesCoverKeyOptions(t *testing.T) {
 	}
 }
 
-// Right Ctrl is an extended key: without KEYEVENTF_EXTENDEDKEY, SendInput
-// delivers it to applications as the left Ctrl.
-func TestKeyTapInputsMarkRightCtrlExtended(t *testing.T) {
-	ins := keyTapInputs(VKCodes["rctrl"])
-	if ins[0].dwFlags != keyeventfExtendedKey {
-		t.Errorf("down flags = %#x, want %#x", ins[0].dwFlags, keyeventfExtendedKey)
-	}
-	if ins[1].dwFlags != keyeventfExtendedKey|keyeventfKeyUp {
-		t.Errorf("up flags = %#x, want %#x", ins[1].dwFlags, keyeventfExtendedKey|keyeventfKeyUp)
-	}
-}
-
-func TestKeyTapInputsLeaveOtherKeysPlain(t *testing.T) {
-	for _, k := range []string{"shift", "rshift", "ctrl", "f15"} {
+// A single tap leaves Shift and F15 pressed then released.
+func TestKeyTapInputsSingleTap(t *testing.T) {
+	for _, k := range []string{"shift", "f15"} {
 		ins := keyTapInputs(VKCodes[k])
+		if len(ins) != 2 {
+			t.Fatalf("%s: %d inputs, want 2", k, len(ins))
+		}
 		if ins[0].dwFlags != 0 || ins[1].dwFlags != keyeventfKeyUp {
 			t.Errorf("%s: flags = %#x/%#x, want 0/%#x", k, ins[0].dwFlags, ins[1].dwFlags, keyeventfKeyUp)
 		}
 		if ins[0].wVk != VKCodes[k] || ins[1].wVk != VKCodes[k] {
 			t.Errorf("%s: vk = %#x/%#x, want %#x", k, ins[0].wVk, ins[1].wVk, VKCodes[k])
+		}
+	}
+}
+
+// Scroll Lock toggles keyboard state on every tap, so it is tapped twice to
+// leave the state (and its LED) exactly as it was.
+func TestKeyTapInputsDoubleTapScrollLock(t *testing.T) {
+	vk := VKCodes["scrolllock"]
+	if vk != 0x91 {
+		t.Fatalf("scrolllock vk = %#x, want 0x91", vk)
+	}
+	ins := keyTapInputs(vk)
+	want := []uint32{0, keyeventfKeyUp, 0, keyeventfKeyUp}
+	if len(ins) != len(want) {
+		t.Fatalf("%d inputs, want %d", len(ins), len(want))
+	}
+	for i, f := range want {
+		if ins[i].wVk != vk || ins[i].dwFlags != f {
+			t.Errorf("input %d = vk %#x flags %#x, want vk %#x flags %#x", i, ins[i].wVk, ins[i].dwFlags, vk, f)
 		}
 	}
 }

@@ -172,7 +172,7 @@ func (w *Window) settingsPage() TabPage {
 			w.groupTr("settings.keyboard", HBox{},
 				w.checkTr(&w.keyEnable, "settings.key_toggle", func() { w.syncKeyEnabled() }),
 				w.labelTr("settings.key_label"),
-				ComboBox{AssignTo: &w.keyCombo, Model: config.KeyOptions},
+				ComboBox{AssignTo: &w.keyCombo, Model: config.KeyLabels},
 			),
 			w.groupTr("settings.language", Grid{Columns: 2},
 				w.labelTr("settings.lang_label"), ComboBox{AssignTo: &w.langCombo, Model: langLabels},

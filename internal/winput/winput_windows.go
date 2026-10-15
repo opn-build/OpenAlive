@@ -20,15 +20,13 @@ const (
 	mouseeventfMove = 0x0001
 	keyeventfKeyUp  = 0x0002
 
-	keyeventfExtendedKey = 0x0001
-	vkRControl           = 0xA3
+	vkScroll = 0x91
 )
 
 // VKCodes maps the keystroke options exposed in Settings (config.KeyOptions)
 // to virtual-key codes.
 var VKCodes = map[string]uint16{
-	"shift": 0x10, "rshift": 0xA1, "ctrl": 0x11, "rctrl": vkRControl,
-	"f13": 0x7C, "f14": 0x7D, "f15": 0x7E, "f16": 0x7F,
+	"f15": 0x7E, "scrolllock": vkScroll, "shift": 0x10,
 }
 
 // INPUT structs laid out to match the Win32 ABI on amd64. Both variants are the
@@ -104,23 +102,24 @@ func MoveMouse(dx, dy int) error {
 }
 
 // TapKey presses and releases the given virtual-key code in a single
-// SendInput call, so no other input can be interleaved between the two.
+// SendInput call, so no other input can be interleaved between the events.
 func TapKey(vk uint16) error {
 	ins := keyTapInputs(vk)
 	return sendInput(len(ins), unsafe.Pointer(&ins[0]), unsafe.Sizeof(ins[0]))
 }
 
-// keyTapInputs builds the key-down/key-up pair for vk. Right Ctrl is an
-// extended key; without KEYEVENTF_EXTENDEDKEY applications see the left Ctrl.
-func keyTapInputs(vk uint16) [2]keybdInput {
-	var flags uint32
-	if vk == vkRControl {
-		flags = keyeventfExtendedKey
+// keyTapInputs builds the key-down/key-up pair for vk. Scroll Lock toggles
+// keyboard state on every tap, so it gets two pairs: the state and its LED end
+// up exactly as they were.
+func keyTapInputs(vk uint16) []keybdInput {
+	tap := []keybdInput{
+		{typ: inputKeyboard, wVk: vk},
+		{typ: inputKeyboard, wVk: vk, dwFlags: keyeventfKeyUp},
 	}
-	return [2]keybdInput{
-		{typ: inputKeyboard, wVk: vk, dwFlags: flags},
-		{typ: inputKeyboard, wVk: vk, dwFlags: flags | keyeventfKeyUp},
+	if vk == vkScroll {
+		return append(tap, tap...)
 	}
+	return tap
 }
 
 type point struct{ x, y int32 }

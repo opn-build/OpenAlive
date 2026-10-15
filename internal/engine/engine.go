@@ -219,7 +219,7 @@ func (e *Engine) performAction() {
 				e.emit("error", i18n.T("engine.input_failed", "err", err.Error()))
 				return
 			}
-			keyInfo = " " + i18n.T("engine.key_action", "key", c.KeystrokeKey)
+			keyInfo = " " + i18n.T("engine.key_action", "key", config.KeyLabel(c.KeystrokeKey))
 		}
 	}
 

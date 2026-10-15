@@ -189,7 +189,7 @@ func TestReportsInputFailure(t *testing.T) {
 
 func TestTapsConfiguredKey(t *testing.T) {
 	in := &fakeInput{idle: time.Minute, cursorOK: true}
-	e, _ := newTestEngine(t, in, func(c *config.Config) {
+	e, got := newTestEngine(t, in, func(c *config.Config) {
 		c.KeystrokeEnabled = true
 		c.KeystrokeKey = "f15"
 	})
@@ -198,5 +198,9 @@ func TestTapsConfiguredKey(t *testing.T) {
 
 	if len(in.keys) != 1 || in.keys[0] != 0x7E {
 		t.Fatalf("want F15 tapped once, got %v", in.keys)
+	}
+	// The activity log names the key as shown in Settings, not by its id.
+	if len(*got) != 1 || !strings.Contains((*got)[0].msg, "F15") {
+		t.Errorf("want the action message to name F15, got %v", *got)
 	}
 }
