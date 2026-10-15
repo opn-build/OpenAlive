@@ -15,7 +15,7 @@
 
 OpenAlive prevents your workstation from going idle by simulating subtle mouse movements and optional keystrokes at configurable intervals — so your status stays green and your screen stays on while you work.
 
-Portable: no installer and no runtimes. A single ~7 MB `.exe` (~2.5 MB zipped), ~5–15 MB of RAM at idle.
+Installer or portable, no runtimes either way. A single ~6.8 MB `.exe` (~2.2 MB zipped), ~5–15 MB of RAM at idle.
 
 ---
 
@@ -29,7 +29,7 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 - **Mouse activity simulation** — moves the cursor by a configurable number of pixels and puts it back at the exact same position
 - **Only when you're idle** — never moves the mouse while you're using the PC, and pauses while the session is locked
-- **Keystroke simulation** — optionally taps a configurable key (F15 by default, which has no visible effect) alongside the mouse movement
+- **Keystroke simulation** — optionally taps F15 (the default, no visible effect), Scroll Lock (tapped twice, so its state never changes) or Shift alongside the mouse movement
 - **Work schedule** — activates only during your configured work hours; pauses automatically outside them
 - **Lunch break** — define a lunch window inside your work hours and OpenAlive pauses itself during it
 - **Manual toggle** — enable or disable at any time regardless of the schedule
@@ -54,13 +54,16 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 ## Download
 
-**[⬇ OpenAlive_Portable_v1.4.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip)** (2.5 MB) · [SHA-256](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip.sha256)
+| Package | Download | |
+|---------|----------|-|
+| **Installer** | [⬇ OpenAlive_Setup_v1.4.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Setup_v1.4.0.exe) (3.7 MB) | [SHA-256](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Setup_v1.4.0.exe.sha256) |
+| **Portable** | [⬇ OpenAlive_Portable_v1.4.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip) (2.2 MB) | [SHA-256](https://github.com/opn-build/OpenAlive/releases/download/v1.4.0/OpenAlive_Portable_v1.4.0.zip.sha256) |
 
 Or browse all versions on the [Releases](https://github.com/opn-build/OpenAlive/releases) page.
 
-Unzip anywhere you can write to (your user folder, a USB drive), run `OpenAlive.exe`, and it will appear in your system tray. It creates its `config.json` right next to itself.
+**Installer** — no admin rights; installs to `%LOCALAPPDATA%\OpenAlive` with a Start menu entry and an uninstaller. The language you pick in the setup wizard becomes the app's language (reinstalling only changes the language and keeps your other settings). Uninstalling also removes the autostart entry.
 
-To remove it, turn off **Start with Windows** in Settings (if you enabled it), exit from the tray menu, and delete the folder.
+**Portable** — unzip anywhere you can write to (your user folder, a USB drive), run `OpenAlive.exe`, and it will appear in your system tray. It creates its `config.json` right next to itself. To remove it, turn off **Start with Windows** in Settings (if you enabled it), exit from the tray menu, and delete the folder.
 
 ---
 
@@ -88,8 +91,10 @@ The exe cross-compiles from Linux/WSL — no C toolchain required.
 
 ```bash
 GOOS=windows GOARCH=amd64 go build -ldflags "-H windowsgui -s -w" \
-  -o build/OpenAlive.exe ./cmd/openalive
+  -gcflags=all=-l -trimpath -o build/OpenAlive.exe ./cmd/openalive
 ```
+
+`bash build_release.sh` builds the exe, the portable zip and the installer (needs Inno Setup 6.5+ on Windows) into `Releases/<version>/`.
 
 ### Tests
 
@@ -105,12 +110,13 @@ go vet ./...
 ## Changelog
 
 ### v1.4.0
-- Distribution: portable zip only (the installer is gone), with a SHA-256 checksum per release
+- Distribution: installer and portable zip, each with a SHA-256 checksum; the installer asks for a language (8 available) and the app starts in it
+- Size: exe down from 7.3 to 6.8 MB and portable zip from 2.6 to 2.2 MB (inlining disabled at build time, max zip compression)
 - Input: the cursor is put back at its exact position (relative moves drifted with "Enhance pointer precision")
 - Input: no actions while you're using the PC, and a pause (logged once) while the session is locked
 - Input: failed input injection is logged as an error instead of a success
-- Keys: Caps/Num/Scroll Lock and Alt removed (they toggled keyboard state / focused menu bars); saved configs migrate to F15, the new default
-- Keys: right Shift and right Ctrl added to the key options
+- Keys: the options are now F15 (default), Scroll Lock and Shift, shown by their official names; Scroll Lock is tapped twice so its state and LED never change; any other saved key migrates to F15
+- Fix: the "Simulate key press" checkbox now enables the key list (clicks inside tabs never reached their widgets after the toolkit migration)
 - UI: GUI toolkit migrated from the unmaintained `lxn/walk` to `tailscale/walk`
 - UI: launching a second copy now brings the running window to the front
 - UI: unsaved-changes prompt offers Save / Discard / Cancel
