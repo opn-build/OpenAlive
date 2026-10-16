@@ -39,6 +39,7 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 - **Start active on open** — skip the manual toggle on launch
 - **8 languages** — English, Español, Português (BR), Français, 日本語, 中文 (简体), 한국어, Kreyòl ayisyen
 - **Single instance guard** — launching a second copy focuses the existing window instead
+- **New-version notice (opt-in)** — off by default; when enabled, checks GitHub once a day and shows a tray notification with a link to the release page (nothing is downloaded automatically)
 
 ---
 
@@ -110,6 +111,7 @@ go vet ./...
 ## Changelog
 
 ### v1.4.0
+- Updates: optional new-version notice (off by default) — a tray notification and a "Download" menu entry that open the release page
 - Distribution: installer and portable zip, each with a SHA-256 checksum; the installer asks for a language (8 available) and the app starts in it
 - Size: exe down from 7.3 to 6.8 MB and portable zip from 2.6 to 2.2 MB (inlining disabled at build time, max zip compression)
 - Input: the cursor is put back at its exact position (relative moves drifted with "Enhance pointer precision")
@@ -148,7 +150,7 @@ go vet ./...
 
 ## Privacy
 
-OpenAlive runs entirely on your machine. It makes no network requests, sends no telemetry, and stores no personal data. All configuration is saved locally in `config.json`, next to the executable — so a portable copy stays fully self-contained.
+OpenAlive runs entirely on your machine. It makes no network requests, sends no telemetry, and stores no personal data. The only exception is the **new-version notice**, which is off by default: if you turn it on, OpenAlive asks GitHub's public API for the latest release once a day — nothing else is sent, and nothing is downloaded. All configuration is saved locally in `config.json`, next to the executable — so a portable copy stays fully self-contained.
 
 ---
 
