@@ -6,8 +6,10 @@
 package main
 
 import (
+	"context"
 	"os"
 	"runtime/debug"
+	"time"
 
 	"github.com/tailscale/walk"
 	"github.com/tailscale/win"
@@ -20,12 +22,20 @@ import (
 	"openalive/internal/schedule"
 	"openalive/internal/tray"
 	"openalive/internal/ui"
+	"openalive/internal/update"
 )
 
 // Version is the app version shown in the title bar and installer.
 const Version = "1.4.0"
 
 const runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
+
+// The opt-in new-version check runs a minute after launch (startup stays
+// quiet) and then once a day while the app is open.
+const (
+	updateFirstDelay = time.Minute
+	updateInterval   = 24 * time.Hour
+)
 
 func main() {
 	// The app allocates almost nothing in steady state (one action every ≥5 s
@@ -42,7 +52,7 @@ func main() {
 	i18n.SetLang(cfg.Snapshot().Language)
 	ui.SetVersion(Version)
 
-	app := &App{cfg: cfg, sched: schedule.New(cfg)}
+	app := &App{cfg: cfg, sched: schedule.New(cfg), updateNow: make(chan struct{}, 1)}
 	app.run()
 }
 
@@ -53,6 +63,8 @@ type App struct {
 	engine *engine.Engine
 	tray   *tray.Tray
 	win    *ui.Window
+
+	updateNow chan struct{} // asks the update loop to check right away
 }
 
 func (a *App) run() {
@@ -71,6 +83,12 @@ func (a *App) run() {
 		TrayActive:   func() bool { return a.tray.IsActive() },
 		SetAutostart: a.setAutostart,
 		OnLangChange: a.onLangChange,
+		OnUpdateCheck: func() {
+			select {
+			case a.updateNow <- struct{}{}:
+			default:
+			}
+		},
 	})
 	if err != nil {
 		messageBox("OpenAlive", err.Error())
@@ -90,6 +108,8 @@ func (a *App) run() {
 	if a.cfg.Snapshot().StartWithWindows {
 		_ = a.setAutostart(true)
 	}
+
+	a.startUpdateLoop()
 
 	a.engine = engine.New(a.cfg, a.sched, a.onEngineAction, a.onEngineStatusChange)
 	a.engine.Start()
@@ -186,6 +206,66 @@ func (a *App) quit() {
 	if a.win != nil {
 		a.win.Exit()
 	}
+}
+
+// ── New-version notice (opt-in) ──────────────────────────────────────────────
+
+// startUpdateLoop checks GitHub for a newer release when the user has turned
+// the notice on. Nothing is sent while the setting is off, and nothing is
+// ever downloaded: a newer release only shows a balloon (once per version)
+// and a tray action that opens its page.
+func (a *App) startUpdateLoop() {
+	walk.App().Go(func(ctx context.Context) {
+		timer := time.NewTimer(updateFirstDelay)
+		defer timer.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-timer.C:
+				timer.Reset(updateInterval)
+			case <-a.updateNow:
+			}
+			if !a.cfg.Snapshot().UpdateCheck {
+				continue
+			}
+
+			// The request can take a few seconds; never hold up app exit on it.
+			type result struct {
+				tag, url string
+				ok       bool
+			}
+			done := make(chan result, 1)
+			go func() {
+				tag, url, ok := update.Check(Version, func() ([]byte, error) {
+					return update.Fetch("OpenAlive/" + Version)
+				})
+				done <- result{tag, url, ok}
+			}()
+			select {
+			case <-ctx.Done():
+				return
+			case r := <-done:
+				if r.ok {
+					a.win.SafeUpdate(func() { a.showUpdate(r.tag, r.url) })
+				}
+			}
+		}
+	})
+}
+
+// showUpdate runs on the GUI thread.
+func (a *App) showUpdate(tag, url string) {
+	if a.tray == nil {
+		return
+	}
+	a.tray.SetUpdate(tag, func() { ui.OpenURL(url) })
+	if a.cfg.Snapshot().UpdateNotified == tag {
+		return
+	}
+	a.tray.NotifyUpdate(tag)
+	a.cfg.Apply(func(c *config.Config) { c.UpdateNotified = tag })
+	_ = a.cfg.Save()
 }
 
 // ── Autostart (HKCU Run) ─────────────────────────────────────────────────────

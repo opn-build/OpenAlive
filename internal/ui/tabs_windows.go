@@ -187,6 +187,10 @@ func (w *Window) settingsPage() TabPage {
 					w.checkTr(&w.startActive, "settings.start_active", nil),
 					HSpacer{},
 				}},
+				Composite{Layout: HBox{MarginsZero: true}, Children: []Widget{
+					w.checkTr(&w.updateCheck, "settings.update_check", nil),
+					HSpacer{},
+				}},
 			),
 			w.buttonTr(new(*walk.PushButton), "settings.save_btn", func() { w.saveSettings() }),
 			Label{AssignTo: &w.setMsg, Text: ""},
@@ -227,7 +231,7 @@ func (w *Window) supportPage() TabPage {
 					AssignTo: &bodyLnk,
 					Text:     i18n.T("support.body"),
 					OnLinkActivated: func(link *walk.LinkLabelLink) {
-						openURL(link.URL())
+						OpenURL(link.URL())
 					},
 				},
 				HSpacer{},
@@ -241,7 +245,7 @@ func (w *Window) supportPage() TabPage {
 					MaxSize:  Size{Width: 96, Height: 20},
 					OnMouseUp: func(x, y int, button walk.MouseButton) {
 						if button == walk.LeftButton {
-							openURL(paypalURL)
+							OpenURL(paypalURL)
 						}
 					},
 				},
@@ -278,6 +282,7 @@ func (w *Window) loadValues() {
 	w.minimize.SetChecked(c.MinimizeOnClose)
 	w.autostart.SetChecked(c.StartWithWindows)
 	w.startActive.SetChecked(c.StartActive)
+	w.updateCheck.SetChecked(c.UpdateCheck)
 
 	w.syncKeyEnabled()
 	w.syncScheduleEnabled()
@@ -372,6 +377,7 @@ func (w *Window) saveSettings() bool {
 		newLang = langOptions[langIdx].code
 	}
 	langChanged := newLang != "" && newLang != w.deps.Cfg.Snapshot().Language
+	updateTurnedOn := w.updateCheck.Checked() && !w.deps.Cfg.Snapshot().UpdateCheck
 
 	w.deps.Cfg.Apply(func(c *config.Config) {
 		c.MouseMovePixels = px
@@ -381,6 +387,7 @@ func (w *Window) saveSettings() bool {
 		c.MinimizeOnClose = w.minimize.Checked()
 		c.StartWithWindows = w.autostart.Checked()
 		c.StartActive = w.startActive.Checked()
+		c.UpdateCheck = w.updateCheck.Checked()
 		c.Language = newLang
 	})
 
@@ -388,6 +395,10 @@ func (w *Window) saveSettings() bool {
 		_ = w.deps.SetAutostart(w.autostart.Checked())
 	}
 	_ = w.deps.Cfg.Save()
+
+	if updateTurnedOn && w.deps.OnUpdateCheck != nil {
+		w.deps.OnUpdateCheck()
+	}
 
 	if langChanged {
 		i18n.SetLang(newLang)
@@ -410,7 +421,8 @@ func (w *Window) settingsDirty() bool {
 		w.keyEnable.Checked() != c.KeystrokeEnabled ||
 		w.minimize.Checked() != c.MinimizeOnClose ||
 		w.autostart.Checked() != c.StartWithWindows ||
-		w.startActive.Checked() != c.StartActive {
+		w.startActive.Checked() != c.StartActive ||
+		w.updateCheck.Checked() != c.UpdateCheck {
 		return true
 	}
 	if i := w.keyCombo.CurrentIndex(); i >= 0 && i < len(config.KeyOptions) && config.KeyOptions[i] != c.KeystrokeKey {

@@ -81,7 +81,10 @@
   "engine.key_action": "+ tecla [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}",
   "engine.paused_locked": "Sesión bloqueada: en pausa hasta desbloquear",
-  "engine.input_failed": "Error al simular input: {err}"
+  "engine.input_failed": "Error al simular input: {err}",
+  "settings.update_check": "Avisar de nuevas versiones (consulta GitHub una vez al día)",
+  "tray.update_available": "OpenAlive {version} está disponible. Haz clic para abrir la página de descarga.",
+  "tray.update_download": "Descargar {version}"
  },
  "en": {
   "tab.status": "Status",
@@ -165,7 +168,10 @@
   "engine.key_action": "+ key [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}",
   "engine.paused_locked": "Session locked: paused until unlocked",
-  "engine.input_failed": "Input simulation failed: {err}"
+  "engine.input_failed": "Input simulation failed: {err}",
+  "settings.update_check": "Notify me of new versions (checks GitHub once a day)",
+  "tray.update_available": "OpenAlive {version} is available. Click to open the download page.",
+  "tray.update_download": "Download {version}"
  },
  "pt-BR": {
   "tab.status": "Status",
@@ -249,7 +255,10 @@
   "engine.key_action": "+ tecla [{key}]",
   "engine.mouse_action": "Mouse ±{px}px{extra}",
   "engine.paused_locked": "Sessão bloqueada: pausado até desbloquear",
-  "engine.input_failed": "Falha ao simular entrada: {err}"
+  "engine.input_failed": "Falha ao simular entrada: {err}",
+  "settings.update_check": "Avisar sobre novas versões (consulta o GitHub uma vez por dia)",
+  "tray.update_available": "O OpenAlive {version} está disponível. Clique para abrir a página de download.",
+  "tray.update_download": "Baixar {version}"
  },
  "fr": {
   "tab.status": "Statut",
@@ -333,7 +342,10 @@
   "engine.key_action": "+ touche [{key}]",
   "engine.mouse_action": "Souris ±{px}px{extra}",
   "engine.paused_locked": "Session verrouillée : en pause jusqu'au déverrouillage",
-  "engine.input_failed": "Échec de la simulation d'entrée : {err}"
+  "engine.input_failed": "Échec de la simulation d'entrée : {err}",
+  "settings.update_check": "M'avertir des nouvelles versions (consulte GitHub une fois par jour)",
+  "tray.update_available": "OpenAlive {version} est disponible. Cliquez pour ouvrir la page de téléchargement.",
+  "tray.update_download": "Télécharger {version}"
  },
  "ja": {
   "tab.status": "状態",
@@ -417,7 +429,10 @@
   "engine.key_action": "+ キー [{key}]",
   "engine.mouse_action": "マウス ±{px}px{extra}",
   "engine.paused_locked": "セッションがロック中: ロック解除まで一時停止",
-  "engine.input_failed": "入力のシミュレーションに失敗しました: {err}"
+  "engine.input_failed": "入力のシミュレーションに失敗しました: {err}",
+  "settings.update_check": "新しいバージョンを通知する（1日1回 GitHub を確認）",
+  "tray.update_available": "OpenAlive {version} が利用可能です。クリックするとダウンロードページを開きます。",
+  "tray.update_download": "{version} をダウンロード"
  },
  "zh-CN": {
   "tab.status": "状态",
@@ -501,7 +516,10 @@
   "engine.key_action": "+ 键 [{key}]",
   "engine.mouse_action": "鼠标 ±{px}px{extra}",
   "engine.paused_locked": "会话已锁定：解锁前暂停",
-  "engine.input_failed": "模拟输入失败：{err}"
+  "engine.input_failed": "模拟输入失败：{err}",
+  "settings.update_check": "有新版本时通知我（每天检查一次 GitHub）",
+  "tray.update_available": "OpenAlive {version} 已发布。点击打开下载页面。",
+  "tray.update_download": "下载 {version}"
  },
  "ko": {
   "tab.status": "상태",
@@ -585,7 +603,10 @@
   "engine.key_action": "+ 키 [{key}]",
   "engine.mouse_action": "마우스 ±{px}px{extra}",
   "engine.paused_locked": "세션 잠김: 잠금 해제까지 일시 중지",
-  "engine.input_failed": "입력 시뮬레이션 실패: {err}"
+  "engine.input_failed": "입력 시뮬레이션 실패: {err}",
+  "settings.update_check": "새 버전 알림 (하루에 한 번 GitHub 확인)",
+  "tray.update_available": "OpenAlive {version}을(를) 사용할 수 있습니다. 클릭하면 다운로드 페이지가 열립니다.",
+  "tray.update_download": "{version} 다운로드"
  },
  "ht": {
   "tab.status": "Estati",
@@ -669,6 +690,9 @@
   "engine.key_action": "+ tach [{key}]",
   "engine.mouse_action": "Sourit ±{px}px{extra}",
   "engine.paused_locked": "Sesyon an fèmen: an poz jiskaske ou louvri l",
-  "engine.input_failed": "Simulasyon antre a echwe: {err}"
+  "engine.input_failed": "Simulasyon antre a echwe: {err}",
+  "settings.update_check": "Avèti m lè gen nouvo vèsyon (tcheke GitHub yon fwa pa jou)",
+  "tray.update_available": "OpenAlive {version} disponib. Klike pou louvri paj telechajman an.",
+  "tray.update_download": "Telechaje {version}"
  }
 }

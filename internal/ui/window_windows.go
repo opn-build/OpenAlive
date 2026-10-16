@@ -35,14 +35,15 @@ var langOptions = []langOption{
 
 // Deps wires the window to the app without an import cycle.
 type Deps struct {
-	Cfg          *config.Store
-	Sched        *schedule.Scheduler
-	OnToggle     func() bool      // toggle manual; returns new active state
-	OnQuit       func()           // real exit path
-	OnTrayHint   func()           // show the tray hint balloon once
-	TrayActive   func() bool      // whether the tray can restore the window
-	SetAutostart func(bool) error // registry HKCU Run
-	OnLangChange func()           // app refreshes tray labels/tooltip
+	Cfg           *config.Store
+	Sched         *schedule.Scheduler
+	OnToggle      func() bool      // toggle manual; returns new active state
+	OnQuit        func()           // real exit path
+	OnTrayHint    func()           // show the tray hint balloon once
+	TrayActive    func() bool      // whether the tray can restore the window
+	SetAutostart  func(bool) error // registry HKCU Run
+	OnLangChange  func()           // app refreshes tray labels/tooltip
+	OnUpdateCheck func()           // update check was just turned on: check now
 }
 
 // Window is the application's main window.
@@ -101,6 +102,7 @@ type Window struct {
 	minimize    *walk.CheckBox
 	autostart   *walk.CheckBox
 	startActive *walk.CheckBox
+	updateCheck *walk.CheckBox
 	setMsg      *walk.Label
 
 	// schedule tab — groups tracked for enable/disable
@@ -624,6 +626,7 @@ func (w *Window) Retranslate() {
 	w.refreshBadge(w.schedStatus)
 }
 
-func openURL(url string) {
+// OpenURL opens url in the default browser.
+func OpenURL(url string) {
 	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
 }

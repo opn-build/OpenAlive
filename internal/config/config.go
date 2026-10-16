@@ -32,6 +32,8 @@ type Config struct {
 	ScheduleEnabled      bool   `json:"schedule_enabled"`
 	Language             string `json:"language"`
 	TrayHintShown        bool   `json:"tray_hint_shown"`
+	UpdateCheck          bool   `json:"update_check"`    // opt-in: ask GitHub for new versions
+	UpdateNotified       string `json:"update_notified"` // last release tag shown in a balloon
 }
 
 // KeyOptions lists, in display order, the keys the keystroke simulation may
@@ -87,6 +89,8 @@ func Defaults() Config {
 		ScheduleEnabled:      false,
 		Language:             "",
 		TrayHintShown:        false,
+		UpdateCheck:          false,
+		UpdateNotified:       "",
 	}
 }
 

@@ -128,3 +128,23 @@ func TestKeyLabels(t *testing.T) {
 		t.Errorf("KeyLabel(bogus) = %q, want the id back", got)
 	}
 }
+
+// The new-version notice is opt-in: no network access unless the user turns
+// it on, and it survives a save/load round trip with the last notified tag.
+func TestUpdateCheckIsOptIn(t *testing.T) {
+	if d := Defaults(); d.UpdateCheck || d.UpdateNotified != "" {
+		t.Fatalf("defaults must leave the update check off, got %v %q", d.UpdateCheck, d.UpdateNotified)
+	}
+	path := filepath.Join(t.TempDir(), "config.json")
+	s := Load(path)
+	s.Apply(func(c *Config) {
+		c.UpdateCheck = true
+		c.UpdateNotified = "v1.5.0"
+	})
+	if err := s.Save(); err != nil {
+		t.Fatal(err)
+	}
+	if got := Load(path).Snapshot(); !got.UpdateCheck || got.UpdateNotified != "v1.5.0" {
+		t.Fatalf("round-trip lost update fields: %v %q", got.UpdateCheck, got.UpdateNotified)
+	}
+}
