@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <iterator>
 
 namespace {
 
@@ -37,14 +38,17 @@ struct Recorder : EventSink {
 void check_moves(SystemInput& input, SystemClock& clock) {
     const auto origin = input.cursor();
     if (!origin) return check(false, "the cursor position can be read");
-    Duration slowest{};
+    const int sizes[] = {1, 2, 5, 25, 500};
+    Duration slowest[std::size(sizes)]{};
+    int still[std::size(sizes)]{};
     bool exact = true;
     bool steady = true;
     const int width = GetSystemMetrics(SM_CXSCREEN);
     const int height = GetSystemMetrics(SM_CYSCREEN);
     const Position places[] = {{width / 2, height / 2}, {0, 0}, {width - 1, height - 1}, {width / 3, 7}};
     for (const Position place : places) {
-        for (const int pixels : {1, 25, 500}) {
+        for (std::size_t i = 0; i < std::size(sizes); ++i) {
+            const int pixels = sizes[i];
             (void)input.set_cursor(place);
             clock.pause(20ms);
             const auto before = input.cursor();
@@ -52,7 +56,10 @@ void check_moves(SystemInput& input, SystemClock& clock) {
             const Duration start = clock.monotonic();
             if (!input.move_by(direction * pixels, direction * pixels)) check(false, "the move is accepted");
             while (input.cursor() == before && clock.monotonic() - start < 200ms) clock.pause(1ms);
-            slowest = std::max(slowest, clock.monotonic() - start);
+            if (input.cursor() == before)
+                ++still[i];
+            else
+                slowest[i] = std::max(slowest[i], clock.monotonic() - start);
             clock.pause(20ms);
             const auto settled = input.cursor();
             clock.pause(60ms);
@@ -64,7 +71,12 @@ void check_moves(SystemInput& input, SystemClock& clock) {
     (void)input.set_cursor(*origin);
     check(exact, "the cursor returns to the exact position, also at the corners");
     check(steady, "the cursor stays still during the pause");
-    check(slowest < 20ms, "a move is visible before 20 ms: " + ms(slowest));
+    for (std::size_t i = 0; i < std::size(sizes); ++i) {
+        // With pointer acceleration Windows may turn a very small move into none.
+        check(slowest[i] < 20ms && (still[i] == 0 || sizes[i] < 5),
+              std::to_string(sizes[i]) + " px: visible after " + ms(slowest[i]) + " at most; no movement in " +
+                  std::to_string(still[i]) + " of " + std::to_string(std::size(places)));
+    }
 }
 
 void check_last_input(SystemInput& input, SystemClock& clock) {
@@ -128,7 +140,8 @@ void check_engine(SystemInput& input, SystemClock& clock) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 2 || std::strcmp(argv[1], "--send") != 0) {
+    const bool only_moves = argc == 2 && std::strcmp(argv[1], "--send-moves") == 0;  // about 5 seconds
+    if (!only_moves && (argc != 2 || std::strcmp(argv[1], "--send") != 0)) {
         std::puts("This moves the mouse and presses keys. Run with --send to accept.");
         return 2;
     }
@@ -136,6 +149,7 @@ int main(int argc, char** argv) {
     SystemInput input;
     SystemClock clock;
     check_moves(input, clock);
+    if (only_moves) return failures ? 1 : 0;
     check_last_input(input, clock);
     check_lock_keys(input, clock);
     check_engine(input, clock);

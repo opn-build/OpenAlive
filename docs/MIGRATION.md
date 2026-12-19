@@ -10,7 +10,8 @@ not requirements.
 
 Phases 0 and 1 are finished: native controls with GDI were chosen
 ([ADR 0007](adr/0007-native-controls-and-gdi.md)). Phase 2 is finished on
-`feat/cpp23`; its comparison with v1.3.0 is in [cpp/README.md](../cpp/README.md).
+`feat/cpp23`, and so is phase 3 except for some checks by hand. The comparison with
+v1.3.0, the checks and the measurements are in [cpp/README.md](../cpp/README.md).
 The prototypes are throwaway code.
 
 ## Goals
@@ -33,7 +34,7 @@ in the same session.
 | 0. Tools (done) | Install the C++ workload, Windows SDK and CMake; create `feat/cpp23` | An empty program builds with the flags in the guidelines |
 | 1. Prototypes (done: **A** chosen) | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
 | 2. Core (done) | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
-| 3. Platform | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
+| 3. Platform (done, except the checks by hand listed in [cpp/README.md](../cpp/README.md)) | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
 | 4. Window | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
 | 5. Distribution | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
 | 6. Parity review | Whole matrix, measurements, long run | Owner decides whether to move production, in a new ADR |

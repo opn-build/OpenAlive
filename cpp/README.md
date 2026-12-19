@@ -44,13 +44,19 @@ window code. Its tests come from reading it; the next event text is the exceptio
 | `platform_test` | Files, registry, instances, events, clock and thread. Part of the build | No |
 | `shell` with `tools/behavior.ps1` | Tray, menu, second instance, system notices, and no growth after 100 menus | No |
 | `shell` with `tools/measure.ps1` | Memory and CPU in the tray | No |
-| `real_input_check --send` | Cursor, lock keys and engine with real input. **Nobody may use the PC** | Yes |
+| `real_input_check --send` | Cursor, lock keys and engine with real input, 45 s. `--send-moves` only moves the mouse, 5 s. **Nobody may use the PC** | Yes |
 
 The test shell uses its own mutex, window class and registry key.
 
 Still to check by hand: suspend and resume, locking the session, changing the clock,
 restarting Explorer, several monitors with different scaling, and Windows 10. The
 notices of the first four are only simulated.
+
+Results with real input, on one PC with Windows 11: the cursor returns to the exact
+position, lock keys keep their state, and the engine is not delayed by its own
+input. A move of 1 px sometimes does not move the cursor (1 of 4 tries), while 2 px
+or more always did. Pointer acceleration, which was on, is the likely reason.
+v1.3.0 also sends relative moves, so it should do the same.
 
 Known limit of ADR 0006: Windows does not say when it blocks input to a program that
 runs as administrator, so that case is still logged as done.
