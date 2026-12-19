@@ -65,11 +65,13 @@ TEST(I18n, MatchesEveryStringOfTheGoBuild) {
     }
 }
 
-TEST(I18n, AddsOnlyTheApprovedString) {
-    EXPECT_EQ(std::size(oa::kStringKeys), 80u);
+TEST(I18n, AddsOnlyTheApprovedStrings) {
+    EXPECT_EQ(std::size(oa::kStringKeys), 82u);
     EXPECT_EQ(text(Lang::en, "engine.input_failed", {{"code", "5"}}), "Input simulation failed (code 5)");
     EXPECT_EQ(text(Lang::es, "engine.input_failed", {{"code", "5"}}),
               "Error al simular la entrada (c\u00f3digo 5)");
+    EXPECT_EQ(text(Lang::en, "settings.err_autostart", {{"code", "5"}}),
+              "Could not change startup with Windows (code 5)");
 }
 
 }  // namespace

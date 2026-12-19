@@ -1,9 +1,9 @@
 #pragma once
 #include "core/clock.hpp"
+#include "core/result.hpp"
 
 #include <array>
 #include <cstdint>
-#include <expected>
 #include <optional>
 #include <string_view>
 
@@ -24,17 +24,14 @@ struct Position {
     bool operator==(const Position&) const = default;
 };
 
-using ErrorCode = std::uint32_t;  // of the system, 0 if it gave none
-using InputResult = std::expected<void, ErrorCode>;
-
 // Interface to simulated input and to what the user is doing.
 class Input {
 public:
     virtual ~Input() = default;
 
-    virtual InputResult move_by(std::int32_t dx, std::int32_t dy) = 0;
-    virtual InputResult set_cursor(Position position) = 0;
-    virtual InputResult tap(Key key) = 0;
+    virtual Result move_by(std::int32_t dx, std::int32_t dy) = 0;
+    virtual Result set_cursor(Position position) = 0;
+    virtual Result tap(Key key) = 0;
 
     // Empty when it cannot be read.
     virtual std::optional<Position> cursor() = 0;

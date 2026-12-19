@@ -1,4 +1,5 @@
 #include "core/presentation.hpp"
+#include "tests/fake_storage.hpp"
 #include "tests/files.hpp"
 #include "tests/golden_schedule.hpp"
 
@@ -106,7 +107,7 @@ TEST(ScheduleForm, SavesTextAsTyped) {
     ScheduleForm form{true, "8:5", "17:00", false, "x", ""};
     Settings settings;
     settings.mouse_move_pixels = 9;
-    EXPECT_EQ(form.save(Lang::en, settings), (Message{"\u2713 Schedule saved", true}));
+    EXPECT_EQ(form.apply(Lang::en, settings), (Message{"\u2713 Schedule saved", true}));
     Settings expected;
     expected.mouse_move_pixels = 9;
     expected.schedule_enabled = true;
@@ -135,14 +136,14 @@ TEST(ScheduleForm, RejectsInvalidTimes) {
         Settings settings;
         // Checked even if the schedule itself is off.
         const ScheduleForm form{false, c.work_start, c.work_end, true, c.lunch_start, c.lunch_end};
-        EXPECT_EQ(form.save(Lang::en, settings), (Message{std::string("\u2715 ") + c.error, false}));
+        EXPECT_EQ(form.apply(Lang::en, settings), (Message{std::string("\u2715 ") + c.error, false}));
         EXPECT_EQ(settings, Settings{});
     }
 }
 
 TEST(ScheduleForm, AcceptsLunchAtTheEdges) {
     Settings settings;
-    EXPECT_TRUE((ScheduleForm{true, "08:00", "18:00", true, "08:00", "18:00"}).save(Lang::en, settings).ok);
+    EXPECT_TRUE((ScheduleForm{true, "08:00", "18:00", true, "08:00", "18:00"}).apply(Lang::en, settings).ok);
 }
 
 // ADR 0008
@@ -164,7 +165,7 @@ TEST(ScheduleForm, AcceptsOvernightHours) {
     for (const auto& c : cases) {
         Settings settings;
         const Message message =
-            ScheduleForm{true, "22:00", "06:00", true, c.lunch_start, c.lunch_end}.save(Lang::en, settings);
+            ScheduleForm{true, "22:00", "06:00", true, c.lunch_start, c.lunch_end}.apply(Lang::en, settings);
         EXPECT_EQ(message.text, c.error ? std::string("\u2715 ") + c.error : "\u2713 Schedule saved")
             << c.lunch_start;
         EXPECT_EQ(settings.work_start, c.error ? "08:00" : "22:00");
@@ -224,7 +225,7 @@ TEST(SettingsForm, SavesEverySetting) {
     settings.language = "en";
     settings.work_start = "07:00";
     Lang lang = Lang::en;
-    EXPECT_EQ(form.save(lang, settings), (Message{"\u2713 Settings saved", true}));
+    EXPECT_EQ(form.apply(lang, settings), (Message{"\u2713 Settings saved", true}));
     Settings expected;
     expected.work_start = "07:00";
     expected.mouse_move_pixels = 500;
@@ -244,7 +245,7 @@ TEST(SettingsForm, AppliesAnotherLanguage) {
     SettingsForm form = SettingsForm::from(settings, Lang::en);
     form.language = 0;
     Lang lang = Lang::en;
-    const Message message = form.save(lang, settings);
+    const Message message = form.apply(lang, settings);
     EXPECT_EQ(lang, Lang::es);
     EXPECT_EQ(settings.language, "es");
     EXPECT_EQ(message, (Message{"\u2713 " + std::string(text(Lang::es, "settings.lang_applied")), true}));
@@ -254,7 +255,7 @@ TEST(SettingsForm, AppliesAnotherLanguage) {
 TEST(SettingsForm, FirstSaveWithoutALanguageReportsItAsApplied) {
     Settings settings;
     Lang lang = Lang::en;
-    EXPECT_EQ(SettingsForm::from(settings, lang).save(lang, settings),
+    EXPECT_EQ(SettingsForm::from(settings, lang).apply(lang, settings),
               (Message{"\u2713 Language applied", true}));
     EXPECT_EQ(settings.language, "en");
 }
@@ -276,7 +277,7 @@ TEST(SettingsForm, RejectsValuesOutOfRange) {
         Lang lang = Lang::en;
         SettingsForm form = SettingsForm::from(settings, lang);
         c.edit(form);
-        EXPECT_EQ(form.save(lang, settings), (Message{std::string("\u2715 ") + c.error, false}));
+        EXPECT_EQ(form.apply(lang, settings), (Message{std::string("\u2715 ") + c.error, false}));
         EXPECT_EQ(settings, Settings{});
     }
 }
@@ -288,9 +289,96 @@ TEST(SettingsForm, KeepsTheLanguageInUseIfNoneIsChosen) {
     SettingsForm form = SettingsForm::from(settings, lang);
     form.language.reset();
     EXPECT_FALSE(form.differs_from(settings, lang));
-    EXPECT_TRUE(form.save(lang, settings).ok);
+    EXPECT_TRUE(form.apply(lang, settings).ok);
     EXPECT_EQ(lang, Lang::fr);
     EXPECT_EQ(settings.language, "");
+}
+
+// ADR 0013: problems when saving are shown.
+
+struct FakeAutostart : Autostart {
+    Result set(bool enabled) override {
+        calls.push_back(enabled);
+        return result;
+    }
+    std::vector<bool> calls;
+    Result result;
+};
+
+struct Saving {
+    FakeStorage storage;
+    SettingsStore store{storage};
+    FakeAutostart autostart;
+    Settings settings;
+    Lang lang = Lang::en;
+};
+
+TEST(Saving, StoresTheSchedule) {
+    Saving t;
+    ScheduleForm form = ScheduleForm::from(t.settings);
+    form.enabled = true;
+    EXPECT_EQ(form.save(t.lang, t.settings, t.store), (Message{"\u2713 Schedule saved", true}));
+    EXPECT_EQ(parse_settings(*t.storage.text), t.settings);
+    EXPECT_TRUE(t.settings.schedule_enabled);
+}
+
+TEST(Saving, StoresNothingIfAFormIsNotValid) {
+    Saving t;
+    ScheduleForm schedule = ScheduleForm::from(t.settings);
+    schedule.work_start = "x";
+    EXPECT_FALSE(schedule.save(t.lang, t.settings, t.store).ok);
+    SettingsForm form = SettingsForm::from(t.settings, t.lang);
+    form.pixels = 0;
+    EXPECT_FALSE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
+    EXPECT_FALSE(t.storage.text);
+    EXPECT_TRUE(t.autostart.calls.empty());
+    EXPECT_EQ(t.settings, Settings{});
+}
+
+TEST(Saving, ReportsAFileErrorAndKeepsTheChanges) {
+    Saving t;
+    t.storage.write_result = std::unexpected(112u);
+    const std::string error =
+        "\u2715 Could not save to config.json (code 112). Changes last until you close the app";
+    ScheduleForm schedule = ScheduleForm::from(t.settings);
+    schedule.enabled = true;
+    EXPECT_EQ(schedule.save(t.lang, t.settings, t.store), (Message{error, false}));
+    EXPECT_TRUE(t.settings.schedule_enabled);
+    SettingsForm form = SettingsForm::from(t.settings, t.lang);
+    form.pixels = 3;
+    EXPECT_EQ(form.save(t.lang, t.settings, t.store, t.autostart), (Message{error, false}));
+    EXPECT_EQ(t.settings.mouse_move_pixels, 3);
+}
+
+TEST(Saving, SetsAutostartOnEverySave) {
+    Saving t;
+    SettingsForm form = SettingsForm::from(t.settings, t.lang);
+    EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
+    form.start_with_windows = true;
+    EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
+    EXPECT_EQ(t.autostart.calls, (std::vector<bool>{false, true}));
+    EXPECT_TRUE(t.settings.start_with_windows);
+}
+
+TEST(Saving, ReportsAnAutostartErrorAndSavesTheRest) {
+    Saving t;
+    t.autostart.result = std::unexpected(5u);
+    SettingsForm form = SettingsForm::from(t.settings, t.lang);
+    form.start_with_windows = true;
+    form.pixels = 3;
+    EXPECT_EQ(form.save(t.lang, t.settings, t.store, t.autostart),
+              (Message{"\u2715 Could not change startup with Windows (code 5)", false}));
+    EXPECT_FALSE(t.settings.start_with_windows);  // as it really is
+    EXPECT_EQ(parse_settings(*t.storage.text).mouse_move_pixels, 3);
+}
+
+TEST(Saving, ReportsErrorsInTheNewLanguage) {
+    Saving t;
+    t.storage.write_result = std::unexpected(5u);
+    SettingsForm form = SettingsForm::from(t.settings, t.lang);
+    form.language = 0;
+    EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).text.starts_with("\u2715 No se pudo guardar"));
+    EXPECT_EQ(t.lang, Lang::es);
 }
 
 }  // namespace

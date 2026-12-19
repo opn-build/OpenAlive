@@ -94,8 +94,13 @@ Settings parse_settings(std::string_view json) {
     return settings;
 }
 
+std::string_view without_bom(std::string_view text) {
+    if (text.starts_with("\xEF\xBB\xBF")) text.remove_prefix(3);
+    return text;
+}
+
 Settings load_settings(std::string_view json) {
-    Settings settings = parse_settings(json);
+    Settings settings = parse_settings(without_bom(json));
     const Settings defaults;
     for (const auto member : {&Settings::work_start, &Settings::work_end, &Settings::lunch_start, &Settings::lunch_end}) {
         if (!parse_time(settings.*member)) settings.*member = defaults.*member;

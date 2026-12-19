@@ -90,4 +90,9 @@ TEST(Config, LoadingKeepsValidValues) {
     }
 }
 
+// ADR 0012
+TEST(Config, LoadingSkipsTheByteOrderMark) {
+    EXPECT_EQ(oa::load_settings("\xEF\xBB\xBF{\"language\":\"es\"}").language, "es");
+}
+
 }  // namespace

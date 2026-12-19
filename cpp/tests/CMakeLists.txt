@@ -9,9 +9,18 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(core_test
-  config_test.cpp engine_test.cpp i18n_test.cpp json_test.cpp presentation_test.cpp schedule_test.cpp)
+  config_test.cpp engine_test.cpp i18n_test.cpp json_test.cpp presentation_test.cpp schedule_test.cpp settings_store_test.cpp)
 target_compile_definitions(core_test PRIVATE
   GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden"
   GO_STRINGS="${PROJECT_SOURCE_DIR}/../internal/i18n/strings.json")
 target_link_libraries(core_test PRIVATE core GTest::gtest_main)
 add_test(NAME core COMMAND core_test)
+
+# Uses real files, a registry key of its own and real threads. It never sends input.
+add_executable(platform_test platform_test.cpp timer_thread_test.cpp)
+target_link_libraries(platform_test PRIVATE platform GTest::gtest_main)
+add_test(NAME platform COMMAND platform_test)
+
+add_executable(shell WIN32 shell.cpp ${PROJECT_SOURCE_DIR}/../assets/app.manifest)
+target_compile_definitions(shell PRIVATE _CRT_SECURE_NO_WARNINGS)
+target_link_libraries(shell PRIVATE platform)

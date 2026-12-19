@@ -104,11 +104,11 @@ void Engine::act(const Settings& settings) {
         sink_.publish(ActionFailed{out.error()});
         return;
     }
-    InputResult result = move_back(origin, dx, dy);
+    Result result = move_back(origin, dx, dy);
 
     const auto key = settings.keystroke_enabled ? find_key(settings.keystroke_key) : std::nullopt;
     if (key) {
-        const InputResult tapped = input_.tap(*key);
+        const Result tapped = input_.tap(*key);
         if (result) result = tapped;
     }
     own_input_end_ = clock_.monotonic();
@@ -121,7 +121,7 @@ void Engine::act(const Settings& settings) {
 }
 
 // ADR 0004: to the exact position, unless the user moved the mouse meanwhile.
-InputResult Engine::move_back(std::optional<Position> origin, std::int32_t dx, std::int32_t dy) {
+Result Engine::move_back(std::optional<Position> origin, std::int32_t dx, std::int32_t dy) {
     clock_.pause(kSettle);
     const auto settled = input_.cursor();
     clock_.pause(kDwell - kSettle);

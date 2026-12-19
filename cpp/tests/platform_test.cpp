@@ -1,0 +1,337 @@
+#include "platform/config_file.hpp"
+#include "platform/run_entry.hpp"
+#include "platform/single_instance.hpp"
+#include "platform/system_clock.hpp"
+#include "platform/system_input.hpp"
+#include "platform/tray.hpp"
+
+#include <gtest/gtest.h>
+
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <thread>
+
+namespace {
+
+using namespace oa;
+using namespace std::chrono_literals;
+namespace fs = std::filesystem;
+
+std::wstring unique_name(const wchar_t* prefix) { return prefix + std::to_wstring(GetCurrentProcessId()); }
+
+// config.json
+
+class ConfigFileTest : public testing::Test {
+protected:
+    void SetUp() override { fs::create_directories(folder); }
+    void TearDown() override { fs::remove_all(folder); }
+
+    static std::string content(const fs::path& path) {
+        std::ifstream file(path, std::ios::binary);
+        return {std::istreambuf_iterator<char>(file), {}};
+    }
+    void put(const std::string& text) { std::ofstream(path, std::ios::binary) << text; }
+    std::ptrdiff_t files() { return std::distance(fs::directory_iterator(folder), {}); }
+
+    fs::path folder = fs::temp_directory_path() / unique_name(L"openalive_\u00f1_\u65e5_");
+    fs::path path = folder / L"config.json";
+    ConfigFile file{path.wstring()};
+};
+
+TEST_F(ConfigFileTest, ReadsNothingIfThereIsNoFile) {
+    const auto text = file.read();
+    ASSERT_TRUE(text);
+    EXPECT_FALSE(*text);
+}
+
+TEST_F(ConfigFileTest, ReadsTheExactBytes) {
+    const std::string bytes("a\r\n\0\xFF b", 7);
+    put(bytes);
+    EXPECT_EQ(file.read().value(), bytes);
+    put("");
+    EXPECT_EQ(file.read().value(), "");
+}
+
+TEST_F(ConfigFileTest, WritesANewFileAndReplacesAnOldOne) {
+    EXPECT_TRUE(file.write("one, a longer text\n"));
+    EXPECT_EQ(content(path), "one, a longer text\n");
+    EXPECT_TRUE(file.write("two"));
+    EXPECT_EQ(content(path), "two");
+    EXPECT_EQ(files(), 1);  // no temporary file is left
+}
+
+TEST_F(ConfigFileTest, ReplacesATemporaryFileLeftByAnInterruption) {
+    std::ofstream(folder / L"config.json.tmp") << "half";
+    EXPECT_TRUE(file.write("new"));
+    EXPECT_EQ(content(path), "new");
+    EXPECT_EQ(files(), 1);
+}
+
+TEST_F(ConfigFileTest, KeepsTheOldFileIfItCannotWrite) {
+    put("old");
+    SetFileAttributesW(path.c_str(), FILE_ATTRIBUTE_READONLY);
+    const Result result = file.write("new");
+    ASSERT_FALSE(result);
+    EXPECT_EQ(result.error(), static_cast<ErrorCode>(ERROR_ACCESS_DENIED));
+    EXPECT_EQ(content(path), "old");
+    EXPECT_EQ(files(), 1);
+    SetFileAttributesW(path.c_str(), FILE_ATTRIBUTE_NORMAL);
+}
+
+TEST_F(ConfigFileTest, ReportsAMissingFolder) {
+    ConfigFile missing((folder / L"none" / L"config.json").wstring());
+    EXPECT_EQ(missing.write("x"), Result(std::unexpected<ErrorCode>(ERROR_PATH_NOT_FOUND)));
+}
+
+TEST_F(ConfigFileTest, ReportsAFileInUse) {
+    put("old");
+    HANDLE other = CreateFileW(path.c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+    ASSERT_NE(other, INVALID_HANDLE_VALUE);
+    EXPECT_EQ(file.read().error(), static_cast<ErrorCode>(ERROR_SHARING_VIOLATION));
+    EXPECT_FALSE(file.write("new"));
+    CloseHandle(other);
+    EXPECT_EQ(content(path), "old");
+}
+
+TEST_F(ConfigFileTest, KeepsTheLastDamagedFile) {
+    for (const char* text : {"first", "second"}) {
+        put(text);
+        EXPECT_TRUE(file.keep_copy());
+        EXPECT_EQ(content(folder / L"config.json.damaged"), text);
+        EXPECT_EQ(content(path), text);
+    }
+}
+
+TEST(ConfigFile, IsNextToTheProgram) {
+    const fs::path program = executable_path();
+    EXPECT_EQ(program.filename(), L"platform_test.exe");
+    EXPECT_TRUE(fs::exists(program));
+}
+
+// Registry, in a key of its own.
+
+class RunEntryTest : public testing::Test {
+protected:
+    void SetUp() override {
+        HKEY created = nullptr;
+        ASSERT_EQ(RegCreateKeyExW(HKEY_CURRENT_USER, key.c_str(), 0, nullptr, 0, KEY_WRITE, nullptr, &created, nullptr), 0);
+        RegCloseKey(created);
+    }
+    void TearDown() override { RegDeleteKeyW(HKEY_CURRENT_USER, key.c_str()); }
+
+    std::wstring value() {
+        wchar_t text[512]{};
+        DWORD size = sizeof text;
+        if (RegGetValueW(HKEY_CURRENT_USER, key.c_str(), L"OpenAlive", RRF_RT_REG_SZ, nullptr, text, &size) != 0)
+            return L"(none)";
+        return text;
+    }
+
+    std::wstring key = L"Software\\" + unique_name(L"OpenAliveTest_");
+    RunEntry entry{key, L"C:\\new folder\\openalive.exe"};
+};
+
+TEST_F(RunEntryTest, WritesTheQuotedPathAndRemovesIt) {
+    EXPECT_TRUE(entry.set(true));
+    EXPECT_EQ(value(), L"\"C:\\new folder\\openalive.exe\"");
+    EXPECT_TRUE(entry.set(false));
+    EXPECT_EQ(value(), L"(none)");
+    EXPECT_TRUE(entry.set(false));  // nothing to remove is fine
+}
+
+TEST_F(RunEntryTest, ReportsAnError) {
+    RunEntry missing(key + L"_none", L"x");
+    EXPECT_EQ(missing.set(true), Result(std::unexpected<ErrorCode>(ERROR_FILE_NOT_FOUND)));
+}
+
+TEST_F(RunEntryTest, UpdatesThePathOnlyIfItStartsWithWindows) {  // ADR 0014
+    EXPECT_TRUE(entry.update_path());
+    EXPECT_EQ(value(), L"(none)");
+    EXPECT_TRUE(RunEntry(key, L"C:\\old\\openalive.exe").set(true));
+    EXPECT_TRUE(entry.update_path());
+    EXPECT_EQ(value(), L"\"C:\\new folder\\openalive.exe\"");
+}
+
+// Instances
+
+TEST(SingleInstance, OnlyTheFirstOneIsFirst) {
+    const std::wstring name = unique_name(L"OpenAliveTest_");
+    {
+        const SingleInstance first(name.c_str());
+        EXPECT_TRUE(first.is_first());
+        EXPECT_FALSE(SingleInstance(name.c_str()).is_first());
+    }
+    EXPECT_TRUE(SingleInstance(name.c_str()).is_first());
+}
+
+// A program run as administrator does not let others open its mutex.
+TEST(SingleInstance, CountsAMutexThatItMayNotOpen) {
+    const std::wstring name = unique_name(L"OpenAliveDenied_");
+    SECURITY_DESCRIPTOR descriptor;
+    ACL empty;
+    InitializeSecurityDescriptor(&descriptor, SECURITY_DESCRIPTOR_REVISION);
+    InitializeAcl(&empty, sizeof empty, ACL_REVISION);
+    SetSecurityDescriptorDacl(&descriptor, TRUE, &empty, FALSE);
+    SECURITY_ATTRIBUTES attributes{sizeof attributes, &descriptor, FALSE};
+    const Handle other(CreateMutexW(&attributes, FALSE, name.c_str()));
+    ASSERT_TRUE(other);
+    EXPECT_FALSE(SingleInstance(name.c_str()).is_first());
+}
+
+TEST(SingleInstance, AsksTheRunningOneToShowItself) {
+    const std::wstring name = unique_name(L"OpenAliveWindow_");
+    EXPECT_FALSE(show_running_instance(name.c_str(), 0));
+
+    static UINT received;
+    received = 0;
+    std::thread running([&] {
+        Sleep(200);  // still starting
+        WNDCLASSW type{};
+        type.lpfnWndProc = [](HWND window, UINT message, WPARAM w, LPARAM l) {
+            if (message == show_window_message()) {
+                received = message;
+                PostQuitMessage(0);
+            }
+            return DefWindowProcW(window, message, w, l);
+        };
+        type.lpszClassName = name.c_str();
+        RegisterClassW(&type);
+        HWND window = CreateWindowW(name.c_str(), L"", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr);
+        SetTimer(window, 1, 5000, [](HWND, UINT, UINT_PTR, DWORD) { PostQuitMessage(1); });
+        MSG message;
+        while (GetMessageW(&message, nullptr, 0, 0) > 0) DispatchMessageW(&message);
+        DestroyWindow(window);
+    });
+    EXPECT_TRUE(show_running_instance(name.c_str()));
+    running.join();
+    EXPECT_NE(received, 0u);
+}
+
+// Input events, never sent.
+
+TEST(InputEvents, MoveIsRelative) {
+    const INPUT event = move_event(-25, 500);
+    EXPECT_EQ(event.type, static_cast<DWORD>(INPUT_MOUSE));
+    EXPECT_EQ(event.mi.dx, -25);
+    EXPECT_EQ(event.mi.dy, 500);
+    EXPECT_EQ(event.mi.dwFlags, static_cast<DWORD>(MOUSEEVENTF_MOVE));
+}
+
+TEST(InputEvents, TapsLockKeysTwice) {
+    const struct {
+        Key key;
+        WORD code;
+        std::size_t taps;
+    } cases[] = {{Key::shift, 0x10, 1}, {Key::ctrl, 0x11, 1},        {Key::alt, 0x12, 1},      {Key::f13, 0x7C, 1},
+                 {Key::f14, 0x7D, 1},   {Key::f15, 0x7E, 1},         {Key::f16, 0x7F, 1},      {Key::scroll_lock, 0x91, 2},
+                 {Key::num_lock, 0x90, 2}, {Key::caps_lock, 0x14, 2}};
+    for (const auto& c : cases) {
+        const auto events = key_events(c.key);
+        ASSERT_EQ(events.size(), c.taps * 2) << c.code;
+        for (std::size_t i = 0; i < events.size(); ++i) {
+            EXPECT_EQ(events[i].type, static_cast<DWORD>(INPUT_KEYBOARD));
+            EXPECT_EQ(events[i].ki.wVk, c.code);
+            EXPECT_EQ(events[i].ki.wScan, 0);
+            EXPECT_EQ(events[i].ki.dwFlags, i % 2 ? static_cast<DWORD>(KEYEVENTF_KEYUP) : 0u);
+        }
+    }
+}
+
+std::vector<std::vector<INPUT>> sent;
+std::vector<UINT> accepted;  // answers of the fake system, then everything
+
+UINT WINAPI fake_send(UINT count, INPUT* events, int size) {
+    EXPECT_EQ(size, static_cast<int>(sizeof(INPUT)));
+    sent.emplace_back(events, events + count);
+    const UINT answer = accepted.size() >= sent.size() ? accepted[sent.size() - 1] : count;
+    SetLastError(answer < count ? 5 : 0);
+    return answer;
+}
+
+struct SendTest : testing::Test {
+    void SetUp() override { sent.clear(), accepted.clear(); }
+    SystemInput input{fake_send};
+};
+
+TEST_F(SendTest, SendsAKeyInOneCall) {
+    EXPECT_TRUE(input.tap(Key::caps_lock));
+    ASSERT_EQ(sent.size(), 1u);
+    EXPECT_EQ(sent[0].size(), 4u);
+}
+
+TEST_F(SendTest, ReportsRefusedInput) {
+    accepted = {0, 0};
+    EXPECT_EQ(input.move_by(1, 1), Result(std::unexpected(5u)));
+    EXPECT_EQ(input.tap(Key::shift), Result(std::unexpected(5u)));
+    EXPECT_EQ(sent.size(), 2u);  // nothing to release
+}
+
+// ADR 0006: no key stays down. Also, no lock stays changed (ADR 0005).
+TEST_F(SendTest, CompletesAKeySentOnlyInPart) {
+    for (const UINT part : {1u, 2u, 3u}) {
+        SetUp();
+        accepted = {part};
+        EXPECT_EQ(input.tap(Key::num_lock), Result(std::unexpected(5u)));
+        ASSERT_EQ(sent.size(), 2u);
+        ASSERT_EQ(sent[1].size(), 4 - part);
+        EXPECT_EQ(sent[1][0].ki.dwFlags, sent[0][part].ki.dwFlags);
+        EXPECT_EQ(sent[1].back().ki.dwFlags, static_cast<DWORD>(KEYEVENTF_KEYUP));
+    }
+}
+
+TEST(SystemInput, ReadsTheDesktop) {
+    SystemInput input(fake_send);
+    const auto idle = input.since_last_input();
+    ASSERT_TRUE(idle);
+    EXPECT_GE(*idle, 0s);
+    EXPECT_TRUE(input.cursor());
+    EXPECT_TRUE(input.session_locked());
+}
+
+// Clock
+
+TEST(SystemClock, AgreesWithTheLocalTime) {
+    SystemClock clock;
+    SYSTEMTIME now;
+    GetLocalTime(&now);
+    const int minute = clock.minute_of_day();
+    EXPECT_LE((minute - (now.wHour * 60 + now.wMinute) + 1440) % 1440, 1);
+    const Duration since_midnight = -clock.until(0, 0);
+    const Duration expected = std::chrono::seconds{local_time_of_day()};
+    EXPECT_LT(std::chrono::abs(since_midnight - expected), 2s);  // except on a day with a clock change
+}
+
+TEST(SystemClock, CountsDaysAndMinutes) {
+    SystemClock clock;
+    const Duration noon = clock.until(0, 720);
+    EXPECT_LT(std::chrono::abs(clock.until(0, 721) - noon - 1min), 1s);
+    const Duration day = clock.until(1, 720) - noon;
+    EXPECT_GE(day, 23h - 1s);
+    EXPECT_LE(day, 25h + 1s);
+    EXPECT_LT(std::chrono::abs(clock.until(0, 1440) - clock.until(1, 0)), 1s);
+}
+
+TEST(SystemClock, PausesForTheTimeAsked) {
+    SystemClock clock;
+    const Duration start = clock.monotonic();
+    clock.pause(80ms);
+    const Duration passed = clock.monotonic() - start;
+    EXPECT_GE(passed, 79ms);
+    EXPECT_LT(passed, 120ms);
+}
+
+// Tray
+
+TEST(Tray, MenuOpensAtThePointerOrAtTheIcon) {  // ADR 0015
+    const RECT icon{100, 200, 124, 240};
+    const auto at = [&](POINT pointer, const RECT* rect) {
+        const POINT p = menu_position(pointer, rect);
+        return std::pair(p.x, p.y);
+    };
+    EXPECT_EQ(at({110, 210}, &icon), std::pair(110L, 210L));
+    EXPECT_EQ(at({5, 5}, &icon), std::pair(112L, 200L));
+    EXPECT_EQ(at({5, 5}, nullptr), std::pair(5L, 5L));
+}
+
+}  // namespace

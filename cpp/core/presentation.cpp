@@ -8,6 +8,10 @@ namespace {
 Message success(std::string_view text) { return {"\u2713 " + std::string(text), true}; }
 Message error(std::string_view text) { return {"\u2715 " + std::string(text), false}; }
 
+Message failure(Lang lang, StringKey key, ErrorCode code) {
+    return error(text(lang, key, {{"code", std::to_string(code)}}));
+}
+
 std::string two_digits(int number) {
     return {static_cast<char>('0' + number / 10), static_cast<char>('0' + number % 10)};
 }
@@ -103,7 +107,7 @@ ScheduleForm ScheduleForm::from(const Settings& s) {
 
 bool ScheduleForm::differs_from(const Settings& settings) const { return *this != from(settings); }
 
-Message ScheduleForm::save(Lang lang, Settings& settings) const {
+Message ScheduleForm::apply(Lang lang, Settings& settings) const {
     const auto invalid = [&](std::string_view part) {
         return error(text(lang, "schedule.invalid_time", {{"key", part}}));
     };
@@ -132,6 +136,13 @@ Message ScheduleForm::save(Lang lang, Settings& settings) const {
     return success(text(lang, "schedule.saved"));
 }
 
+Message ScheduleForm::save(Lang lang, Settings& settings, SettingsStore& store) const {
+    const Message message = apply(lang, settings);
+    if (!message.ok) return message;
+    const Result stored = store.save(settings);
+    return stored ? message : failure(lang, "settings.err_save", stored.error());
+}
+
 SettingsForm SettingsForm::from(const Settings& s, Lang current) {
     // A value that is not in its list shows the first entry.
     const Key key = find_key(s.keystroke_key).value_or(Key{});
@@ -157,7 +168,7 @@ bool SettingsForm::differs_from(const Settings& s, Lang current) const {
     return language && kLanguages[*language].code != saved;
 }
 
-Message SettingsForm::save(Lang& lang, Settings& settings) const {
+Message SettingsForm::apply(Lang& lang, Settings& settings) const {
     if (pixels < kMinPixels) return error(text(lang, "settings.err_pixels"));
     if (pixels > kMaxPixels) return error(text(lang, "settings.err_pixels_max"));
     if (interval < kMinIntervalSeconds) return error(text(lang, "settings.err_interval"));
@@ -179,6 +190,17 @@ Message SettingsForm::save(Lang& lang, Settings& settings) const {
     if (!language_changed) return success(text(lang, "settings.saved"));
     lang = static_cast<Lang>(*language);
     return success(text(lang, "settings.lang_applied"));
+}
+
+Message SettingsForm::save(Lang& lang, Settings& settings, SettingsStore& store, Autostart& autostart) const {
+    const bool started_with_windows = settings.start_with_windows;
+    const Message message = apply(lang, settings);
+    if (!message.ok) return message;
+    const Result changed = autostart.set(start_with_windows);
+    if (!changed) settings.start_with_windows = started_with_windows;
+    if (const Result stored = store.save(settings); !stored)
+        return failure(lang, "settings.err_save", stored.error());
+    return changed ? message : failure(lang, "settings.err_autostart", changed.error());
 }
 
 }  // namespace oa

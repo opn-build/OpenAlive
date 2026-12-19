@@ -1,9 +1,11 @@
 // What the window and the tray show, and the rules of their forms. No windows here.
 #pragma once
+#include "core/autostart.hpp"
 #include "core/config.hpp"
 #include "core/engine.hpp"
 #include "core/i18n.hpp"
 #include "core/schedule.hpp"
+#include "core/settings_store.hpp"
 
 #include <cstdint>
 #include <optional>
@@ -75,7 +77,10 @@ struct ScheduleForm {
     static ScheduleForm from(const Settings& settings);
     bool differs_from(const Settings& settings) const;
     // Writes valid values into the settings. The message says if it did.
-    Message save(Lang lang, Settings& settings) const;
+    Message apply(Lang lang, Settings& settings) const;
+    // Applies and stores them. They stay applied if the file cannot be written
+    // (ADR 0013).
+    Message save(Lang lang, Settings& settings, SettingsStore& store) const;
 };
 
 struct SettingsForm {
@@ -93,7 +98,8 @@ struct SettingsForm {
     bool differs_from(const Settings& settings, Lang current) const;
     // As above. Changes `lang` if another language was chosen, and the message is
     // already in it.
-    Message save(Lang& lang, Settings& settings) const;
+    Message apply(Lang& lang, Settings& settings) const;
+    Message save(Lang& lang, Settings& settings, SettingsStore& store, Autostart& autostart) const;
 };
 
 }  // namespace oa

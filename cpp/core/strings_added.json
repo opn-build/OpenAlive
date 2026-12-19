@@ -1,10 +1,42 @@
 {
- "es": {"engine.input_failed": "Error al simular la entrada (código {code})"},
- "en": {"engine.input_failed": "Input simulation failed (code {code})"},
- "pt-BR": {"engine.input_failed": "Falha ao simular entrada (código {code})"},
- "fr": {"engine.input_failed": "Échec de la simulation d'entrée (code {code})"},
- "ja": {"engine.input_failed": "入力のシミュレーションに失敗しました (コード {code})"},
- "zh-CN": {"engine.input_failed": "模拟输入失败（代码 {code}）"},
- "ko": {"engine.input_failed": "입력 시뮬레이션 실패 (코드 {code})"},
- "ht": {"engine.input_failed": "Simulasyon antre a echwe (kòd {code})"}
+ "es": {
+  "engine.input_failed": "Error al simular la entrada (código {code})",
+  "settings.err_save": "No se pudo guardar en config.json (código {code}). Los cambios duran hasta cerrar la aplicación",
+  "settings.err_autostart": "No se pudo cambiar el inicio con Windows (código {code})"
+ },
+ "en": {
+  "engine.input_failed": "Input simulation failed (code {code})",
+  "settings.err_save": "Could not save to config.json (code {code}). Changes last until you close the app",
+  "settings.err_autostart": "Could not change startup with Windows (code {code})"
+ },
+ "pt-BR": {
+  "engine.input_failed": "Falha ao simular entrada (código {code})",
+  "settings.err_save": "Não foi possível salvar em config.json (código {code}). As alterações duram até fechar o aplicativo",
+  "settings.err_autostart": "Não foi possível alterar o início com o Windows (código {code})"
+ },
+ "fr": {
+  "engine.input_failed": "Échec de la simulation d'entrée (code {code})",
+  "settings.err_save": "Impossible d'enregistrer dans config.json (code {code}). Les modifications durent jusqu'à la fermeture de l'application",
+  "settings.err_autostart": "Impossible de modifier le démarrage avec Windows (code {code})"
+ },
+ "ja": {
+  "engine.input_failed": "入力のシミュレーションに失敗しました (コード {code})",
+  "settings.err_save": "config.json に保存できませんでした (コード {code})。変更はアプリを閉じるまで有効です",
+  "settings.err_autostart": "Windows 起動時の設定を変更できませんでした (コード {code})"
+ },
+ "zh-CN": {
+  "engine.input_failed": "模拟输入失败（代码 {code}）",
+  "settings.err_save": "无法保存到 config.json（代码 {code}）。更改在关闭应用前有效",
+  "settings.err_autostart": "无法更改随 Windows 启动（代码 {code}）"
+ },
+ "ko": {
+  "engine.input_failed": "입력 시뮬레이션 실패 (코드 {code})",
+  "settings.err_save": "config.json에 저장할 수 없습니다 (코드 {code}). 변경 사항은 앱을 닫을 때까지 유지됩니다",
+  "settings.err_autostart": "Windows 시작 시 실행 설정을 변경할 수 없습니다 (코드 {code})"
+ },
+ "ht": {
+  "engine.input_failed": "Simulasyon antre a echwe (kòd {code})",
+  "settings.err_save": "Pa t kapab anrejistre nan config.json (kòd {code}). Chanjman yo ap dire jiskaske ou fèmen aplikasyon an",
+  "settings.err_autostart": "Pa t kapab chanje demaraj ak Windows (kòd {code})"
+ }
 }

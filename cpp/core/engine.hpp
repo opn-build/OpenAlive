@@ -47,7 +47,7 @@ private:
     std::optional<Duration> check(const Settings& settings, bool manual_on);
     bool user_is_idle(Duration now, Duration interval);
     void act(const Settings& settings);
-    InputResult move_back(std::optional<Position> origin, std::int32_t dx, std::int32_t dy);
+    Result move_back(std::optional<Position> origin, std::int32_t dx, std::int32_t dy);
 
     Clock& clock_;
     Input& input_;

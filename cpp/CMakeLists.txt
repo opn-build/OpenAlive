@@ -18,4 +18,5 @@ target_link_options(options INTERFACE $<$<CONFIG:Release>:/OPT:REF /OPT:ICF>)
 
 enable_testing()
 add_subdirectory(core)
+add_subdirectory(platform)
 add_subdirectory(tests)

@@ -41,6 +41,9 @@ Settings parse_settings(std::string_view json);
 // value that the window would not accept (ADR 0009).
 Settings load_settings(std::string_view json);
 
+// Some editors start the file with a byte order mark; load_settings() skips it.
+std::string_view without_bom(std::string_view text);
+
 std::string to_json(const Settings& settings);
 
 }  // namespace oa

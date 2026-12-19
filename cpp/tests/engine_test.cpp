@@ -25,7 +25,7 @@ class FakeInput : public oa::Input {
 public:
     explicit FakeInput(FakeClock& clock) : clock_(clock) {}
 
-    oa::InputResult move_by(std::int32_t dx, std::int32_t dy) override {
+    oa::Result move_by(std::int32_t dx, std::int32_t dy) override {
         log("move", dx, dy);
         ++moves;
         if (move_errors.contains(moves)) return std::unexpected(move_errors[moves]);
@@ -34,13 +34,13 @@ public:
         position.y += dy * kAcceleration;
         return {};
     }
-    oa::InputResult set_cursor(Position to) override {
+    oa::Result set_cursor(Position to) override {
         log("set", to.x, to.y);
         if (set_error) return std::unexpected(*set_error);
         position = to;
         return {};
     }
-    oa::InputResult tap(Key key) override {
+    oa::Result tap(Key key) override {
         log("key", static_cast<int>(key), 0);
         if (key_error) return std::unexpected(*key_error);
         last_input = clock_.monotonic();
