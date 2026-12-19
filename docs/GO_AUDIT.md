@@ -150,13 +150,14 @@ A native implementation has to provide these itself:
 Each entry is a defect or oddity of v1.3.0. **The default is to reproduce
 v1.3.0.** Changing any of them needs explicit approval by the project owner.
 
-Approved so far: **PD-01**, see [ADR 0002](adr/0002-act-only-when-user-is-idle.md).
+Approved so far: **PD-01**, see [ADR 0002](adr/0002-act-only-when-user-is-idle.md),
+and **PD-02**, see [ADR 0003](adr/0003-pause-while-session-is-locked.md).
 All others are open.
 
 | ID | v1.3.0 behavior | Evidence |
 |---|---|---|
 | PD-01 | Moves the mouse even while the user is using the PC. **Change approved** for the C++ build | `engine.go:89`: no idle check |
-| PD-02 | Keeps acting, and logging success, while the session is locked | `engine.go:89`: no session check |
+| PD-02 | Keeps acting, and logging success, while the session is locked. **Change approved** for the C++ build | `engine.go:89`: no session check |
 | PD-03 | Returns the cursor with a relative move, which pointer acceleration can distort | `engine.go:130` |
 | PD-04 | Caps Lock, Num Lock and Scroll Lock are tapped once, so their state flips on every action. Alt can focus the active window's menu | `engine.go:137`, `winput_windows.go:76` |
 | PD-05 | `SendInput` failures are ignored and logged as success | `winput_windows.go:72` |

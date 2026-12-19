@@ -4,8 +4,9 @@
   [MIGRATION.md](MIGRATION.md) validates it.
 - **Baseline:** v1.3.0, as described in [GO_AUDIT.md](GO_AUDIT.md).
 - **Rule:** only the inside changes. Behavior and external contracts stay as in
-  v1.3.0, except for PD-01, approved in
-  [ADR 0002](adr/0002-act-only-when-user-is-idle.md). Anything else that alters behavior is listed in
+  v1.3.0, except for PD-01 and PD-02, approved in
+  [ADR 0002](adr/0002-act-only-when-user-is-idle.md) and
+  [ADR 0003](adr/0003-pause-while-session-is-locked.md). Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -79,7 +80,7 @@ Small, owned by `core`, and only where a test needs to replace something.
 
 | Interface | Operations | Production | In tests |
 |---|---|---|---|
-| Input | move by offset, tap key, time since the last input | `winput` | Records the sequence; idle time set by the test |
+| Input | move by offset, tap key, time since the last input, session locked or not | `winput` | Records the sequence; idle time and lock set by the test |
 | Clock | local time, monotonic time, pause | system clock | Set by the test |
 | Settings storage | read text, write text | `config_file` | In memory, can fail |
 | Autostart | enable, disable | `autostart` | Records the calls |
@@ -143,14 +144,15 @@ and sleeps until then:
 | Switched off | Only on *wake* or *exit* |
 | Active | The earlier of the next action and the next schedule change. If the user is active when an action is due, the action moves to *last user input + interval*, with no extra wake-ups |
 | Lunch or outside hours | The next schedule change |
+| Active, session locked | The unlock notice, the next schedule change, or once per action interval to read the lock state again |
 
 Moments are rounded up to the **same 2 s grid that starts with the engine**, so
 actions and status changes happen when v1.3.0 would make them, apart from the
-postponement above.
+postponement and the pause above.
 
 This is the main risk. A long sleep can miss a changed clock, so the thread must
-also wake on resume from suspend, system time changes and time zone or daylight
-saving changes. The UI thread receives those notices and sets the *wake* event.
+also wake on resume from suspend, system time changes, time zone or daylight
+saving changes, and session lock and unlock. The UI thread receives those notices and sets the *wake* event.
 
 The window keeps its 10 s text refresh while visible. While hidden it stops, and
 the text is refreshed on showing, so the user sees no difference.
@@ -173,6 +175,7 @@ overlap.
 | 8 | Static C++ runtime | Users would need to install the Visual C++ runtime | Roughly 100 to 300 KB in the file | Low: security fixes need a new release | No |
 | 9 | One JSON parser, for `config.json` only | Settings compatibility | Roughly 100 to 200 KB in the file | Medium: must match the loading rules in the schema | No |
 | 10 | Act only when the user is idle (PD-01) | The app moves the mouse while the user works | Negligible | Medium: the app's own input must not count as user activity | **Yes, approved** in ADR 0002 |
+| 11 | Pause while the session is locked (PD-02) | Input cannot reach a locked desktop, yet v1.3.0 logs it as done | Negligible | Medium: a missed unlock notice would leave the app paused, so the state is read again once per interval | **Yes, approved** in ADR 0003 |
 
 ## 7. Destination of every v1.3.0 file
 
@@ -207,15 +210,15 @@ overlap.
 
 ## 8. Pending decisions
 
-PD-01 is approved and part of this design
-([ADR 0002](adr/0002-act-only-when-user-is-idle.md)). The proposal reproduces all
-of `PD-02` to `PD-22` in
+PD-01 and PD-02 are approved and part of this design
+([ADR 0002](adr/0002-act-only-when-user-is-idle.md),
+[ADR 0003](adr/0003-pause-while-session-is-locked.md)). The proposal reproduces all
+of `PD-03` to `PD-22` in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). These are the ones the new
 structure makes easy to change, but **none of them is included**:
 
 | Decision | What would change |
 |---|---|
-| PD-02 | Stop acting while the session is locked; adds a query to the input interface |
 | PD-03 | Restore the exact cursor position |
 | PD-05, PD-11 | Show input, save and autostart errors |
 | PD-10 | Write settings through a temporary file |

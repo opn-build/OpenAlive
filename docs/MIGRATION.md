@@ -60,8 +60,8 @@ stops and the result is reviewed with the owner.
 4. Both versions use the same mutex, so they cannot run together. They run one
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
-6. A difference is a defect, unless an approved decision explains it. So far that
-   is only PD-01.
+6. A difference is a defect, unless an approved decision explains it. So far
+   those are PD-01 and PD-02.
 
 ## Pending decisions
 
@@ -70,7 +70,9 @@ reproduce v1.3.0.
 
 - **PD-01 is approved**: the C++ build does not act while the user is using the PC
   ([ADR 0002](adr/0002-act-only-when-user-is-idle.md)).
-- PD-02 to PD-22 are open. Approvals are best given before phase 2, since several
+- **PD-02 is approved**: it pauses while the session is locked
+  ([ADR 0003](adr/0003-pause-while-session-is-locked.md)).
+- PD-03 to PD-22 are open. Approvals are best given before phase 2, since several
   affect the engine.
 
 ## Safety
