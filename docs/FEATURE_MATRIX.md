@@ -6,6 +6,8 @@ executable** (see [baseline.md](baseline.md) for its hash).
 
 - Paths refer to the tag `v1.3.0`. `PD-nn` entries are defined in
   [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions).
+- Approved exceptions to parity: A10, from [ADR 0002](adr/0002-act-only-when-user-is-idle.md).
+  A3 and A4 are compared with v1.3.0 while nobody uses the PC.
 - *Test*: what covers the feature in the tag. "none" means a side-by-side
   comparison with the v1.3.0 executable is required.
 
@@ -22,6 +24,7 @@ executable** (see [baseline.md](baseline.md) for its hash).
 | A7 | Each action writes one log line, with the key when one was pressed | `engine.go:142` | none | Same text in all 8 languages |
 | A8 | `Available` is always true on Windows; the "simulated" message belongs to the non-Windows stub | `winput_windows.go:62` | none | Not applicable on Windows |
 | A9 | `Start` is idempotent; `Stop` waits for the loop to end | `engine.go:48`, `engine.go:61` | none | Quitting during an action exits cleanly |
+| A10 | **Approved change, not in v1.3.0:** no mouse or key action while the user is using the PC | [ADR 0002](adr/0002-act-only-when-user-is-idle.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
 
 ## Schedule and status
 

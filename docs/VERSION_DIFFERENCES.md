@@ -8,6 +8,9 @@ Compared: tag `v1.3.0` (`82b4ad6`) and the development branch
 `feat/tailscale-walk` (`7149fd4`). "Related" points to the matching entry in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions).
 
+**Approved so far:** PD-01 only, defined in
+[ADR 0002](adr/0002-act-only-when-user-is-idle.md).
+
 ## Behavior
 
 | Area | v1.3.0 | v1.4.0 | Related |

@@ -1,7 +1,8 @@
 # C++23 guidelines
 
 Rules for the C++ build. The structure is in
-[ARCHITECTURE_PROPOSAL.md](ARCHITECTURE_PROPOSAL.md). Behavior comes from v1.3.0.
+[ARCHITECTURE_PROPOSAL.md](ARCHITECTURE_PROPOSAL.md). Behavior comes from v1.3.0,
+plus the changes approved in an ADR.
 
 Items marked *(to verify)* have not been checked against official documentation
 yet, and must be before use.
