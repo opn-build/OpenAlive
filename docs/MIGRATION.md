@@ -8,7 +8,9 @@
 with later work are in [VERSION_DIFFERENCES.md](VERSION_DIFFERENCES.md) and are
 not requirements.
 
-No C++ has been written yet.
+Phases 0 and 1 are finished: native controls with GDI were chosen
+([ADR 0007](adr/0007-native-controls-and-gdi.md)). No product code in C++ has been
+written yet; the prototypes are throwaway code.
 
 ## Goals
 
@@ -27,8 +29,8 @@ in the same session.
 
 | Phase | Work | Finished when |
 |---|---|---|
-| 0. Tools | Install the C++ workload, Windows SDK and CMake; create `feat/cpp23` | An empty program builds with the flags in the guidelines |
-| 1. Prototypes | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
+| 0. Tools (done) | Install the C++ workload, Windows SDK and CMake; create `feat/cpp23` | An empty program builds with the flags in the guidelines |
+| 1. Prototypes (done: **A** chosen) | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
 | 2. Core | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
 | 3. Platform | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
 | 4. Window | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
