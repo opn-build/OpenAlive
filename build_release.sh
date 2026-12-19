@@ -6,7 +6,7 @@
 #   goversioninfo  — go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest
 #   zip
 #   Inno Setup 6.5+ — installed on Windows at "C:\Program Files (x86)\Inno Setup 6"
-#   gh CLI         — authenticated as opn-build
+#   gh CLI         — with the opn-build account logged in (need not be active)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -69,7 +69,7 @@ done
 echo ""
 read -rp "Create GitHub release v$VERSION on opn-build/OpenAlive? (y/N) " answer
 if [[ "$answer" =~ ^[Yy]$ ]]; then
-    gh release create "v$VERSION" \
+    GH_TOKEN="$(gh auth token --user opn-build)" gh release create "v$VERSION" \
         "$RELEASE_DIR/$SETUP" \
         "$RELEASE_DIR/$SETUP.sha256" \
         "$RELEASE_DIR/OpenAlive_Portable_v$VERSION.zip" \
