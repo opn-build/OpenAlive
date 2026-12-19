@@ -24,3 +24,7 @@ add_test(NAME platform COMMAND platform_test)
 add_executable(shell WIN32 shell.cpp ${PROJECT_SOURCE_DIR}/../assets/app.manifest)
 target_compile_definitions(shell PRIVATE _CRT_SECURE_NO_WARNINGS)
 target_link_libraries(shell PRIVATE platform)
+
+# Sends real input, so it is never run by the tests.
+add_executable(real_input_check real_input_check.cpp)
+target_link_libraries(real_input_check PRIVATE platform)

@@ -45,12 +45,15 @@ None of these cases shows a message.
 
 The C++ build then replaces values that the window would not accept by their
 defaults ([ADR 0009](adr/0009-validate-settings-on-load.md)), and accepts work hours
-across midnight ([ADR 0008](adr/0008-overnight-work-hours.md)). Neither is in v1.3.0.
+across midnight ([ADR 0008](adr/0008-overnight-work-hours.md)). It skips a BOM and keeps a
+copy of a damaged file as `config.json.damaged` before the next save
+([ADR 0012](adr/0012-safe-settings-file.md)). None of this is in v1.3.0.
 
 ### Saving
 
 All 15 keys, in the order of the table, as UTF-8 without BOM, with two-space
-indentation, line feeds and no final newline. The file is overwritten in place.
+indentation, line feeds and no final newline. The file is overwritten in place; the
+C++ build replaces it with a complete new one.
 
 ### Time strings
 
@@ -75,9 +78,10 @@ The window limits these fields to 5 characters. Text is saved as typed.
 Four keys are not used by the code in the tag: `status.state`,
 `status.activity`, `settings.err_numeric` and `support.donate_btn`.
 
-The C++ build adds one key, `engine.input_failed`, approved in
-[ADR 0006](adr/0006-report-input-failures.md). It is not part of v1.3.0 and is not
-in this table.
+The C++ build adds three keys: `engine.input_failed`
+([ADR 0006](adr/0006-report-input-failures.md)), `settings.err_save` and
+`settings.err_autostart` ([ADR 0013](adr/0013-report-save-errors.md)). They are not
+part of v1.3.0 and are not in this table.
 
 | Key | English text | Placeholders |
 |---|---|---|

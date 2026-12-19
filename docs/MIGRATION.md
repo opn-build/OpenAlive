@@ -64,7 +64,7 @@ stops and the result is reviewed with the owner.
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
 6. A difference is a defect, unless an approved decision explains it. So far
-   those are PD-01 to PD-05, PD-07 and PD-12.
+   those are PD-01 to PD-07, PD-10 to PD-12, PD-15 and PD-22.
 
 ## Pending decisions
 
@@ -87,7 +87,17 @@ reproduce v1.3.0.
   ([ADR 0009](adr/0009-validate-settings-on-load.md)).
 - **PD-08, PD-09 and PD-13 are kept** as in v1.3.0
   ([ADR 0010](adr/0010-keep-timing-and-time-format.md)).
-- PD-06, PD-10, PD-11 and PD-14 to PD-22 are open.
+- **PD-06 is approved**: opening the app again shows the running window
+  ([ADR 0011](adr/0011-show-running-instance.md)).
+- **PD-10 is approved**: settings are saved without risking the file
+  ([ADR 0012](adr/0012-safe-settings-file.md)).
+- **PD-11 is approved**: errors when saving are shown
+  ([ADR 0013](adr/0013-report-save-errors.md)).
+- **PD-15 is approved**: autostart follows the program if it moves
+  ([ADR 0014](adr/0014-update-autostart-path.md)).
+- **PD-22 is approved**: the tray icon works with the keyboard
+  ([ADR 0015](adr/0015-tray-keyboard.md)).
+- PD-14 and PD-16 to PD-21 are open.
 
 ## Safety
 

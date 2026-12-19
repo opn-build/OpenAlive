@@ -10,8 +10,9 @@
   [ADR 0004](adr/0004-restore-exact-cursor-position.md),
   [ADR 0005](adr/0005-keep-lock-key-state.md) and
   [ADR 0006](adr/0006-report-input-failures.md), PD-07 in
-  [ADR 0008](adr/0008-overnight-work-hours.md) and PD-12 in
-  [ADR 0009](adr/0009-validate-settings-on-load.md). Anything else that alters behavior is listed in
+  [ADR 0008](adr/0008-overnight-work-hours.md), PD-12 in
+  [ADR 0009](adr/0009-validate-settings-on-load.md), and PD-06, PD-10, PD-11, PD-15
+  and PD-22 in ADR 0011 to 0015. Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -81,8 +82,7 @@ as its own library, and its tests run without a window, a mouse or a registry.
 
 ## 3. Interfaces
 
-The core has the first two and the event sink. The other three are added with the
-phase that needs them.
+The core has all but the status view, which is added with the window.
 
 Small, owned by `core`, and only where a test needs to replace something.
 
@@ -90,7 +90,7 @@ Small, owned by `core`, and only where a test needs to replace something.
 |---|---|---|---|
 | Input | move by offset, read and set the cursor position, tap key, time since the last input, session locked or not. Moves and taps report success or an error code | `winput` | Records the sequence; idle time, lock, cursor position and failures set by the test |
 | Clock | local time, monotonic time, pause | system clock | Set by the test |
-| Settings storage | read text, write text | `config_file` | In memory, can fail |
+| Settings storage | read text, write text, keep a copy | `config_file` | In memory, can fail |
 | Autostart | enable, disable | `autostart` | Records the calls |
 | Status view | show status, add log line | `ui` and `tray` | Records the calls |
 | Event sink | publish an engine event | message to the UI thread | List of events |
@@ -230,13 +230,16 @@ PD-01 to PD-05 are approved and part of this design
 [ADR 0005](adr/0005-keep-lock-key-state.md),
 [ADR 0006](adr/0006-report-input-failures.md)), and so are PD-07 and PD-12
 ([ADR 0008](adr/0008-overnight-work-hours.md),
-[ADR 0009](adr/0009-validate-settings-on-load.md)). The design reproduces all
+[ADR 0009](adr/0009-validate-settings-on-load.md)), and PD-06, PD-10, PD-11, PD-15 and
+PD-22 ([ADR 0011](adr/0011-show-running-instance.md),
+[ADR 0012](adr/0012-safe-settings-file.md),
+[ADR 0013](adr/0013-report-save-errors.md),
+[ADR 0014](adr/0014-update-autostart-path.md),
+[ADR 0015](adr/0015-tray-keyboard.md)). The design reproduces all
 the others in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). These are the ones the new
 structure makes easy to change, but **none of them is included**:
 
 | Decision | What would change |
 |---|---|
-| PD-11 | Show save and autostart errors |
-| PD-10 | Write settings through a temporary file |
 | PD-19 | Per-monitor DPI |

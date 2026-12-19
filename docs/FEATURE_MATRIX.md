@@ -84,7 +84,7 @@ executable** (see [baseline.md](baseline.md) for its hash).
 
 | ID | Feature and exact behavior | Source | Test | Acceptance against v1.3.0 |
 |---|---|---|---|---|
-| Y1 | One instance per session; a second launch shows a message and exits (PD-06) | `main.go:186` | none | Also refuses to run beside v1.3.0 |
+| Y1 | One instance per session; a second launch shows a message and exits (PD-06, changed by [ADR 0011](adr/0011-show-running-instance.md)) | `main.go:186` | none | Also refuses to run beside v1.3.0 |
 | Y2 | Autostart written or removed on every save of Settings | `main.go:163` | none | Same registry value |
 | Y3 | Settings load, defaults and save | `config` `Defaults`, `Path`, `Load`, `Snapshot`, `Apply`, `Save` | `config_test.go` | Files exchanged both ways |
 | Y4 | Eight languages with fallback to English | `i18n` `Available`, `SetLang`, `Lang`, `T` | `i18n_test.go` | Same string for every key and language |
