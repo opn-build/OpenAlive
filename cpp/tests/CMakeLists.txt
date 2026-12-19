@@ -9,7 +9,7 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(core_test
-  config_test.cpp i18n_test.cpp json_test.cpp schedule_test.cpp)
+  config_test.cpp engine_test.cpp i18n_test.cpp json_test.cpp presentation_test.cpp schedule_test.cpp)
 target_compile_definitions(core_test PRIVATE
   GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden"
   GO_STRINGS="${PROJECT_SOURCE_DIR}/../internal/i18n/strings.json")

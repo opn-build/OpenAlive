@@ -17,7 +17,7 @@ add_custom_command(
   VERBATIM)
 
 # Logic only: no Windows headers and no Win32 libraries.
-add_library(core STATIC config.cpp i18n.cpp schedule.cpp
+add_library(core STATIC config.cpp engine.cpp i18n.cpp presentation.cpp schedule.cpp
   ${generated}/string_keys.inc ${generated}/string_data.inc)
 target_include_directories(core PUBLIC ${generated})
 target_link_libraries(core PUBLIC json)
