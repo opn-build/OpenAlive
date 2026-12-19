@@ -78,6 +78,32 @@ bool should_show_tray_hint(const Settings& settings, Status status) {
     return !settings.tray_hint_shown && status == Status::active;
 }
 
+std::string_view key_label(Lang lang, Key key) {
+    switch (key) {
+        case Key::shift:
+            return text(lang, "key.shift");
+        case Key::scroll_lock:
+            return text(lang, "key.scroll_lock");
+        case Key::num_lock:
+            return text(lang, "key.num_lock");
+        case Key::caps_lock:
+            return text(lang, "key.caps_lock");
+        case Key::ctrl:
+            return "Ctrl";
+        case Key::alt:
+            return "Alt";
+        case Key::f13:
+            return "F13";
+        case Key::f14:
+            return "F14";
+        case Key::f15:
+            return "F15";
+        case Key::f16:
+            return "F16";
+    }
+    return {};
+}
+
 std::string toggle_text(Lang lang, Status status) {
     return text(lang, "status.toggle_log", {{"label", text(lang, view_of(status).label)}});
 }
@@ -85,7 +111,7 @@ std::string toggle_text(Lang lang, Status status) {
 std::string action_text(Lang lang, const ActionDone& action) {
     std::string key;
     if (action.key)
-        key = " " + text(lang, "engine.key_action", {{"key", kKeyNames[static_cast<std::size_t>(*action.key)]}});
+        key = " " + text(lang, "engine.key_action", {{"key", key_label(lang, *action.key)}});
     return text(lang, "engine.mouse_action", {{"px", std::to_string(action.pixels)}, {"extra", key}});
 }
 
@@ -99,8 +125,6 @@ void ActivityLog::add(int time_of_day, std::string_view message) {
                two_digits(time_of_day % 60) + "] " + std::string(message);
 }
 
-Color Message::color() const { return ok ? Color{30, 120, 30} : Color{160, 30, 30}; }
-
 ScheduleForm ScheduleForm::from(const Settings& s) {
     return {s.schedule_enabled, s.work_start, s.work_end, s.lunch_enabled, s.lunch_start, s.lunch_end};
 }
@@ -108,17 +132,17 @@ ScheduleForm ScheduleForm::from(const Settings& s) {
 bool ScheduleForm::differs_from(const Settings& settings) const { return *this != from(settings); }
 
 Message ScheduleForm::apply(Lang lang, Settings& settings) const {
-    const auto invalid = [&](std::string_view part) {
-        return error(text(lang, "schedule.invalid_time", {{"key", part}}));
+    const auto invalid = [&](StringKey part) {
+        return error(text(lang, "schedule.invalid_time", {{"key", text(lang, part)}}));
     };
     const auto work_from = parse_time(work_start);
     const auto work_to = parse_time(work_end);
-    if (!work_from || !work_to) return invalid("work");
+    if (!work_from || !work_to) return invalid("sched.label_work");
     if (*work_to == *work_from) return error(text(lang, "schedule.err_order_work"));
     if (lunch_enabled) {
         const auto lunch_from = parse_time(lunch_start);
         const auto lunch_to = parse_time(lunch_end);
-        if (!lunch_from || !lunch_to) return invalid("lunch");
+        if (!lunch_from || !lunch_to) return invalid("sched.label_lunch");
         const Shift shift{*work_from, *work_to};
         const bool inside = shift.contains(*lunch_from) && shift.contains(*lunch_to);
         const bool ordered = shift.order(*lunch_from) < shift.order(*lunch_to);
@@ -176,7 +200,7 @@ Message SettingsForm::apply(Lang& lang, Settings& settings) const {
     if (!key) return error(text(lang, "settings.err_invalid_key"));
 
     const std::string_view code = language ? kLanguages[*language].code : std::string_view{};
-    const bool language_changed = !code.empty() && code != settings.language;
+    const bool language_changed = language && static_cast<Lang>(*language) != lang;
 
     settings.mouse_move_pixels = pixels;
     settings.mouse_interval_seconds = interval;

@@ -66,7 +66,8 @@ TEST(Presentation, TrayHintIsShownOnceAndOnlyWhenActive) {
 TEST(Presentation, WritesLogMessages) {
     EXPECT_EQ(toggle_text(Lang::en, Status::manual_off), "Manual toggle \u2192 Manual OFF");
     EXPECT_EQ(action_text(Lang::en, {25, std::nullopt}), "Mouse \u00b125px");
-    EXPECT_EQ(action_text(Lang::en, {3, Key::scroll_lock}), "Mouse \u00b13px + key [scrolllock]");
+    EXPECT_EQ(action_text(Lang::en, {3, Key::scroll_lock}), "Mouse \u00b13px + key [Scroll Lock]");
+    EXPECT_EQ(action_text(Lang::es, {3, Key::caps_lock}), "Mouse \u00b13px + tecla [Bloq May\u00fas]");
     EXPECT_EQ(failure_text(Lang::en, {5}), "Input simulation failed (code 5)");
 }
 
@@ -81,9 +82,14 @@ TEST(Presentation, LogKeepsTwoLinesWithTime) {
     EXPECT_EQ(log.previous(), "[08:05:09] one");
 }
 
-TEST(Presentation, MessageColors) {
-    EXPECT_EQ((Message{"", true}).color(), (Color{30, 120, 30}));
-    EXPECT_EQ((Message{"", false}).color(), (Color{160, 30, 30}));
+TEST(Presentation, KeyNames) {  // ADR 0017
+    EXPECT_EQ(key_label(Lang::en, Key::shift), "Shift");
+    EXPECT_EQ(key_label(Lang::es, Key::shift), "May\u00fas");
+    EXPECT_EQ(key_label(Lang::fr, Key::num_lock), "Verr Num");
+    for (const Key key : {Key::ctrl, Key::alt, Key::f13, Key::f14, Key::f15, Key::f16})
+        EXPECT_EQ(key_label(Lang::es, key), key_label(Lang::en, key));
+    EXPECT_EQ(key_label(Lang::ja, Key::ctrl), "Ctrl");
+    EXPECT_EQ(key_label(Lang::ja, Key::f16), "F16");
 }
 
 TEST(ScheduleForm, StartsUnchanged) {
@@ -123,11 +129,11 @@ TEST(ScheduleForm, RejectsInvalidTimes) {
     const struct {
         const char *work_start, *work_end, *lunch_start, *lunch_end, *error;
     } cases[] = {
-        {"x", "18:00", "13:00", "14:00", "Invalid format for 'work': use HH:MM"},
-        {"08:00", "24:00", "x", "14:00", "Invalid format for 'work': use HH:MM"},
+        {"x", "18:00", "13:00", "14:00", "Invalid format for 'Work': use HH:MM"},
+        {"08:00", "24:00", "x", "14:00", "Invalid format for 'Work': use HH:MM"},
         {"08:00", "08:00", "x", "x", "Work end must be after work start"},
-        {"08:00", "18:00", "x", "14:00", "Invalid format for 'lunch': use HH:MM"},
-        {"08:00", "18:00", "13:00", "", "Invalid format for 'lunch': use HH:MM"},
+        {"08:00", "18:00", "x", "14:00", "Invalid format for 'Lunch': use HH:MM"},
+        {"08:00", "18:00", "13:00", "", "Invalid format for 'Lunch': use HH:MM"},
         {"08:00", "18:00", "14:00", "14:00", "Lunch end must be after lunch start"},
         {"08:00", "18:00", "07:59", "14:00", "Lunch break must fall within work hours"},
         {"08:00", "18:00", "13:00", "18:01", "Lunch break must fall within work hours"},
@@ -251,12 +257,11 @@ TEST(SettingsForm, AppliesAnotherLanguage) {
     EXPECT_EQ(message, (Message{"\u2713 " + std::string(text(Lang::es, "settings.lang_applied")), true}));
 }
 
-// PD-21, as in v1.3.0.
-TEST(SettingsForm, FirstSaveWithoutALanguageReportsItAsApplied) {
+TEST(SettingsForm, FirstSaveWithoutALanguageIsNotAChange) {  // ADR 0019
     Settings settings;
     Lang lang = Lang::en;
     EXPECT_EQ(SettingsForm::from(settings, lang).apply(lang, settings),
-              (Message{"\u2713 Language applied", true}));
+              (Message{"\u2713 Settings saved", true}));
     EXPECT_EQ(settings.language, "en");
 }
 

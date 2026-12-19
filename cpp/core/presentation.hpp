@@ -36,6 +36,9 @@ std::string schedule_summary(Lang lang, const Settings& settings);
 // One-time balloon when the window goes to the tray.
 bool should_show_tray_hint(const Settings& settings, Status status);
 
+// Name of a key as keyboards show it.
+std::string_view key_label(Lang lang, Key key);
+
 // Activity log.
 
 std::string toggle_text(Lang lang, Status status);
@@ -60,7 +63,6 @@ struct Message {
     std::string text;
     bool ok;
 
-    Color color() const;
     bool operator==(const Message&) const = default;
 };
 

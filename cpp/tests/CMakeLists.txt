@@ -21,9 +21,14 @@ add_executable(platform_test platform_test.cpp timer_thread_test.cpp)
 target_link_libraries(platform_test PRIVATE platform GTest::gtest_main)
 add_test(NAME platform COMMAND platform_test)
 
-add_executable(shell WIN32 shell.cpp ${PROJECT_SOURCE_DIR}/../assets/app.manifest)
-target_compile_definitions(shell PRIVATE _CRT_SECURE_NO_WARNINGS)
-target_link_libraries(shell PRIVATE platform)
+# Drives the real window, hidden. Message boxes are answered as soon as they appear.
+add_executable(window_test window_test.cpp ${PROJECT_SOURCE_DIR}/app/app.manifest)
+target_link_libraries(window_test PRIVATE platform GTest::gtest_main)
+add_test(NAME window COMMAND window_test)
+set_tests_properties(core platform window PROPERTIES TIMEOUT 60)
+
+add_executable(shell WIN32 shell.cpp ${PROJECT_SOURCE_DIR}/app/app.rc ${PROJECT_SOURCE_DIR}/app/app.manifest)
+target_link_libraries(shell PRIVATE app)
 
 # Sends real input, so it is never run by the tests.
 add_executable(real_input_check real_input_check.cpp)

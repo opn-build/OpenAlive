@@ -16,4 +16,11 @@ std::wstring to_wide(std::string_view utf8) {
     return wide;
 }
 
+std::string to_utf8(std::wstring_view wide) {
+    const int size = static_cast<int>(wide.size());
+    std::string utf8(WideCharToMultiByte(CP_UTF8, 0, wide.data(), size, nullptr, 0, nullptr, nullptr), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, wide.data(), size, utf8.data(), static_cast<int>(utf8.size()), nullptr, nullptr);
+    return utf8;
+}
+
 }  // namespace oa

@@ -22,6 +22,7 @@ inline std::unexpected<ErrorCode> last_error() { return std::unexpected<ErrorCod
 HANDLE require(HANDLE handle);
 
 std::wstring to_wide(std::string_view utf8);
+std::string to_utf8(std::wstring_view wide);
 
 template <auto Function>
 struct Closer {
