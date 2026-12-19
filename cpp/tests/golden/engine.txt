@@ -1,0 +1,326 @@
+scenario default 10:00:00.000 180000
+set 0 toggle
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 38000 25,25
+log 38080 Mouse ±25px
+move 70000 25,25
+log 70080 Mouse ±25px
+move 102000 25,25
+log 102080 Mouse ±25px
+move 134000 25,25
+log 134080 Mouse ±25px
+move 166000 25,25
+log 166080 Mouse ±25px
+scenario off 10:00:00.000 60000
+status 0 manual_off
+scenario shortest 10:00:00.000 60000
+set 0 toggle
+set 0 interval=5
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 12000 25,25
+log 12080 Mouse ±25px
+move 18000 25,25
+log 18080 Mouse ±25px
+move 24000 25,25
+log 24080 Mouse ±25px
+move 30000 25,25
+log 30080 Mouse ±25px
+move 36000 25,25
+log 36080 Mouse ±25px
+move 42000 25,25
+log 42080 Mouse ±25px
+move 48000 25,25
+log 48080 Mouse ±25px
+move 54000 25,25
+log 54080 Mouse ±25px
+move 60000 25,25
+log 60080 Mouse ±25px
+scenario too_short 10:00:00.000 30000
+set 0 toggle
+set 0 interval=1
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 12000 25,25
+log 12080 Mouse ±25px
+move 18000 25,25
+log 18080 Mouse ±25px
+move 24000 25,25
+log 24080 Mouse ±25px
+move 30000 25,25
+log 30080 Mouse ±25px
+scenario negative 10:00:00.000 30000
+set 0 toggle
+set 0 interval=-3
+set 0 pixels=-4
+status 0 active
+move 6000 1,1
+log 6080 Mouse ±1px
+move 12000 1,1
+log 12080 Mouse ±1px
+move 18000 1,1
+log 18080 Mouse ±1px
+move 24000 1,1
+log 24080 Mouse ±1px
+move 30000 1,1
+log 30080 Mouse ±1px
+scenario odd 10:00:00.000 120000
+set 0 toggle
+set 0 interval=7
+set 0 pixels=500
+status 0 active
+move 6000 500,500
+log 6080 Mouse ±500px
+move 14000 500,500
+log 14080 Mouse ±500px
+move 22000 500,500
+log 22080 Mouse ±500px
+move 30000 500,500
+log 30080 Mouse ±500px
+move 38000 500,500
+log 38080 Mouse ±500px
+move 46000 500,500
+log 46080 Mouse ±500px
+move 54000 500,500
+log 54080 Mouse ±500px
+move 62000 500,500
+log 62080 Mouse ±500px
+move 70000 500,500
+log 70080 Mouse ±500px
+move 78000 500,500
+log 78080 Mouse ±500px
+move 86000 500,500
+log 86080 Mouse ±500px
+move 94000 500,500
+log 94080 Mouse ±500px
+move 102000 500,500
+log 102080 Mouse ±500px
+move 110000 500,500
+log 110080 Mouse ±500px
+move 118000 500,500
+log 118080 Mouse ±500px
+scenario even 10:00:00.000 120000
+set 0 toggle
+set 0 interval=10
+set 0 pixels=0
+status 0 active
+move 6000 1,1
+log 6080 Mouse ±1px
+move 18000 1,1
+log 18080 Mouse ±1px
+move 30000 1,1
+log 30080 Mouse ±1px
+move 42000 1,1
+log 42080 Mouse ±1px
+move 54000 1,1
+log 54080 Mouse ±1px
+move 66000 1,1
+log 66080 Mouse ±1px
+move 78000 1,1
+log 78080 Mouse ±1px
+move 90000 1,1
+log 90080 Mouse ±1px
+move 102000 1,1
+log 102080 Mouse ±1px
+move 114000 1,1
+log 114080 Mouse ±1px
+scenario key 10:00:00.000 60000
+set 0 toggle
+set 0 interval=20
+set 0 key=f15
+status 0 active
+move 6000 25,25
+key 6080 126
+log 6080 Mouse ±25px + key [f15]
+move 28000 25,25
+key 28080 126
+log 28080 Mouse ±25px + key [f15]
+move 50000 25,25
+key 50080 126
+log 50080 Mouse ±25px + key [f15]
+scenario unknown_key 10:00:00.000 60000
+set 0 toggle
+set 0 interval=20
+set 0 key=f99
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 28000 25,25
+log 28080 Mouse ±25px
+move 50000 25,25
+log 50080 Mouse ±25px
+scenario lock_key 10:00:00.000 10000
+set 0 toggle
+set 0 key=capslock
+status 0 active
+move 6000 25,25
+key 6080 20
+log 6080 Mouse ±25px + key [capslock]
+scenario late_toggle 10:00:00.000 60000
+set 12300 toggle
+set 0 interval=10
+set 33100 toggle
+set 51900 toggle
+status 0 manual_off
+status 14000 active
+move 14000 25,25
+log 14080 Mouse ±25px
+move 26000 25,25
+log 26080 Mouse ±25px
+status 34000 manual_off
+status 52000 active
+move 52000 25,25
+log 52080 Mouse ±25px
+scenario quick_toggle 10:00:00.000 20000
+set 2100 toggle
+set 2200 toggle
+set 7900 toggle
+status 0 manual_off
+status 8000 active
+move 8000 25,25
+log 8080 Mouse ±25px
+scenario interval_change 10:00:00.000 120000
+set 0 toggle
+set 0 interval=60
+set 10000 interval=5
+set 70500 pixels=3
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 68000 25,25
+log 68080 Mouse ±25px
+move 74000 3,3
+log 74080 Mouse ±3px
+move 80000 3,3
+log 80080 Mouse ±3px
+move 86000 3,3
+log 86080 Mouse ±3px
+move 92000 3,3
+log 92080 Mouse ±3px
+move 98000 3,3
+log 98080 Mouse ±3px
+move 104000 3,3
+log 104080 Mouse ±3px
+move 110000 3,3
+log 110080 Mouse ±3px
+move 116000 3,3
+log 116080 Mouse ±3px
+scenario work_ends 17:58:30.700 240000
+set 0 toggle
+set 0 interval=15
+set 0 hours=08:00,18:00,,
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 22000 25,25
+log 22080 Mouse ±25px
+move 38000 25,25
+log 38080 Mouse ±25px
+move 54000 25,25
+log 54080 Mouse ±25px
+move 70000 25,25
+log 70080 Mouse ±25px
+move 86000 25,25
+log 86080 Mouse ±25px
+move 102000 25,25
+log 102080 Mouse ±25px
+move 118000 25,25
+log 118080 Mouse ±25px
+move 134000 25,25
+log 134080 Mouse ±25px
+status 150000 outside_hours
+scenario work_starts 07:58:30.700 180000
+set 0 toggle
+set 0 interval=15
+set 0 hours=08:00,18:00,,
+status 0 outside_hours
+status 90000 active
+move 90000 25,25
+log 90080 Mouse ±25px
+move 106000 25,25
+log 106080 Mouse ±25px
+move 122000 25,25
+log 122080 Mouse ±25px
+move 138000 25,25
+log 138080 Mouse ±25px
+move 154000 25,25
+log 154080 Mouse ±25px
+move 170000 25,25
+log 170080 Mouse ±25px
+scenario lunch 12:59:30.250 300000
+set 0 toggle
+set 0 interval=15
+set 0 hours=08:00,18:00,13:00,13:02
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 22000 25,25
+log 22080 Mouse ±25px
+status 30000 lunch
+status 210000 active
+move 210000 25,25
+log 210080 Mouse ±25px
+move 226000 25,25
+log 226080 Mouse ±25px
+move 242000 25,25
+log 242080 Mouse ±25px
+move 258000 25,25
+log 258080 Mouse ±25px
+move 274000 25,25
+log 274080 Mouse ±25px
+move 290000 25,25
+log 290080 Mouse ±25px
+scenario midnight 23:58:30.000 240000
+set 0 toggle
+set 0 interval=15
+set 0 hours=00:01,23:59,,
+status 0 active
+move 6000 25,25
+log 6080 Mouse ±25px
+move 22000 25,25
+log 22080 Mouse ±25px
+move 38000 25,25
+log 38080 Mouse ±25px
+move 54000 25,25
+log 54080 Mouse ±25px
+move 70000 25,25
+log 70080 Mouse ±25px
+move 86000 25,25
+log 86080 Mouse ±25px
+status 90000 outside_hours
+status 150000 active
+move 150000 25,25
+log 150080 Mouse ±25px
+move 166000 25,25
+log 166080 Mouse ±25px
+move 182000 25,25
+log 182080 Mouse ±25px
+move 198000 25,25
+log 198080 Mouse ±25px
+move 214000 25,25
+log 214080 Mouse ±25px
+move 230000 25,25
+log 230080 Mouse ±25px
+scenario overnight 23:59:30.000 120000
+set 0 toggle
+set 0 interval=15
+set 0 hours=22:00,06:00,,
+status 0 outside_hours
+scenario on_grid 07:59:50.000 30000
+set 0 toggle
+set 0 interval=5
+set 0 hours=08:00,18:00,,
+status 0 outside_hours
+status 10000 active
+move 10000 25,25
+log 10080 Mouse ±25px
+move 16000 25,25
+log 16080 Mouse ±25px
+move 22000 25,25
+log 22080 Mouse ±25px
+move 28000 25,25
+log 28080 Mouse ±25px

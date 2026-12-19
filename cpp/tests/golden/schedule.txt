@@ -1,0 +1,2112 @@
+1|1|1|08:00|18:00|13:00|14:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|13:00|14:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|13:00|14:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|13:00|14:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|13:00|14:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|13:00|14:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|13:00|14:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|13:00|14:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|13:00|14:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|13:00|14:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|13:00|14:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|13:00|14:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|13:00|14:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|13:00|14:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|13:00|14:00|08:00:00.000|active|Lunch in 5h 0m
+1|1|1|08:00|18:00|13:00|14:00|08:30:59.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|13:00|14:00|08:31:00.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|13:00|14:00|08:39:00.000|active|Lunch in 4h 21m
+1|1|1|08:00|18:00|13:00|14:00|09:29:59.000|active|Lunch in 3h 30m
+1|1|1|08:00|18:00|13:00|14:00|09:30:30.000|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|13:00|14:00|09:31:00.000|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|13:00|14:00|11:59:59.000|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|13:00|14:00|12:00:00.000|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|13:00|14:00|12:00:59.999|active|Lunch in 59 min
+1|1|1|08:00|18:00|13:00|14:00|12:01:00.000|active|Lunch in 59 min
+1|1|1|08:00|18:00|13:00|14:00|12:30:00.000|active|Lunch in 30 min
+1|1|1|08:00|18:00|13:00|14:00|12:59:59.999|active|Lunch in 0 min
+1|1|1|08:00|18:00|13:00|14:00|13:00:00.000|lunch|Lunch ends in 1h 0m
+1|1|1|08:00|18:00|13:00|14:00|13:30:00.000|lunch|Lunch ends in 30 min
+1|1|1|08:00|18:00|13:00|14:00|14:00:00.000|lunch|Lunch ends in 0 min
+1|1|1|08:00|18:00|13:00|14:00|14:00:59.999|lunch|Lunch ends in 0 min
+1|1|1|08:00|18:00|13:00|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|13:00|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|08:00|18:00|13:00|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|1|08:00|18:00|13:00|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|14:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|13:00|14:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|13:00|14:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|13:00|14:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|13:00|14:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|13:00|14:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|13:00|14:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|13:00|14:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|13:00|14:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|13:00|14:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|13:00|14:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|13:00|14:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|13:00|14:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|13:00|14:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|13:00|14:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|13:00|14:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|13:00|14:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|13:00|14:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|13:00|14:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|13:00|14:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|13:00|14:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|13:00|14:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|13:00|14:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|13:00|14:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|13:00|14:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|13:00|14:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|13:00|14:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|13:00|14:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|13:00|14:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|13:00|14:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|13:00|14:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|13:00|14:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|13:00|14:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|13:00|14:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|13:00|14:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|13:00|14:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|13:00|14:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|13:00|14:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|13:00|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|13:00|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|13:00|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|13:00|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|14:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|13:00|14:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|13:00|14:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|13:00|14:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|13:00|14:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|13:00|14:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|13:00|14:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|13:00|14:00|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|14:00|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|13:00|14:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|14:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|22:00|06:00|01:00|02:00|00:00:00.000|outside_hours|Work starts in 22h 0m
+1|1|1|22:00|06:00|01:00|02:00|00:00:30.000|outside_hours|Work starts in 21h 59m
+1|1|1|22:00|06:00|01:00|02:00|00:59:59.999|outside_hours|Work starts in 21h 0m
+1|1|1|22:00|06:00|01:00|02:00|01:00:00.000|outside_hours|Work starts in 21h 0m
+1|1|1|22:00|06:00|01:00|02:00|01:30:15.500|outside_hours|Work starts in 20h 29m
+1|1|1|22:00|06:00|01:00|02:00|02:00:59.000|outside_hours|Work starts in 19h 59m
+1|1|1|22:00|06:00|01:00|02:00|02:01:00.000|outside_hours|Work starts in 19h 59m
+1|1|1|22:00|06:00|01:00|02:00|05:59:59.000|outside_hours|Work starts in 16h 0m
+1|1|1|22:00|06:00|01:00|02:00|06:00:30.000|outside_hours|Work starts in 15h 59m
+1|1|1|22:00|06:00|01:00|02:00|06:30:00.000|outside_hours|Work starts in 15h 30m
+1|1|1|22:00|06:00|01:00|02:00|07:00:00.000|outside_hours|Work starts in 15h 0m
+1|1|1|22:00|06:00|01:00|02:00|07:59:00.000|outside_hours|Work starts in 14h 1m
+1|1|1|22:00|06:00|01:00|02:00|07:59:00.001|outside_hours|Work starts in 14h 0m
+1|1|1|22:00|06:00|01:00|02:00|07:59:59.999|outside_hours|Work starts in 14h 0m
+1|1|1|22:00|06:00|01:00|02:00|08:00:00.000|outside_hours|Work starts in 14h 0m
+1|1|1|22:00|06:00|01:00|02:00|08:30:59.000|outside_hours|Work starts in 13h 29m
+1|1|1|22:00|06:00|01:00|02:00|08:31:00.000|outside_hours|Work starts in 13h 29m
+1|1|1|22:00|06:00|01:00|02:00|08:39:00.000|outside_hours|Work starts in 13h 21m
+1|1|1|22:00|06:00|01:00|02:00|09:29:59.000|outside_hours|Work starts in 12h 30m
+1|1|1|22:00|06:00|01:00|02:00|09:30:30.000|outside_hours|Work starts in 12h 29m
+1|1|1|22:00|06:00|01:00|02:00|09:31:00.000|outside_hours|Work starts in 12h 29m
+1|1|1|22:00|06:00|01:00|02:00|11:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|22:00|06:00|01:00|02:00|12:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|22:00|06:00|01:00|02:00|12:00:59.999|outside_hours|Work starts in 9h 59m
+1|1|1|22:00|06:00|01:00|02:00|12:01:00.000|outside_hours|Work starts in 9h 59m
+1|1|1|22:00|06:00|01:00|02:00|12:30:00.000|outside_hours|Work starts in 9h 30m
+1|1|1|22:00|06:00|01:00|02:00|12:59:59.999|outside_hours|Work starts in 9h 0m
+1|1|1|22:00|06:00|01:00|02:00|13:00:00.000|outside_hours|Work starts in 9h 0m
+1|1|1|22:00|06:00|01:00|02:00|13:30:00.000|outside_hours|Work starts in 8h 30m
+1|1|1|22:00|06:00|01:00|02:00|14:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|22:00|06:00|01:00|02:00|14:00:59.999|outside_hours|Work starts in 7h 59m
+1|1|1|22:00|06:00|01:00|02:00|14:01:00.000|outside_hours|Work starts in 7h 59m
+1|1|1|22:00|06:00|01:00|02:00|17:00:00.000|outside_hours|Work starts in 5h 0m
+1|1|1|22:00|06:00|01:00|02:00|17:30:00.000|outside_hours|Work starts in 4h 30m
+1|1|1|22:00|06:00|01:00|02:00|17:59:59.000|outside_hours|Work starts in 4h 0m
+1|1|1|22:00|06:00|01:00|02:00|18:00:00.000|outside_hours|Work starts in 4h 0m
+1|1|1|22:00|06:00|01:00|02:00|18:00:59.999|outside_hours|Work starts in 3h 59m
+1|1|1|22:00|06:00|01:00|02:00|18:01:00.000|outside_hours|Work starts in 3h 59m
+1|1|1|22:00|06:00|01:00|02:00|19:00:30.000|outside_hours|Work starts in 2h 59m
+1|1|1|22:00|06:00|01:00|02:00|21:59:59.000|outside_hours|Work starts in 0 min
+1|1|1|22:00|06:00|01:00|02:00|22:00:00.000|outside_hours|Work starts in 24h 0m
+1|1|1|22:00|06:00|01:00|02:00|23:58:59.000|outside_hours|Work starts in 22h 1m
+1|1|1|22:00|06:00|01:00|02:00|23:59:00.000|outside_hours|Work starts in 22h 1m
+1|1|1|22:00|06:00|01:00|02:00|23:59:59.999|outside_hours|Work starts in 22h 0m
+1|1|0|22:00|06:00|01:00|02:00|00:00:00.000|outside_hours|Work starts in 22h 0m
+1|1|0|22:00|06:00|01:00|02:00|00:00:30.000|outside_hours|Work starts in 21h 59m
+1|1|0|22:00|06:00|01:00|02:00|00:59:59.999|outside_hours|Work starts in 21h 0m
+1|1|0|22:00|06:00|01:00|02:00|01:00:00.000|outside_hours|Work starts in 21h 0m
+1|1|0|22:00|06:00|01:00|02:00|01:30:15.500|outside_hours|Work starts in 20h 29m
+1|1|0|22:00|06:00|01:00|02:00|02:00:59.000|outside_hours|Work starts in 19h 59m
+1|1|0|22:00|06:00|01:00|02:00|02:01:00.000|outside_hours|Work starts in 19h 59m
+1|1|0|22:00|06:00|01:00|02:00|05:59:59.000|outside_hours|Work starts in 16h 0m
+1|1|0|22:00|06:00|01:00|02:00|06:00:30.000|outside_hours|Work starts in 15h 59m
+1|1|0|22:00|06:00|01:00|02:00|06:30:00.000|outside_hours|Work starts in 15h 30m
+1|1|0|22:00|06:00|01:00|02:00|07:00:00.000|outside_hours|Work starts in 15h 0m
+1|1|0|22:00|06:00|01:00|02:00|07:59:00.000|outside_hours|Work starts in 14h 1m
+1|1|0|22:00|06:00|01:00|02:00|07:59:00.001|outside_hours|Work starts in 14h 0m
+1|1|0|22:00|06:00|01:00|02:00|07:59:59.999|outside_hours|Work starts in 14h 0m
+1|1|0|22:00|06:00|01:00|02:00|08:00:00.000|outside_hours|Work starts in 14h 0m
+1|1|0|22:00|06:00|01:00|02:00|08:30:59.000|outside_hours|Work starts in 13h 29m
+1|1|0|22:00|06:00|01:00|02:00|08:31:00.000|outside_hours|Work starts in 13h 29m
+1|1|0|22:00|06:00|01:00|02:00|08:39:00.000|outside_hours|Work starts in 13h 21m
+1|1|0|22:00|06:00|01:00|02:00|09:29:59.000|outside_hours|Work starts in 12h 30m
+1|1|0|22:00|06:00|01:00|02:00|09:30:30.000|outside_hours|Work starts in 12h 29m
+1|1|0|22:00|06:00|01:00|02:00|09:31:00.000|outside_hours|Work starts in 12h 29m
+1|1|0|22:00|06:00|01:00|02:00|11:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|22:00|06:00|01:00|02:00|12:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|22:00|06:00|01:00|02:00|12:00:59.999|outside_hours|Work starts in 9h 59m
+1|1|0|22:00|06:00|01:00|02:00|12:01:00.000|outside_hours|Work starts in 9h 59m
+1|1|0|22:00|06:00|01:00|02:00|12:30:00.000|outside_hours|Work starts in 9h 30m
+1|1|0|22:00|06:00|01:00|02:00|12:59:59.999|outside_hours|Work starts in 9h 0m
+1|1|0|22:00|06:00|01:00|02:00|13:00:00.000|outside_hours|Work starts in 9h 0m
+1|1|0|22:00|06:00|01:00|02:00|13:30:00.000|outside_hours|Work starts in 8h 30m
+1|1|0|22:00|06:00|01:00|02:00|14:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|22:00|06:00|01:00|02:00|14:00:59.999|outside_hours|Work starts in 7h 59m
+1|1|0|22:00|06:00|01:00|02:00|14:01:00.000|outside_hours|Work starts in 7h 59m
+1|1|0|22:00|06:00|01:00|02:00|17:00:00.000|outside_hours|Work starts in 5h 0m
+1|1|0|22:00|06:00|01:00|02:00|17:30:00.000|outside_hours|Work starts in 4h 30m
+1|1|0|22:00|06:00|01:00|02:00|17:59:59.000|outside_hours|Work starts in 4h 0m
+1|1|0|22:00|06:00|01:00|02:00|18:00:00.000|outside_hours|Work starts in 4h 0m
+1|1|0|22:00|06:00|01:00|02:00|18:00:59.999|outside_hours|Work starts in 3h 59m
+1|1|0|22:00|06:00|01:00|02:00|18:01:00.000|outside_hours|Work starts in 3h 59m
+1|1|0|22:00|06:00|01:00|02:00|19:00:30.000|outside_hours|Work starts in 2h 59m
+1|1|0|22:00|06:00|01:00|02:00|21:59:59.000|outside_hours|Work starts in 0 min
+1|1|0|22:00|06:00|01:00|02:00|22:00:00.000|outside_hours|Work starts in 24h 0m
+1|1|0|22:00|06:00|01:00|02:00|23:58:59.000|outside_hours|Work starts in 22h 1m
+1|1|0|22:00|06:00|01:00|02:00|23:59:00.000|outside_hours|Work starts in 22h 1m
+1|1|0|22:00|06:00|01:00|02:00|23:59:59.999|outside_hours|Work starts in 22h 0m
+1|0|1|22:00|06:00|01:00|02:00|00:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|00:00:30.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|00:59:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|01:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|01:30:15.500|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|02:00:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|02:01:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|05:59:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|06:00:30.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|06:30:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|07:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|07:59:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|07:59:00.001|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|07:59:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|08:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|08:30:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|08:31:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|08:39:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|09:29:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|09:30:30.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|09:31:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|11:59:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|12:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|12:00:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|12:01:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|12:30:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|12:59:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|13:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|13:30:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|14:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|14:00:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|14:01:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|17:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|17:30:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|17:59:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|18:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|18:00:59.999|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|18:01:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|19:00:30.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|21:59:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|22:00:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|23:58:59.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|23:59:00.000|active|No active schedule
+1|0|1|22:00|06:00|01:00|02:00|23:59:59.999|active|No active schedule
+0|1|1|22:00|06:00|01:00|02:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|22:00|06:00|01:00|02:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|00:00|23:59|12:00|12:00|00:00:00.000|active|Lunch in 12h 0m
+1|1|1|00:00|23:59|12:00|12:00|00:00:30.000|active|Lunch in 11h 59m
+1|1|1|00:00|23:59|12:00|12:00|00:59:59.999|active|Lunch in 11h 0m
+1|1|1|00:00|23:59|12:00|12:00|01:00:00.000|active|Lunch in 11h 0m
+1|1|1|00:00|23:59|12:00|12:00|01:30:15.500|active|Lunch in 10h 29m
+1|1|1|00:00|23:59|12:00|12:00|02:00:59.000|active|Lunch in 9h 59m
+1|1|1|00:00|23:59|12:00|12:00|02:01:00.000|active|Lunch in 9h 59m
+1|1|1|00:00|23:59|12:00|12:00|05:59:59.000|active|Lunch in 6h 0m
+1|1|1|00:00|23:59|12:00|12:00|06:00:30.000|active|Lunch in 5h 59m
+1|1|1|00:00|23:59|12:00|12:00|06:30:00.000|active|Lunch in 5h 30m
+1|1|1|00:00|23:59|12:00|12:00|07:00:00.000|active|Lunch in 5h 0m
+1|1|1|00:00|23:59|12:00|12:00|07:59:00.000|active|Lunch in 4h 1m
+1|1|1|00:00|23:59|12:00|12:00|07:59:00.001|active|Lunch in 4h 0m
+1|1|1|00:00|23:59|12:00|12:00|07:59:59.999|active|Lunch in 4h 0m
+1|1|1|00:00|23:59|12:00|12:00|08:00:00.000|active|Lunch in 4h 0m
+1|1|1|00:00|23:59|12:00|12:00|08:30:59.000|active|Lunch in 3h 29m
+1|1|1|00:00|23:59|12:00|12:00|08:31:00.000|active|Lunch in 3h 29m
+1|1|1|00:00|23:59|12:00|12:00|08:39:00.000|active|Lunch in 3h 21m
+1|1|1|00:00|23:59|12:00|12:00|09:29:59.000|active|Lunch in 2h 30m
+1|1|1|00:00|23:59|12:00|12:00|09:30:30.000|active|Lunch in 2h 29m
+1|1|1|00:00|23:59|12:00|12:00|09:31:00.000|active|Lunch in 2h 29m
+1|1|1|00:00|23:59|12:00|12:00|11:59:59.000|active|Lunch in 0 min
+1|1|1|00:00|23:59|12:00|12:00|12:00:00.000|lunch|Lunch ends in 0 min
+1|1|1|00:00|23:59|12:00|12:00|12:00:59.999|lunch|Lunch ends in 0 min
+1|1|1|00:00|23:59|12:00|12:00|12:01:00.000|active|Work ends in 11h 58m
+1|1|1|00:00|23:59|12:00|12:00|12:30:00.000|active|Work ends in 11h 29m
+1|1|1|00:00|23:59|12:00|12:00|12:59:59.999|active|Work ends in 10h 59m
+1|1|1|00:00|23:59|12:00|12:00|13:00:00.000|active|Work ends in 10h 59m
+1|1|1|00:00|23:59|12:00|12:00|13:30:00.000|active|Work ends in 10h 29m
+1|1|1|00:00|23:59|12:00|12:00|14:00:00.000|active|Work ends in 9h 59m
+1|1|1|00:00|23:59|12:00|12:00|14:00:59.999|active|Work ends in 9h 58m
+1|1|1|00:00|23:59|12:00|12:00|14:01:00.000|active|Work ends in 9h 58m
+1|1|1|00:00|23:59|12:00|12:00|17:00:00.000|active|Work ends in 6h 59m
+1|1|1|00:00|23:59|12:00|12:00|17:30:00.000|active|Work ends in 6h 29m
+1|1|1|00:00|23:59|12:00|12:00|17:59:59.000|active|Work ends in 5h 59m
+1|1|1|00:00|23:59|12:00|12:00|18:00:00.000|active|Work ends in 5h 59m
+1|1|1|00:00|23:59|12:00|12:00|18:00:59.999|active|Work ends in 5h 58m
+1|1|1|00:00|23:59|12:00|12:00|18:01:00.000|active|Work ends in 5h 58m
+1|1|1|00:00|23:59|12:00|12:00|19:00:30.000|active|Work ends in 4h 58m
+1|1|1|00:00|23:59|12:00|12:00|21:59:59.000|active|Work ends in 1h 59m
+1|1|1|00:00|23:59|12:00|12:00|22:00:00.000|active|Work ends in 1h 59m
+1|1|1|00:00|23:59|12:00|12:00|23:58:59.000|active|Work ends in 0 min
+1|1|1|00:00|23:59|12:00|12:00|23:59:00.000|active|Work ends in 0 min
+1|1|1|00:00|23:59|12:00|12:00|23:59:59.999|active|Work ends in 0 min
+1|1|0|00:00|23:59|12:00|12:00|00:00:00.000|active|Work ends in 23h 59m
+1|1|0|00:00|23:59|12:00|12:00|00:00:30.000|active|Work ends in 23h 58m
+1|1|0|00:00|23:59|12:00|12:00|00:59:59.999|active|Work ends in 22h 59m
+1|1|0|00:00|23:59|12:00|12:00|01:00:00.000|active|Work ends in 22h 59m
+1|1|0|00:00|23:59|12:00|12:00|01:30:15.500|active|Work ends in 22h 28m
+1|1|0|00:00|23:59|12:00|12:00|02:00:59.000|active|Work ends in 21h 58m
+1|1|0|00:00|23:59|12:00|12:00|02:01:00.000|active|Work ends in 21h 58m
+1|1|0|00:00|23:59|12:00|12:00|05:59:59.000|active|Work ends in 17h 59m
+1|1|0|00:00|23:59|12:00|12:00|06:00:30.000|active|Work ends in 17h 58m
+1|1|0|00:00|23:59|12:00|12:00|06:30:00.000|active|Work ends in 17h 29m
+1|1|0|00:00|23:59|12:00|12:00|07:00:00.000|active|Work ends in 16h 59m
+1|1|0|00:00|23:59|12:00|12:00|07:59:00.000|active|Work ends in 16h 0m
+1|1|0|00:00|23:59|12:00|12:00|07:59:00.001|active|Work ends in 15h 59m
+1|1|0|00:00|23:59|12:00|12:00|07:59:59.999|active|Work ends in 15h 59m
+1|1|0|00:00|23:59|12:00|12:00|08:00:00.000|active|Work ends in 15h 59m
+1|1|0|00:00|23:59|12:00|12:00|08:30:59.000|active|Work ends in 15h 28m
+1|1|0|00:00|23:59|12:00|12:00|08:31:00.000|active|Work ends in 15h 28m
+1|1|0|00:00|23:59|12:00|12:00|08:39:00.000|active|Work ends in 15h 20m
+1|1|0|00:00|23:59|12:00|12:00|09:29:59.000|active|Work ends in 14h 29m
+1|1|0|00:00|23:59|12:00|12:00|09:30:30.000|active|Work ends in 14h 28m
+1|1|0|00:00|23:59|12:00|12:00|09:31:00.000|active|Work ends in 14h 28m
+1|1|0|00:00|23:59|12:00|12:00|11:59:59.000|active|Work ends in 11h 59m
+1|1|0|00:00|23:59|12:00|12:00|12:00:00.000|active|Work ends in 11h 59m
+1|1|0|00:00|23:59|12:00|12:00|12:00:59.999|active|Work ends in 11h 58m
+1|1|0|00:00|23:59|12:00|12:00|12:01:00.000|active|Work ends in 11h 58m
+1|1|0|00:00|23:59|12:00|12:00|12:30:00.000|active|Work ends in 11h 29m
+1|1|0|00:00|23:59|12:00|12:00|12:59:59.999|active|Work ends in 10h 59m
+1|1|0|00:00|23:59|12:00|12:00|13:00:00.000|active|Work ends in 10h 59m
+1|1|0|00:00|23:59|12:00|12:00|13:30:00.000|active|Work ends in 10h 29m
+1|1|0|00:00|23:59|12:00|12:00|14:00:00.000|active|Work ends in 9h 59m
+1|1|0|00:00|23:59|12:00|12:00|14:00:59.999|active|Work ends in 9h 58m
+1|1|0|00:00|23:59|12:00|12:00|14:01:00.000|active|Work ends in 9h 58m
+1|1|0|00:00|23:59|12:00|12:00|17:00:00.000|active|Work ends in 6h 59m
+1|1|0|00:00|23:59|12:00|12:00|17:30:00.000|active|Work ends in 6h 29m
+1|1|0|00:00|23:59|12:00|12:00|17:59:59.000|active|Work ends in 5h 59m
+1|1|0|00:00|23:59|12:00|12:00|18:00:00.000|active|Work ends in 5h 59m
+1|1|0|00:00|23:59|12:00|12:00|18:00:59.999|active|Work ends in 5h 58m
+1|1|0|00:00|23:59|12:00|12:00|18:01:00.000|active|Work ends in 5h 58m
+1|1|0|00:00|23:59|12:00|12:00|19:00:30.000|active|Work ends in 4h 58m
+1|1|0|00:00|23:59|12:00|12:00|21:59:59.000|active|Work ends in 1h 59m
+1|1|0|00:00|23:59|12:00|12:00|22:00:00.000|active|Work ends in 1h 59m
+1|1|0|00:00|23:59|12:00|12:00|23:58:59.000|active|Work ends in 0 min
+1|1|0|00:00|23:59|12:00|12:00|23:59:00.000|active|Work ends in 0 min
+1|1|0|00:00|23:59|12:00|12:00|23:59:59.999|active|Work ends in 0 min
+1|0|1|00:00|23:59|12:00|12:00|00:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|00:00:30.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|00:59:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|01:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|01:30:15.500|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|02:00:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|02:01:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|05:59:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|06:00:30.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|06:30:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|07:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|07:59:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|07:59:00.001|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|07:59:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|08:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|08:30:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|08:31:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|08:39:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|09:29:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|09:30:30.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|09:31:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|11:59:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|12:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|12:00:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|12:01:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|12:30:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|12:59:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|13:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|13:30:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|14:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|14:00:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|14:01:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|17:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|17:30:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|17:59:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|18:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|18:00:59.999|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|18:01:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|19:00:30.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|21:59:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|22:00:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|23:58:59.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|23:59:00.000|active|No active schedule
+1|0|1|00:00|23:59|12:00|12:00|23:59:59.999|active|No active schedule
+0|1|1|00:00|23:59|12:00|12:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|00:00|23:59|12:00|12:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|18:00|07:00|08:30|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|07:00|08:30|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|07:00|08:30|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|07:00|08:30|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|07:00|08:30|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|07:00|08:30|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|07:00|08:30|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|07:00|08:30|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|07:00|08:30|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|07:00|08:30|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|07:00|08:30|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|07:00|08:30|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|07:00|08:30|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|07:00|08:30|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|07:00|08:30|08:00:00.000|lunch|Lunch ends in 30 min
+1|1|1|08:00|18:00|07:00|08:30|08:30:59.000|lunch|Lunch ends in 0 min
+1|1|1|08:00|18:00|07:00|08:30|08:31:00.000|active|Work ends in 9h 29m
+1|1|1|08:00|18:00|07:00|08:30|08:39:00.000|active|Work ends in 9h 21m
+1|1|1|08:00|18:00|07:00|08:30|09:29:59.000|active|Work ends in 8h 30m
+1|1|1|08:00|18:00|07:00|08:30|09:30:30.000|active|Work ends in 8h 29m
+1|1|1|08:00|18:00|07:00|08:30|09:31:00.000|active|Work ends in 8h 29m
+1|1|1|08:00|18:00|07:00|08:30|11:59:59.000|active|Work ends in 6h 0m
+1|1|1|08:00|18:00|07:00|08:30|12:00:00.000|active|Work ends in 6h 0m
+1|1|1|08:00|18:00|07:00|08:30|12:00:59.999|active|Work ends in 5h 59m
+1|1|1|08:00|18:00|07:00|08:30|12:01:00.000|active|Work ends in 5h 59m
+1|1|1|08:00|18:00|07:00|08:30|12:30:00.000|active|Work ends in 5h 30m
+1|1|1|08:00|18:00|07:00|08:30|12:59:59.999|active|Work ends in 5h 0m
+1|1|1|08:00|18:00|07:00|08:30|13:00:00.000|active|Work ends in 5h 0m
+1|1|1|08:00|18:00|07:00|08:30|13:30:00.000|active|Work ends in 4h 30m
+1|1|1|08:00|18:00|07:00|08:30|14:00:00.000|active|Work ends in 4h 0m
+1|1|1|08:00|18:00|07:00|08:30|14:00:59.999|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|07:00|08:30|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|07:00|08:30|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|08:00|18:00|07:00|08:30|17:30:00.000|active|Work ends in 30 min
+1|1|1|08:00|18:00|07:00|08:30|17:59:59.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|07:00|08:30|18:00:00.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|07:00|08:30|18:00:59.999|active|Work ends in 0 min
+1|1|1|08:00|18:00|07:00|08:30|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|07:00|08:30|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|07:00|08:30|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|07:00|08:30|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|07:00|08:30|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|07:00|08:30|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|07:00|08:30|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|07:00|08:30|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|07:00|08:30|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|07:00|08:30|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|07:00|08:30|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|07:00|08:30|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|07:00|08:30|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|07:00|08:30|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|07:00|08:30|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|07:00|08:30|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|07:00|08:30|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|07:00|08:30|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|07:00|08:30|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|07:00|08:30|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|07:00|08:30|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|07:00|08:30|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|07:00|08:30|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|07:00|08:30|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|07:00|08:30|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|07:00|08:30|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|07:00|08:30|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|07:00|08:30|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|07:00|08:30|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|07:00|08:30|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|07:00|08:30|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|07:00|08:30|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|07:00|08:30|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|07:00|08:30|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|07:00|08:30|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|07:00|08:30|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|07:00|08:30|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|07:00|08:30|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|07:00|08:30|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|07:00|08:30|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|07:00|08:30|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|07:00|08:30|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|07:00|08:30|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|07:00|08:30|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|07:00|08:30|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|07:00|08:30|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|07:00|08:30|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|07:00|08:30|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|07:00|08:30|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|07:00|08:30|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|07:00|08:30|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|07:00|08:30|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|07:00|08:30|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|07:00|08:30|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|07:00|08:30|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|18:00|17:30|19:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|17:30|19:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|17:30|19:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|17:30|19:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|17:30|19:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|17:30|19:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|17:30|19:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|17:30|19:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|17:30|19:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|17:30|19:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|17:30|19:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|17:30|19:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|17:30|19:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|17:30|19:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|17:30|19:00|08:00:00.000|active|Lunch in 9h 30m
+1|1|1|08:00|18:00|17:30|19:00|08:30:59.000|active|Lunch in 8h 59m
+1|1|1|08:00|18:00|17:30|19:00|08:31:00.000|active|Lunch in 8h 59m
+1|1|1|08:00|18:00|17:30|19:00|08:39:00.000|active|Lunch in 8h 51m
+1|1|1|08:00|18:00|17:30|19:00|09:29:59.000|active|Lunch in 8h 0m
+1|1|1|08:00|18:00|17:30|19:00|09:30:30.000|active|Lunch in 7h 59m
+1|1|1|08:00|18:00|17:30|19:00|09:31:00.000|active|Lunch in 7h 59m
+1|1|1|08:00|18:00|17:30|19:00|11:59:59.000|active|Lunch in 5h 30m
+1|1|1|08:00|18:00|17:30|19:00|12:00:00.000|active|Lunch in 5h 30m
+1|1|1|08:00|18:00|17:30|19:00|12:00:59.999|active|Lunch in 5h 29m
+1|1|1|08:00|18:00|17:30|19:00|12:01:00.000|active|Lunch in 5h 29m
+1|1|1|08:00|18:00|17:30|19:00|12:30:00.000|active|Lunch in 5h 0m
+1|1|1|08:00|18:00|17:30|19:00|12:59:59.999|active|Lunch in 4h 30m
+1|1|1|08:00|18:00|17:30|19:00|13:00:00.000|active|Lunch in 4h 30m
+1|1|1|08:00|18:00|17:30|19:00|13:30:00.000|active|Lunch in 4h 0m
+1|1|1|08:00|18:00|17:30|19:00|14:00:00.000|active|Lunch in 3h 30m
+1|1|1|08:00|18:00|17:30|19:00|14:00:59.999|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|17:30|19:00|14:01:00.000|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|17:30|19:00|17:00:00.000|active|Lunch in 30 min
+1|1|1|08:00|18:00|17:30|19:00|17:30:00.000|lunch|Lunch ends in 1h 30m
+1|1|1|08:00|18:00|17:30|19:00|17:59:59.000|lunch|Lunch ends in 1h 0m
+1|1|1|08:00|18:00|17:30|19:00|18:00:00.000|lunch|Lunch ends in 1h 0m
+1|1|1|08:00|18:00|17:30|19:00|18:00:59.999|lunch|Lunch ends in 59 min
+1|1|1|08:00|18:00|17:30|19:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|17:30|19:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|17:30|19:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|17:30|19:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|17:30|19:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|17:30|19:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|17:30|19:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|17:30|19:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|17:30|19:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|17:30|19:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|17:30|19:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|17:30|19:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|17:30|19:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|17:30|19:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|17:30|19:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|17:30|19:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|17:30|19:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|17:30|19:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|17:30|19:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|17:30|19:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|17:30|19:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|17:30|19:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|17:30|19:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|17:30|19:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|17:30|19:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|17:30|19:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|17:30|19:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|17:30|19:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|17:30|19:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|17:30|19:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|17:30|19:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|17:30|19:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|17:30|19:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|17:30|19:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|17:30|19:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|17:30|19:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|17:30|19:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|17:30|19:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|17:30|19:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|17:30|19:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|17:30|19:00|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|17:30|19:00|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|17:30|19:00|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|17:30|19:00|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|17:30|19:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|17:30|19:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|17:30|19:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|17:30|19:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|17:30|19:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|17:30|19:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|17:30|19:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|17:30|19:00|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|17:30|19:00|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|17:30|19:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|17:30|19:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|18:00|14:00|13:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|14:00|13:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|14:00|13:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|14:00|13:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|14:00|13:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|14:00|13:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|14:00|13:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|14:00|13:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|14:00|13:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|14:00|13:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|14:00|13:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|14:00|13:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|14:00|13:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|14:00|13:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|14:00|13:00|08:00:00.000|active|Lunch in 6h 0m
+1|1|1|08:00|18:00|14:00|13:00|08:30:59.000|active|Lunch in 5h 29m
+1|1|1|08:00|18:00|14:00|13:00|08:31:00.000|active|Lunch in 5h 29m
+1|1|1|08:00|18:00|14:00|13:00|08:39:00.000|active|Lunch in 5h 21m
+1|1|1|08:00|18:00|14:00|13:00|09:29:59.000|active|Lunch in 4h 30m
+1|1|1|08:00|18:00|14:00|13:00|09:30:30.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|14:00|13:00|09:31:00.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|14:00|13:00|11:59:59.000|active|Lunch in 2h 0m
+1|1|1|08:00|18:00|14:00|13:00|12:00:00.000|active|Lunch in 2h 0m
+1|1|1|08:00|18:00|14:00|13:00|12:00:59.999|active|Lunch in 1h 59m
+1|1|1|08:00|18:00|14:00|13:00|12:01:00.000|active|Lunch in 1h 59m
+1|1|1|08:00|18:00|14:00|13:00|12:30:00.000|active|Lunch in 1h 30m
+1|1|1|08:00|18:00|14:00|13:00|12:59:59.999|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|14:00|13:00|13:00:00.000|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|14:00|13:00|13:30:00.000|active|Lunch in 30 min
+1|1|1|08:00|18:00|14:00|13:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|1|08:00|18:00|14:00|13:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|14:00|13:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|14:00|13:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|08:00|18:00|14:00|13:00|17:30:00.000|active|Work ends in 30 min
+1|1|1|08:00|18:00|14:00|13:00|17:59:59.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|14:00|13:00|18:00:00.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|14:00|13:00|18:00:59.999|active|Work ends in 0 min
+1|1|1|08:00|18:00|14:00|13:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|14:00|13:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|14:00|13:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|14:00|13:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|14:00|13:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|14:00|13:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|14:00|13:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|14:00|13:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|14:00|13:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|14:00|13:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|14:00|13:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|14:00|13:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|14:00|13:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|14:00|13:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|14:00|13:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|14:00|13:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|14:00|13:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|14:00|13:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|14:00|13:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|14:00|13:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|14:00|13:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|14:00|13:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|14:00|13:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|14:00|13:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|14:00|13:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|14:00|13:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|14:00|13:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|14:00|13:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|14:00|13:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|14:00|13:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|14:00|13:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|14:00|13:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|14:00|13:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|14:00|13:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|14:00|13:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|14:00|13:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|14:00|13:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|14:00|13:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|14:00|13:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|14:00|13:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|14:00|13:00|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|14:00|13:00|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|14:00|13:00|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|14:00|13:00|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|14:00|13:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|14:00|13:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|14:00|13:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|14:00|13:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|14:00|13:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|14:00|13:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|14:00|13:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|14:00|13:00|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|14:00|13:00|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|14:00|13:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|14:00|13:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|x|18:00|13:00|14:00|00:00:00.000|active|Lunch in 13h 0m
+1|1|1|x|18:00|13:00|14:00|00:00:30.000|active|Lunch in 12h 59m
+1|1|1|x|18:00|13:00|14:00|00:59:59.999|active|Lunch in 12h 0m
+1|1|1|x|18:00|13:00|14:00|01:00:00.000|active|Lunch in 12h 0m
+1|1|1|x|18:00|13:00|14:00|01:30:15.500|active|Lunch in 11h 29m
+1|1|1|x|18:00|13:00|14:00|02:00:59.000|active|Lunch in 10h 59m
+1|1|1|x|18:00|13:00|14:00|02:01:00.000|active|Lunch in 10h 59m
+1|1|1|x|18:00|13:00|14:00|05:59:59.000|active|Lunch in 7h 0m
+1|1|1|x|18:00|13:00|14:00|06:00:30.000|active|Lunch in 6h 59m
+1|1|1|x|18:00|13:00|14:00|06:30:00.000|active|Lunch in 6h 30m
+1|1|1|x|18:00|13:00|14:00|07:00:00.000|active|Lunch in 6h 0m
+1|1|1|x|18:00|13:00|14:00|07:59:00.000|active|Lunch in 5h 1m
+1|1|1|x|18:00|13:00|14:00|07:59:00.001|active|Lunch in 5h 0m
+1|1|1|x|18:00|13:00|14:00|07:59:59.999|active|Lunch in 5h 0m
+1|1|1|x|18:00|13:00|14:00|08:00:00.000|active|Lunch in 5h 0m
+1|1|1|x|18:00|13:00|14:00|08:30:59.000|active|Lunch in 4h 29m
+1|1|1|x|18:00|13:00|14:00|08:31:00.000|active|Lunch in 4h 29m
+1|1|1|x|18:00|13:00|14:00|08:39:00.000|active|Lunch in 4h 21m
+1|1|1|x|18:00|13:00|14:00|09:29:59.000|active|Lunch in 3h 30m
+1|1|1|x|18:00|13:00|14:00|09:30:30.000|active|Lunch in 3h 29m
+1|1|1|x|18:00|13:00|14:00|09:31:00.000|active|Lunch in 3h 29m
+1|1|1|x|18:00|13:00|14:00|11:59:59.000|active|Lunch in 1h 0m
+1|1|1|x|18:00|13:00|14:00|12:00:00.000|active|Lunch in 1h 0m
+1|1|1|x|18:00|13:00|14:00|12:00:59.999|active|Lunch in 59 min
+1|1|1|x|18:00|13:00|14:00|12:01:00.000|active|Lunch in 59 min
+1|1|1|x|18:00|13:00|14:00|12:30:00.000|active|Lunch in 30 min
+1|1|1|x|18:00|13:00|14:00|12:59:59.999|active|Lunch in 0 min
+1|1|1|x|18:00|13:00|14:00|13:00:00.000|lunch|Lunch ends in 1h 0m
+1|1|1|x|18:00|13:00|14:00|13:30:00.000|lunch|Lunch ends in 30 min
+1|1|1|x|18:00|13:00|14:00|14:00:00.000|lunch|Lunch ends in 0 min
+1|1|1|x|18:00|13:00|14:00|14:00:59.999|lunch|Lunch ends in 0 min
+1|1|1|x|18:00|13:00|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|x|18:00|13:00|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|x|18:00|13:00|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|1|x|18:00|13:00|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|18:01:00.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|19:00:30.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|21:59:59.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|22:00:00.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|23:58:59.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|23:59:00.000|active|Work ends in 0 min
+1|1|1|x|18:00|13:00|14:00|23:59:59.999|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|00:00:00.000|active|Work ends in 18h 0m
+1|1|0|x|18:00|13:00|14:00|00:00:30.000|active|Work ends in 17h 59m
+1|1|0|x|18:00|13:00|14:00|00:59:59.999|active|Work ends in 17h 0m
+1|1|0|x|18:00|13:00|14:00|01:00:00.000|active|Work ends in 17h 0m
+1|1|0|x|18:00|13:00|14:00|01:30:15.500|active|Work ends in 16h 29m
+1|1|0|x|18:00|13:00|14:00|02:00:59.000|active|Work ends in 15h 59m
+1|1|0|x|18:00|13:00|14:00|02:01:00.000|active|Work ends in 15h 59m
+1|1|0|x|18:00|13:00|14:00|05:59:59.000|active|Work ends in 12h 0m
+1|1|0|x|18:00|13:00|14:00|06:00:30.000|active|Work ends in 11h 59m
+1|1|0|x|18:00|13:00|14:00|06:30:00.000|active|Work ends in 11h 30m
+1|1|0|x|18:00|13:00|14:00|07:00:00.000|active|Work ends in 11h 0m
+1|1|0|x|18:00|13:00|14:00|07:59:00.000|active|Work ends in 10h 1m
+1|1|0|x|18:00|13:00|14:00|07:59:00.001|active|Work ends in 10h 0m
+1|1|0|x|18:00|13:00|14:00|07:59:59.999|active|Work ends in 10h 0m
+1|1|0|x|18:00|13:00|14:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|x|18:00|13:00|14:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|x|18:00|13:00|14:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|x|18:00|13:00|14:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|x|18:00|13:00|14:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|x|18:00|13:00|14:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|x|18:00|13:00|14:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|x|18:00|13:00|14:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|x|18:00|13:00|14:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|x|18:00|13:00|14:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|x|18:00|13:00|14:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|x|18:00|13:00|14:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|x|18:00|13:00|14:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|x|18:00|13:00|14:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|x|18:00|13:00|14:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|x|18:00|13:00|14:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|x|18:00|13:00|14:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|x|18:00|13:00|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|x|18:00|13:00|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|x|18:00|13:00|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|0|x|18:00|13:00|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|18:01:00.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|19:00:30.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|21:59:59.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|22:00:00.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|23:58:59.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|23:59:00.000|active|Work ends in 0 min
+1|1|0|x|18:00|13:00|14:00|23:59:59.999|active|Work ends in 0 min
+1|0|1|x|18:00|13:00|14:00|00:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|00:00:30.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|00:59:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|01:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|01:30:15.500|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|02:00:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|02:01:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|05:59:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|06:00:30.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|06:30:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|07:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|07:59:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|07:59:00.001|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|07:59:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|08:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|08:30:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|08:31:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|08:39:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|09:29:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|09:30:30.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|09:31:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|11:59:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|12:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|12:00:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|12:01:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|12:30:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|12:59:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|13:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|13:30:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|14:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|14:00:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|14:01:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|17:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|17:30:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|17:59:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|18:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|18:00:59.999|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|18:01:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|19:00:30.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|21:59:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|22:00:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|23:58:59.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|23:59:00.000|active|No active schedule
+1|0|1|x|18:00|13:00|14:00|23:59:59.999|active|No active schedule
+0|1|1|x|18:00|13:00|14:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|x|18:00|13:00|14:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|x|13:00|14:00|00:00:00.000|active|Lunch in 13h 0m
+1|1|1|08:00|x|13:00|14:00|00:00:30.000|active|Lunch in 12h 59m
+1|1|1|08:00|x|13:00|14:00|00:59:59.999|active|Lunch in 12h 0m
+1|1|1|08:00|x|13:00|14:00|01:00:00.000|active|Lunch in 12h 0m
+1|1|1|08:00|x|13:00|14:00|01:30:15.500|active|Lunch in 11h 29m
+1|1|1|08:00|x|13:00|14:00|02:00:59.000|active|Lunch in 10h 59m
+1|1|1|08:00|x|13:00|14:00|02:01:00.000|active|Lunch in 10h 59m
+1|1|1|08:00|x|13:00|14:00|05:59:59.000|active|Lunch in 7h 0m
+1|1|1|08:00|x|13:00|14:00|06:00:30.000|active|Lunch in 6h 59m
+1|1|1|08:00|x|13:00|14:00|06:30:00.000|active|Lunch in 6h 30m
+1|1|1|08:00|x|13:00|14:00|07:00:00.000|active|Lunch in 6h 0m
+1|1|1|08:00|x|13:00|14:00|07:59:00.000|active|Lunch in 5h 1m
+1|1|1|08:00|x|13:00|14:00|07:59:00.001|active|Lunch in 5h 0m
+1|1|1|08:00|x|13:00|14:00|07:59:59.999|active|Lunch in 5h 0m
+1|1|1|08:00|x|13:00|14:00|08:00:00.000|active|Lunch in 5h 0m
+1|1|1|08:00|x|13:00|14:00|08:30:59.000|active|Lunch in 4h 29m
+1|1|1|08:00|x|13:00|14:00|08:31:00.000|active|Lunch in 4h 29m
+1|1|1|08:00|x|13:00|14:00|08:39:00.000|active|Lunch in 4h 21m
+1|1|1|08:00|x|13:00|14:00|09:29:59.000|active|Lunch in 3h 30m
+1|1|1|08:00|x|13:00|14:00|09:30:30.000|active|Lunch in 3h 29m
+1|1|1|08:00|x|13:00|14:00|09:31:00.000|active|Lunch in 3h 29m
+1|1|1|08:00|x|13:00|14:00|11:59:59.000|active|Lunch in 1h 0m
+1|1|1|08:00|x|13:00|14:00|12:00:00.000|active|Lunch in 1h 0m
+1|1|1|08:00|x|13:00|14:00|12:00:59.999|active|Lunch in 59 min
+1|1|1|08:00|x|13:00|14:00|12:01:00.000|active|Lunch in 59 min
+1|1|1|08:00|x|13:00|14:00|12:30:00.000|active|Lunch in 30 min
+1|1|1|08:00|x|13:00|14:00|12:59:59.999|active|Lunch in 0 min
+1|1|1|08:00|x|13:00|14:00|13:00:00.000|lunch|Lunch ends in 1h 0m
+1|1|1|08:00|x|13:00|14:00|13:30:00.000|lunch|Lunch ends in 30 min
+1|1|1|08:00|x|13:00|14:00|14:00:00.000|lunch|Lunch ends in 0 min
+1|1|1|08:00|x|13:00|14:00|14:00:59.999|lunch|Lunch ends in 0 min
+1|1|1|08:00|x|13:00|14:00|14:01:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|17:00:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|17:30:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|17:59:59.000|active|—
+1|1|1|08:00|x|13:00|14:00|18:00:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|18:00:59.999|active|—
+1|1|1|08:00|x|13:00|14:00|18:01:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|19:00:30.000|active|—
+1|1|1|08:00|x|13:00|14:00|21:59:59.000|active|—
+1|1|1|08:00|x|13:00|14:00|22:00:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|23:58:59.000|active|—
+1|1|1|08:00|x|13:00|14:00|23:59:00.000|active|—
+1|1|1|08:00|x|13:00|14:00|23:59:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|00:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|00:00:30.000|active|—
+1|1|0|08:00|x|13:00|14:00|00:59:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|01:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|01:30:15.500|active|—
+1|1|0|08:00|x|13:00|14:00|02:00:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|02:01:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|05:59:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|06:00:30.000|active|—
+1|1|0|08:00|x|13:00|14:00|06:30:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|07:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|07:59:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|07:59:00.001|active|—
+1|1|0|08:00|x|13:00|14:00|07:59:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|08:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|08:30:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|08:31:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|08:39:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|09:29:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|09:30:30.000|active|—
+1|1|0|08:00|x|13:00|14:00|09:31:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|11:59:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|12:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|12:00:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|12:01:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|12:30:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|12:59:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|13:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|13:30:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|14:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|14:00:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|14:01:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|17:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|17:30:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|17:59:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|18:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|18:00:59.999|active|—
+1|1|0|08:00|x|13:00|14:00|18:01:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|19:00:30.000|active|—
+1|1|0|08:00|x|13:00|14:00|21:59:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|22:00:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|23:58:59.000|active|—
+1|1|0|08:00|x|13:00|14:00|23:59:00.000|active|—
+1|1|0|08:00|x|13:00|14:00|23:59:59.999|active|—
+1|0|1|08:00|x|13:00|14:00|00:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|00:00:30.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|00:59:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|01:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|01:30:15.500|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|02:00:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|02:01:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|05:59:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|06:00:30.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|06:30:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|07:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|07:59:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|07:59:00.001|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|07:59:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|08:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|08:30:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|08:31:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|08:39:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|09:29:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|09:30:30.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|09:31:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|11:59:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|12:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|12:00:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|12:01:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|12:30:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|12:59:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|13:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|13:30:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|14:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|14:00:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|14:01:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|17:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|17:30:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|17:59:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|18:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|18:00:59.999|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|18:01:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|19:00:30.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|21:59:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|22:00:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|23:58:59.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|23:59:00.000|active|No active schedule
+1|0|1|08:00|x|13:00|14:00|23:59:59.999|active|No active schedule
+0|1|1|08:00|x|13:00|14:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|x|13:00|14:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|18:00|x|14:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|x|14:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|x|14:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|x|14:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|x|14:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|x|14:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|x|14:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|x|14:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|x|14:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|x|14:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|x|14:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|x|14:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|x|14:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|x|14:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|x|14:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|1|08:00|18:00|x|14:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|1|08:00|18:00|x|14:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|1|08:00|18:00|x|14:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|1|08:00|18:00|x|14:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|1|08:00|18:00|x|14:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|1|08:00|18:00|x|14:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|1|08:00|18:00|x|14:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|1|08:00|18:00|x|14:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|1|08:00|18:00|x|14:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|1|08:00|18:00|x|14:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|1|08:00|18:00|x|14:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|1|08:00|18:00|x|14:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|1|08:00|18:00|x|14:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|1|08:00|18:00|x|14:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|1|08:00|18:00|x|14:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|1|08:00|18:00|x|14:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|x|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|x|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|08:00|18:00|x|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|1|08:00|18:00|x|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|x|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|x|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|1|08:00|18:00|x|14:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|x|14:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|x|14:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|x|14:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|x|14:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|x|14:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|x|14:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|x|14:00|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|x|14:00|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|x|14:00|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|x|14:00|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|x|14:00|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|x|14:00|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|x|14:00|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|x|14:00|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|x|14:00|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|x|14:00|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|x|14:00|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|x|14:00|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|x|14:00|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|x|14:00|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|x|14:00|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|x|14:00|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|x|14:00|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|x|14:00|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|x|14:00|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|x|14:00|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|x|14:00|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|x|14:00|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|x|14:00|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|x|14:00|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|x|14:00|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|x|14:00|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|x|14:00|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|x|14:00|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|x|14:00|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|x|14:00|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|x|14:00|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|x|14:00|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|x|14:00|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|x|14:00|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|x|14:00|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|x|14:00|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|x|14:00|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|x|14:00|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|x|14:00|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|x|14:00|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|x|14:00|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|x|14:00|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|x|14:00|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|x|14:00|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|x|14:00|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|x|14:00|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|x|14:00|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|x|14:00|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|08:00|18:00|13:00|x|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|1|08:00|18:00|13:00|x|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|1|08:00|18:00|13:00|x|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|13:00|x|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|1|08:00|18:00|13:00|x|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|1|08:00|18:00|13:00|x|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|13:00|x|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|1|08:00|18:00|13:00|x|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|1|08:00|18:00|13:00|x|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|1|08:00|18:00|13:00|x|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|08:00|18:00|13:00|x|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|1|08:00|18:00|13:00|x|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|1|08:00|18:00|13:00|x|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|13:00|x|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|1|08:00|18:00|13:00|x|08:00:00.000|active|Lunch in 5h 0m
+1|1|1|08:00|18:00|13:00|x|08:30:59.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|13:00|x|08:31:00.000|active|Lunch in 4h 29m
+1|1|1|08:00|18:00|13:00|x|08:39:00.000|active|Lunch in 4h 21m
+1|1|1|08:00|18:00|13:00|x|09:29:59.000|active|Lunch in 3h 30m
+1|1|1|08:00|18:00|13:00|x|09:30:30.000|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|13:00|x|09:31:00.000|active|Lunch in 3h 29m
+1|1|1|08:00|18:00|13:00|x|11:59:59.000|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|13:00|x|12:00:00.000|active|Lunch in 1h 0m
+1|1|1|08:00|18:00|13:00|x|12:00:59.999|active|Lunch in 59 min
+1|1|1|08:00|18:00|13:00|x|12:01:00.000|active|Lunch in 59 min
+1|1|1|08:00|18:00|13:00|x|12:30:00.000|active|Lunch in 30 min
+1|1|1|08:00|18:00|13:00|x|12:59:59.999|active|Lunch in 0 min
+1|1|1|08:00|18:00|13:00|x|13:00:00.000|active|Work ends in 5h 0m
+1|1|1|08:00|18:00|13:00|x|13:30:00.000|active|Work ends in 4h 30m
+1|1|1|08:00|18:00|13:00|x|14:00:00.000|active|Work ends in 4h 0m
+1|1|1|08:00|18:00|13:00|x|14:00:59.999|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|13:00|x|14:01:00.000|active|Work ends in 3h 59m
+1|1|1|08:00|18:00|13:00|x|17:00:00.000|active|Work ends in 1h 0m
+1|1|1|08:00|18:00|13:00|x|17:30:00.000|active|Work ends in 30 min
+1|1|1|08:00|18:00|13:00|x|17:59:59.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|x|18:00:00.000|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|x|18:00:59.999|active|Work ends in 0 min
+1|1|1|08:00|18:00|13:00|x|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|1|08:00|18:00|13:00|x|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|1|08:00|18:00|13:00|x|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|13:00|x|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|1|08:00|18:00|13:00|x|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|13:00|x|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|1|08:00|18:00|13:00|x|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|13:00|x|00:00:00.000|outside_hours|Work starts in 8h 0m
+1|1|0|08:00|18:00|13:00|x|00:00:30.000|outside_hours|Work starts in 7h 59m
+1|1|0|08:00|18:00|13:00|x|00:59:59.999|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|13:00|x|01:00:00.000|outside_hours|Work starts in 7h 0m
+1|1|0|08:00|18:00|13:00|x|01:30:15.500|outside_hours|Work starts in 6h 29m
+1|1|0|08:00|18:00|13:00|x|02:00:59.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|13:00|x|02:01:00.000|outside_hours|Work starts in 5h 59m
+1|1|0|08:00|18:00|13:00|x|05:59:59.000|outside_hours|Work starts in 2h 0m
+1|1|0|08:00|18:00|13:00|x|06:00:30.000|outside_hours|Work starts in 1h 59m
+1|1|0|08:00|18:00|13:00|x|06:30:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|08:00|18:00|13:00|x|07:00:00.000|outside_hours|Work starts in 1h 0m
+1|1|0|08:00|18:00|13:00|x|07:59:00.000|outside_hours|Work starts in 1 min
+1|1|0|08:00|18:00|13:00|x|07:59:00.001|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|13:00|x|07:59:59.999|outside_hours|Work starts in 0 min
+1|1|0|08:00|18:00|13:00|x|08:00:00.000|active|Work ends in 10h 0m
+1|1|0|08:00|18:00|13:00|x|08:30:59.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|13:00|x|08:31:00.000|active|Work ends in 9h 29m
+1|1|0|08:00|18:00|13:00|x|08:39:00.000|active|Work ends in 9h 21m
+1|1|0|08:00|18:00|13:00|x|09:29:59.000|active|Work ends in 8h 30m
+1|1|0|08:00|18:00|13:00|x|09:30:30.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|13:00|x|09:31:00.000|active|Work ends in 8h 29m
+1|1|0|08:00|18:00|13:00|x|11:59:59.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|13:00|x|12:00:00.000|active|Work ends in 6h 0m
+1|1|0|08:00|18:00|13:00|x|12:00:59.999|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|13:00|x|12:01:00.000|active|Work ends in 5h 59m
+1|1|0|08:00|18:00|13:00|x|12:30:00.000|active|Work ends in 5h 30m
+1|1|0|08:00|18:00|13:00|x|12:59:59.999|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|13:00|x|13:00:00.000|active|Work ends in 5h 0m
+1|1|0|08:00|18:00|13:00|x|13:30:00.000|active|Work ends in 4h 30m
+1|1|0|08:00|18:00|13:00|x|14:00:00.000|active|Work ends in 4h 0m
+1|1|0|08:00|18:00|13:00|x|14:00:59.999|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|13:00|x|14:01:00.000|active|Work ends in 3h 59m
+1|1|0|08:00|18:00|13:00|x|17:00:00.000|active|Work ends in 1h 0m
+1|1|0|08:00|18:00|13:00|x|17:30:00.000|active|Work ends in 30 min
+1|1|0|08:00|18:00|13:00|x|17:59:59.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|x|18:00:00.000|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|x|18:00:59.999|active|Work ends in 0 min
+1|1|0|08:00|18:00|13:00|x|18:01:00.000|outside_hours|Work starts in 13h 59m
+1|1|0|08:00|18:00|13:00|x|19:00:30.000|outside_hours|Work starts in 12h 59m
+1|1|0|08:00|18:00|13:00|x|21:59:59.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|13:00|x|22:00:00.000|outside_hours|Work starts in 10h 0m
+1|1|0|08:00|18:00|13:00|x|23:58:59.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|13:00|x|23:59:00.000|outside_hours|Work starts in 8h 1m
+1|1|0|08:00|18:00|13:00|x|23:59:59.999|outside_hours|Work starts in 8h 0m
+1|0|1|08:00|18:00|13:00|x|00:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|00:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|00:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|01:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|01:30:15.500|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|02:00:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|02:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|05:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|06:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|06:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|07:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|07:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|07:59:00.001|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|07:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|08:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|08:30:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|08:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|08:39:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|09:29:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|09:30:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|09:31:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|11:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|12:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|12:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|12:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|12:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|12:59:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|13:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|13:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|14:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|14:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|14:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|17:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|17:30:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|17:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|18:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|18:00:59.999|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|18:01:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|19:00:30.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|21:59:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|22:00:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|23:58:59.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|23:59:00.000|active|No active schedule
+1|0|1|08:00|18:00|13:00|x|23:59:59.999|active|No active schedule
+0|1|1|08:00|18:00|13:00|x|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|08:00|18:00|13:00|x|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|x|x|x|x|00:00:00.000|active|—
+1|1|1|x|x|x|x|00:00:30.000|active|—
+1|1|1|x|x|x|x|00:59:59.999|active|—
+1|1|1|x|x|x|x|01:00:00.000|active|—
+1|1|1|x|x|x|x|01:30:15.500|active|—
+1|1|1|x|x|x|x|02:00:59.000|active|—
+1|1|1|x|x|x|x|02:01:00.000|active|—
+1|1|1|x|x|x|x|05:59:59.000|active|—
+1|1|1|x|x|x|x|06:00:30.000|active|—
+1|1|1|x|x|x|x|06:30:00.000|active|—
+1|1|1|x|x|x|x|07:00:00.000|active|—
+1|1|1|x|x|x|x|07:59:00.000|active|—
+1|1|1|x|x|x|x|07:59:00.001|active|—
+1|1|1|x|x|x|x|07:59:59.999|active|—
+1|1|1|x|x|x|x|08:00:00.000|active|—
+1|1|1|x|x|x|x|08:30:59.000|active|—
+1|1|1|x|x|x|x|08:31:00.000|active|—
+1|1|1|x|x|x|x|08:39:00.000|active|—
+1|1|1|x|x|x|x|09:29:59.000|active|—
+1|1|1|x|x|x|x|09:30:30.000|active|—
+1|1|1|x|x|x|x|09:31:00.000|active|—
+1|1|1|x|x|x|x|11:59:59.000|active|—
+1|1|1|x|x|x|x|12:00:00.000|active|—
+1|1|1|x|x|x|x|12:00:59.999|active|—
+1|1|1|x|x|x|x|12:01:00.000|active|—
+1|1|1|x|x|x|x|12:30:00.000|active|—
+1|1|1|x|x|x|x|12:59:59.999|active|—
+1|1|1|x|x|x|x|13:00:00.000|active|—
+1|1|1|x|x|x|x|13:30:00.000|active|—
+1|1|1|x|x|x|x|14:00:00.000|active|—
+1|1|1|x|x|x|x|14:00:59.999|active|—
+1|1|1|x|x|x|x|14:01:00.000|active|—
+1|1|1|x|x|x|x|17:00:00.000|active|—
+1|1|1|x|x|x|x|17:30:00.000|active|—
+1|1|1|x|x|x|x|17:59:59.000|active|—
+1|1|1|x|x|x|x|18:00:00.000|active|—
+1|1|1|x|x|x|x|18:00:59.999|active|—
+1|1|1|x|x|x|x|18:01:00.000|active|—
+1|1|1|x|x|x|x|19:00:30.000|active|—
+1|1|1|x|x|x|x|21:59:59.000|active|—
+1|1|1|x|x|x|x|22:00:00.000|active|—
+1|1|1|x|x|x|x|23:58:59.000|active|—
+1|1|1|x|x|x|x|23:59:00.000|active|—
+1|1|1|x|x|x|x|23:59:59.999|active|—
+1|1|0|x|x|x|x|00:00:00.000|active|—
+1|1|0|x|x|x|x|00:00:30.000|active|—
+1|1|0|x|x|x|x|00:59:59.999|active|—
+1|1|0|x|x|x|x|01:00:00.000|active|—
+1|1|0|x|x|x|x|01:30:15.500|active|—
+1|1|0|x|x|x|x|02:00:59.000|active|—
+1|1|0|x|x|x|x|02:01:00.000|active|—
+1|1|0|x|x|x|x|05:59:59.000|active|—
+1|1|0|x|x|x|x|06:00:30.000|active|—
+1|1|0|x|x|x|x|06:30:00.000|active|—
+1|1|0|x|x|x|x|07:00:00.000|active|—
+1|1|0|x|x|x|x|07:59:00.000|active|—
+1|1|0|x|x|x|x|07:59:00.001|active|—
+1|1|0|x|x|x|x|07:59:59.999|active|—
+1|1|0|x|x|x|x|08:00:00.000|active|—
+1|1|0|x|x|x|x|08:30:59.000|active|—
+1|1|0|x|x|x|x|08:31:00.000|active|—
+1|1|0|x|x|x|x|08:39:00.000|active|—
+1|1|0|x|x|x|x|09:29:59.000|active|—
+1|1|0|x|x|x|x|09:30:30.000|active|—
+1|1|0|x|x|x|x|09:31:00.000|active|—
+1|1|0|x|x|x|x|11:59:59.000|active|—
+1|1|0|x|x|x|x|12:00:00.000|active|—
+1|1|0|x|x|x|x|12:00:59.999|active|—
+1|1|0|x|x|x|x|12:01:00.000|active|—
+1|1|0|x|x|x|x|12:30:00.000|active|—
+1|1|0|x|x|x|x|12:59:59.999|active|—
+1|1|0|x|x|x|x|13:00:00.000|active|—
+1|1|0|x|x|x|x|13:30:00.000|active|—
+1|1|0|x|x|x|x|14:00:00.000|active|—
+1|1|0|x|x|x|x|14:00:59.999|active|—
+1|1|0|x|x|x|x|14:01:00.000|active|—
+1|1|0|x|x|x|x|17:00:00.000|active|—
+1|1|0|x|x|x|x|17:30:00.000|active|—
+1|1|0|x|x|x|x|17:59:59.000|active|—
+1|1|0|x|x|x|x|18:00:00.000|active|—
+1|1|0|x|x|x|x|18:00:59.999|active|—
+1|1|0|x|x|x|x|18:01:00.000|active|—
+1|1|0|x|x|x|x|19:00:30.000|active|—
+1|1|0|x|x|x|x|21:59:59.000|active|—
+1|1|0|x|x|x|x|22:00:00.000|active|—
+1|1|0|x|x|x|x|23:58:59.000|active|—
+1|1|0|x|x|x|x|23:59:00.000|active|—
+1|1|0|x|x|x|x|23:59:59.999|active|—
+1|0|1|x|x|x|x|00:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|00:00:30.000|active|No active schedule
+1|0|1|x|x|x|x|00:59:59.999|active|No active schedule
+1|0|1|x|x|x|x|01:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|01:30:15.500|active|No active schedule
+1|0|1|x|x|x|x|02:00:59.000|active|No active schedule
+1|0|1|x|x|x|x|02:01:00.000|active|No active schedule
+1|0|1|x|x|x|x|05:59:59.000|active|No active schedule
+1|0|1|x|x|x|x|06:00:30.000|active|No active schedule
+1|0|1|x|x|x|x|06:30:00.000|active|No active schedule
+1|0|1|x|x|x|x|07:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|07:59:00.000|active|No active schedule
+1|0|1|x|x|x|x|07:59:00.001|active|No active schedule
+1|0|1|x|x|x|x|07:59:59.999|active|No active schedule
+1|0|1|x|x|x|x|08:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|08:30:59.000|active|No active schedule
+1|0|1|x|x|x|x|08:31:00.000|active|No active schedule
+1|0|1|x|x|x|x|08:39:00.000|active|No active schedule
+1|0|1|x|x|x|x|09:29:59.000|active|No active schedule
+1|0|1|x|x|x|x|09:30:30.000|active|No active schedule
+1|0|1|x|x|x|x|09:31:00.000|active|No active schedule
+1|0|1|x|x|x|x|11:59:59.000|active|No active schedule
+1|0|1|x|x|x|x|12:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|12:00:59.999|active|No active schedule
+1|0|1|x|x|x|x|12:01:00.000|active|No active schedule
+1|0|1|x|x|x|x|12:30:00.000|active|No active schedule
+1|0|1|x|x|x|x|12:59:59.999|active|No active schedule
+1|0|1|x|x|x|x|13:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|13:30:00.000|active|No active schedule
+1|0|1|x|x|x|x|14:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|14:00:59.999|active|No active schedule
+1|0|1|x|x|x|x|14:01:00.000|active|No active schedule
+1|0|1|x|x|x|x|17:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|17:30:00.000|active|No active schedule
+1|0|1|x|x|x|x|17:59:59.000|active|No active schedule
+1|0|1|x|x|x|x|18:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|18:00:59.999|active|No active schedule
+1|0|1|x|x|x|x|18:01:00.000|active|No active schedule
+1|0|1|x|x|x|x|19:00:30.000|active|No active schedule
+1|0|1|x|x|x|x|21:59:59.000|active|No active schedule
+1|0|1|x|x|x|x|22:00:00.000|active|No active schedule
+1|0|1|x|x|x|x|23:58:59.000|active|No active schedule
+1|0|1|x|x|x|x|23:59:00.000|active|No active schedule
+1|0|1|x|x|x|x|23:59:59.999|active|No active schedule
+0|1|1|x|x|x|x|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|x|x|x|x|23:59:59.999|manual_off|No event (manual OFF)
+1|1|1|09:30|09:30|09:30|09:30|00:00:00.000|outside_hours|Work starts in 9h 30m
+1|1|1|09:30|09:30|09:30|09:30|00:00:30.000|outside_hours|Work starts in 9h 29m
+1|1|1|09:30|09:30|09:30|09:30|00:59:59.999|outside_hours|Work starts in 8h 30m
+1|1|1|09:30|09:30|09:30|09:30|01:00:00.000|outside_hours|Work starts in 8h 30m
+1|1|1|09:30|09:30|09:30|09:30|01:30:15.500|outside_hours|Work starts in 7h 59m
+1|1|1|09:30|09:30|09:30|09:30|02:00:59.000|outside_hours|Work starts in 7h 29m
+1|1|1|09:30|09:30|09:30|09:30|02:01:00.000|outside_hours|Work starts in 7h 29m
+1|1|1|09:30|09:30|09:30|09:30|05:59:59.000|outside_hours|Work starts in 3h 30m
+1|1|1|09:30|09:30|09:30|09:30|06:00:30.000|outside_hours|Work starts in 3h 29m
+1|1|1|09:30|09:30|09:30|09:30|06:30:00.000|outside_hours|Work starts in 3h 0m
+1|1|1|09:30|09:30|09:30|09:30|07:00:00.000|outside_hours|Work starts in 2h 30m
+1|1|1|09:30|09:30|09:30|09:30|07:59:00.000|outside_hours|Work starts in 1h 31m
+1|1|1|09:30|09:30|09:30|09:30|07:59:00.001|outside_hours|Work starts in 1h 30m
+1|1|1|09:30|09:30|09:30|09:30|07:59:59.999|outside_hours|Work starts in 1h 30m
+1|1|1|09:30|09:30|09:30|09:30|08:00:00.000|outside_hours|Work starts in 1h 30m
+1|1|1|09:30|09:30|09:30|09:30|08:30:59.000|outside_hours|Work starts in 59 min
+1|1|1|09:30|09:30|09:30|09:30|08:31:00.000|outside_hours|Work starts in 59 min
+1|1|1|09:30|09:30|09:30|09:30|08:39:00.000|outside_hours|Work starts in 51 min
+1|1|1|09:30|09:30|09:30|09:30|09:29:59.000|outside_hours|Work starts in 0 min
+1|1|1|09:30|09:30|09:30|09:30|09:30:30.000|lunch|Lunch ends in 0 min
+1|1|1|09:30|09:30|09:30|09:30|09:31:00.000|outside_hours|Work starts in 23h 59m
+1|1|1|09:30|09:30|09:30|09:30|11:59:59.000|outside_hours|Work starts in 21h 30m
+1|1|1|09:30|09:30|09:30|09:30|12:00:00.000|outside_hours|Work starts in 21h 30m
+1|1|1|09:30|09:30|09:30|09:30|12:00:59.999|outside_hours|Work starts in 21h 29m
+1|1|1|09:30|09:30|09:30|09:30|12:01:00.000|outside_hours|Work starts in 21h 29m
+1|1|1|09:30|09:30|09:30|09:30|12:30:00.000|outside_hours|Work starts in 21h 0m
+1|1|1|09:30|09:30|09:30|09:30|12:59:59.999|outside_hours|Work starts in 20h 30m
+1|1|1|09:30|09:30|09:30|09:30|13:00:00.000|outside_hours|Work starts in 20h 30m
+1|1|1|09:30|09:30|09:30|09:30|13:30:00.000|outside_hours|Work starts in 20h 0m
+1|1|1|09:30|09:30|09:30|09:30|14:00:00.000|outside_hours|Work starts in 19h 30m
+1|1|1|09:30|09:30|09:30|09:30|14:00:59.999|outside_hours|Work starts in 19h 29m
+1|1|1|09:30|09:30|09:30|09:30|14:01:00.000|outside_hours|Work starts in 19h 29m
+1|1|1|09:30|09:30|09:30|09:30|17:00:00.000|outside_hours|Work starts in 16h 30m
+1|1|1|09:30|09:30|09:30|09:30|17:30:00.000|outside_hours|Work starts in 16h 0m
+1|1|1|09:30|09:30|09:30|09:30|17:59:59.000|outside_hours|Work starts in 15h 30m
+1|1|1|09:30|09:30|09:30|09:30|18:00:00.000|outside_hours|Work starts in 15h 30m
+1|1|1|09:30|09:30|09:30|09:30|18:00:59.999|outside_hours|Work starts in 15h 29m
+1|1|1|09:30|09:30|09:30|09:30|18:01:00.000|outside_hours|Work starts in 15h 29m
+1|1|1|09:30|09:30|09:30|09:30|19:00:30.000|outside_hours|Work starts in 14h 29m
+1|1|1|09:30|09:30|09:30|09:30|21:59:59.000|outside_hours|Work starts in 11h 30m
+1|1|1|09:30|09:30|09:30|09:30|22:00:00.000|outside_hours|Work starts in 11h 30m
+1|1|1|09:30|09:30|09:30|09:30|23:58:59.000|outside_hours|Work starts in 9h 31m
+1|1|1|09:30|09:30|09:30|09:30|23:59:00.000|outside_hours|Work starts in 9h 31m
+1|1|1|09:30|09:30|09:30|09:30|23:59:59.999|outside_hours|Work starts in 9h 30m
+1|1|0|09:30|09:30|09:30|09:30|00:00:00.000|outside_hours|Work starts in 9h 30m
+1|1|0|09:30|09:30|09:30|09:30|00:00:30.000|outside_hours|Work starts in 9h 29m
+1|1|0|09:30|09:30|09:30|09:30|00:59:59.999|outside_hours|Work starts in 8h 30m
+1|1|0|09:30|09:30|09:30|09:30|01:00:00.000|outside_hours|Work starts in 8h 30m
+1|1|0|09:30|09:30|09:30|09:30|01:30:15.500|outside_hours|Work starts in 7h 59m
+1|1|0|09:30|09:30|09:30|09:30|02:00:59.000|outside_hours|Work starts in 7h 29m
+1|1|0|09:30|09:30|09:30|09:30|02:01:00.000|outside_hours|Work starts in 7h 29m
+1|1|0|09:30|09:30|09:30|09:30|05:59:59.000|outside_hours|Work starts in 3h 30m
+1|1|0|09:30|09:30|09:30|09:30|06:00:30.000|outside_hours|Work starts in 3h 29m
+1|1|0|09:30|09:30|09:30|09:30|06:30:00.000|outside_hours|Work starts in 3h 0m
+1|1|0|09:30|09:30|09:30|09:30|07:00:00.000|outside_hours|Work starts in 2h 30m
+1|1|0|09:30|09:30|09:30|09:30|07:59:00.000|outside_hours|Work starts in 1h 31m
+1|1|0|09:30|09:30|09:30|09:30|07:59:00.001|outside_hours|Work starts in 1h 30m
+1|1|0|09:30|09:30|09:30|09:30|07:59:59.999|outside_hours|Work starts in 1h 30m
+1|1|0|09:30|09:30|09:30|09:30|08:00:00.000|outside_hours|Work starts in 1h 30m
+1|1|0|09:30|09:30|09:30|09:30|08:30:59.000|outside_hours|Work starts in 59 min
+1|1|0|09:30|09:30|09:30|09:30|08:31:00.000|outside_hours|Work starts in 59 min
+1|1|0|09:30|09:30|09:30|09:30|08:39:00.000|outside_hours|Work starts in 51 min
+1|1|0|09:30|09:30|09:30|09:30|09:29:59.000|outside_hours|Work starts in 0 min
+1|1|0|09:30|09:30|09:30|09:30|09:30:30.000|active|Work ends in 0 min
+1|1|0|09:30|09:30|09:30|09:30|09:31:00.000|outside_hours|Work starts in 23h 59m
+1|1|0|09:30|09:30|09:30|09:30|11:59:59.000|outside_hours|Work starts in 21h 30m
+1|1|0|09:30|09:30|09:30|09:30|12:00:00.000|outside_hours|Work starts in 21h 30m
+1|1|0|09:30|09:30|09:30|09:30|12:00:59.999|outside_hours|Work starts in 21h 29m
+1|1|0|09:30|09:30|09:30|09:30|12:01:00.000|outside_hours|Work starts in 21h 29m
+1|1|0|09:30|09:30|09:30|09:30|12:30:00.000|outside_hours|Work starts in 21h 0m
+1|1|0|09:30|09:30|09:30|09:30|12:59:59.999|outside_hours|Work starts in 20h 30m
+1|1|0|09:30|09:30|09:30|09:30|13:00:00.000|outside_hours|Work starts in 20h 30m
+1|1|0|09:30|09:30|09:30|09:30|13:30:00.000|outside_hours|Work starts in 20h 0m
+1|1|0|09:30|09:30|09:30|09:30|14:00:00.000|outside_hours|Work starts in 19h 30m
+1|1|0|09:30|09:30|09:30|09:30|14:00:59.999|outside_hours|Work starts in 19h 29m
+1|1|0|09:30|09:30|09:30|09:30|14:01:00.000|outside_hours|Work starts in 19h 29m
+1|1|0|09:30|09:30|09:30|09:30|17:00:00.000|outside_hours|Work starts in 16h 30m
+1|1|0|09:30|09:30|09:30|09:30|17:30:00.000|outside_hours|Work starts in 16h 0m
+1|1|0|09:30|09:30|09:30|09:30|17:59:59.000|outside_hours|Work starts in 15h 30m
+1|1|0|09:30|09:30|09:30|09:30|18:00:00.000|outside_hours|Work starts in 15h 30m
+1|1|0|09:30|09:30|09:30|09:30|18:00:59.999|outside_hours|Work starts in 15h 29m
+1|1|0|09:30|09:30|09:30|09:30|18:01:00.000|outside_hours|Work starts in 15h 29m
+1|1|0|09:30|09:30|09:30|09:30|19:00:30.000|outside_hours|Work starts in 14h 29m
+1|1|0|09:30|09:30|09:30|09:30|21:59:59.000|outside_hours|Work starts in 11h 30m
+1|1|0|09:30|09:30|09:30|09:30|22:00:00.000|outside_hours|Work starts in 11h 30m
+1|1|0|09:30|09:30|09:30|09:30|23:58:59.000|outside_hours|Work starts in 9h 31m
+1|1|0|09:30|09:30|09:30|09:30|23:59:00.000|outside_hours|Work starts in 9h 31m
+1|1|0|09:30|09:30|09:30|09:30|23:59:59.999|outside_hours|Work starts in 9h 30m
+1|0|1|09:30|09:30|09:30|09:30|00:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|00:00:30.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|00:59:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|01:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|01:30:15.500|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|02:00:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|02:01:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|05:59:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|06:00:30.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|06:30:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|07:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|07:59:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|07:59:00.001|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|07:59:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|08:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|08:30:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|08:31:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|08:39:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|09:29:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|09:30:30.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|09:31:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|11:59:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|12:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|12:00:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|12:01:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|12:30:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|12:59:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|13:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|13:30:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|14:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|14:00:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|14:01:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|17:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|17:30:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|17:59:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|18:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|18:00:59.999|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|18:01:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|19:00:30.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|21:59:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|22:00:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|23:58:59.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|23:59:00.000|active|No active schedule
+1|0|1|09:30|09:30|09:30|09:30|23:59:59.999|active|No active schedule
+0|1|1|09:30|09:30|09:30|09:30|00:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|00:00:30.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|00:59:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|01:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|01:30:15.500|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|02:00:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|02:01:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|05:59:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|06:00:30.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|06:30:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|07:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|07:59:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|07:59:00.001|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|07:59:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|08:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|08:30:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|08:31:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|08:39:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|09:29:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|09:30:30.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|09:31:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|11:59:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|12:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|12:00:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|12:01:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|12:30:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|12:59:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|13:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|13:30:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|14:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|14:00:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|14:01:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|17:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|17:30:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|17:59:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|18:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|18:00:59.999|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|18:01:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|19:00:30.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|21:59:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|22:00:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|23:58:59.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|23:59:00.000|manual_off|No event (manual OFF)
+0|1|1|09:30|09:30|09:30|09:30|23:59:59.999|manual_off|No event (manual OFF)

@@ -1,0 +1,134 @@
+package engine
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"testing/synctest"
+	"time"
+
+	"openalive/internal/config"
+	"openalive/internal/i18n"
+	"openalive/internal/schedule"
+	"openalive/internal/winput"
+)
+
+type change struct {
+	at   time.Duration
+	name string
+	do   func(*config.Store, *schedule.Scheduler)
+}
+
+// Runs the real engine on a simulated clock. One line per fact, with the time in
+// milliseconds since the engine started:
+//
+//	scenario <name> <local start time> <length>
+//	set <time> <what>
+//	status|move|key|log <time> <value>
+func TestGoldenEngine(t *testing.T) {
+	i18n.SetLang("en")
+	var out strings.Builder
+	set := func(at time.Duration, name string, do func(*config.Config)) change {
+		return change{at, name, func(c *config.Store, _ *schedule.Scheduler) { c.Apply(do) }}
+	}
+	toggle := func(at time.Duration) change {
+		return change{at, "toggle", func(_ *config.Store, s *schedule.Scheduler) { s.ToggleManual() }}
+	}
+	interval := func(at time.Duration, n int) change {
+		return set(at, fmt.Sprintf("interval=%d", n), func(c *config.Config) { c.MouseIntervalSeconds = n })
+	}
+	pixels := func(at time.Duration, n int) change {
+		return set(at, fmt.Sprintf("pixels=%d", n), func(c *config.Config) { c.MouseMovePixels = n })
+	}
+	key := func(at time.Duration, name string) change {
+		return set(at, "key="+name, func(c *config.Config) { c.KeystrokeEnabled, c.KeystrokeKey = name != "", name })
+	}
+	hours := func(ws, we, ls, le string) change {
+		return set(0, "hours="+ws+","+we+","+ls+","+le, func(c *config.Config) {
+			c.ScheduleEnabled, c.LunchEnabled = true, ls != ""
+			c.WorkStart, c.WorkEnd, c.LunchStart, c.LunchEnd = ws, we, ls, le
+		})
+	}
+
+	scenarios := []struct {
+		name, start string
+		length      time.Duration
+		changes     []change
+	}{
+		{"default", "10:00:00.000", 3 * time.Minute, []change{toggle(0)}},
+		{"off", "10:00:00.000", time.Minute, nil},
+		{"shortest", "10:00:00.000", time.Minute, []change{toggle(0), interval(0, 5)}},
+		{"too_short", "10:00:00.000", 30 * time.Second, []change{toggle(0), interval(0, 1)}},
+		{"negative", "10:00:00.000", 30 * time.Second, []change{toggle(0), interval(0, -3), pixels(0, -4)}},
+		{"odd", "10:00:00.000", 2 * time.Minute, []change{toggle(0), interval(0, 7), pixels(0, 500)}},
+		{"even", "10:00:00.000", 2 * time.Minute, []change{toggle(0), interval(0, 10), pixels(0, 0)}},
+		{"key", "10:00:00.000", time.Minute, []change{toggle(0), interval(0, 20), key(0, "f15")}},
+		{"unknown_key", "10:00:00.000", time.Minute, []change{toggle(0), interval(0, 20), key(0, "f99")}},
+		{"lock_key", "10:00:00.000", 10 * time.Second, []change{toggle(0), key(0, "capslock")}},
+		{"late_toggle", "10:00:00.000", time.Minute, []change{toggle(12300 * time.Millisecond), interval(0, 10), toggle(33100 * time.Millisecond), toggle(51900 * time.Millisecond)}},
+		{"quick_toggle", "10:00:00.000", 20 * time.Second, []change{toggle(2100 * time.Millisecond), toggle(2200 * time.Millisecond), toggle(7900 * time.Millisecond)}},
+		{"interval_change", "10:00:00.000", 2 * time.Minute, []change{toggle(0), interval(0, 60), interval(10*time.Second, 5), pixels(70500*time.Millisecond, 3)}},
+		{"work_ends", "17:58:30.700", 4 * time.Minute, []change{toggle(0), interval(0, 15), hours("08:00", "18:00", "", "")}},
+		{"work_starts", "07:58:30.700", 3 * time.Minute, []change{toggle(0), interval(0, 15), hours("08:00", "18:00", "", "")}},
+		{"lunch", "12:59:30.250", 5 * time.Minute, []change{toggle(0), interval(0, 15), hours("08:00", "18:00", "13:00", "13:02")}},
+		{"midnight", "23:58:30.000", 4 * time.Minute, []change{toggle(0), interval(0, 15), hours("00:01", "23:59", "", "")}},
+		{"overnight", "23:59:30.000", 2 * time.Minute, []change{toggle(0), interval(0, 15), hours("22:00", "06:00", "", "")}},
+		{"on_grid", "07:59:50.000", 30 * time.Second, []change{toggle(0), interval(0, 5), hours("08:00", "18:00", "", "")}},
+	}
+
+	for _, sc := range scenarios {
+		synctest.Test(t, func(t *testing.T) {
+			day := time.Date(2000, 1, 2, 0, 0, 0, 0, time.UTC)
+			clock, err := time.Parse("15:04:05.000", sc.start)
+			if err != nil {
+				t.Fatal(err)
+			}
+			begin := day.Add(time.Duration(clock.Hour())*time.Hour + time.Duration(clock.Minute())*time.Minute +
+				time.Duration(clock.Second())*time.Second + time.Duration(clock.Nanosecond()))
+			time.Sleep(time.Until(begin))
+
+			cfg := config.Load(filepath.Join(t.TempDir(), "none.json"))
+			sched := schedule.New(cfg)
+			start := time.Now()
+			line := func(kind string, value any) {
+				fmt.Fprintf(&out, "%s %d %v\n", kind, time.Since(start).Milliseconds(), value)
+			}
+			fmt.Fprintf(&out, "scenario %s %s %d\n", sc.name, sc.start, sc.length.Milliseconds())
+			for _, c := range sc.changes {
+				fmt.Fprintf(&out, "set %d %s\n", c.at.Milliseconds(), c.name)
+				if c.at == 0 {
+					c.do(cfg, sched)
+				}
+			}
+			outward := true
+			winput.OnMove = func(dx, dy int) {
+				if outward {
+					line("move", fmt.Sprintf("%d,%d", abs(dx), abs(dy)))
+				}
+				outward = !outward
+			}
+			winput.OnTap = func(vk uint16) { line("key", vk) }
+			e := New(cfg, sched, func(_, msg string) { line("log", msg) }, func(s string) { line("status", s) })
+			e.Start()
+			for _, c := range sc.changes {
+				if c.at > 0 {
+					go func() { time.Sleep(c.at - time.Since(start)); c.do(cfg, sched) }()
+				}
+			}
+			time.Sleep(sc.length - time.Since(start) + time.Millisecond)
+			e.Stop()
+		})
+	}
+	if err := os.WriteFile(filepath.Join(os.Getenv("GOLDEN_DIR"), "engine.txt"), []byte(out.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func abs(n int) int {
+	if n < 0 {
+		return -n
+	}
+	return n
+}

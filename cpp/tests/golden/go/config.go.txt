@@ -1,0 +1,71 @@
+package config
+
+import (
+	"encoding/hex"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// One line per case: the file in hexadecimal, then what v1.3.0 saves after
+// loading it, also in hexadecimal.
+func TestGoldenConfig(t *testing.T) {
+	var cases []string
+	add := func(s ...string) { cases = append(cases, s...) }
+
+	add("", " ", "{}", "{ }\n", "null", "[]", "1", `"x"`, "{", "{not valid json", `{"language":"es",}`,
+		"\xEF\xBB\xBF{\"language\":\"es\"}", `{"language":"es"} x`, `{"language":"es"}{}`,
+		"{\"language\":\"es\"}\x00", "// c\n{}", `{"mouse_move_pixels": 99, "language": "es"}`)
+
+	keys := []string{"work_start", "work_end", "lunch_start", "lunch_end", "lunch_enabled", "mouse_move_pixels",
+		"mouse_interval_seconds", "keystroke_enabled", "keystroke_key", "minimize_on_close", "start_active",
+		"start_with_windows", "schedule_enabled", "language", "tray_hint_shown"}
+	values := []string{`null`, `true`, `false`, `0`, `-0`, `7`, `-7`, `2.5`, `2.0`, `1e2`, `9223372036854775807`,
+		`9223372036854775808`, `-9223372036854775809`, `""`, `"x"`, `"true"`, `"12"`, `[]`, `[1]`, `{}`,
+		`{"language":"fr"}`, `"\u00e9\ud83d\ude00\ud83d"`, `"<&>\"\\\/\b\f\n\r\t\u0001\u007f\u2028"`, "\"\xff\xe6\x97\"",
+		`"日本語"`, `TRUE`, `01`, `1.`, "\"\n\""}
+	for _, k := range keys {
+		for _, v := range values {
+			// The second member shows whether reading goes on after a wrong type.
+			add(fmt.Sprintf(`{"%s": %s, "start_active": true}`, k, v))
+		}
+		add(fmt.Sprintf(`{"%s": "es"}`, strings.ToUpper(k)), fmt.Sprintf(`{"%s": 12}`, strings.ToUpper(k)),
+			fmt.Sprintf(`{"%s": true}`, strings.ToUpper(k)))
+	}
+	add(`{"language":"es","LANGUAGE":"fr"}`, `{"LANGUAGE":"fr","language":"es"}`, `{"language":"es","language":"fr"}`,
+		`{"language":"es","language":null}`, `{"language":"es","language":5}`, `{"\u006canguage":"es"}`,
+		`{"ſtart_active":true}`, `{"KEYſTROKE_KEY":"f15"}`, `{"Keystroke_key":"f15"}`, `{" language":"es"}`, `{"language ":"es"}`,
+		`{"unknown":{"a":[1,{"b":null}]},"language":"es"}`, `{"unknown":[1,],"language":"es"}`)
+	for _, depth := range []int{9999, 10000} {
+		add(`{"language":"es","x":` + strings.Repeat("[", depth) + strings.Repeat("]", depth) + `}`)
+	}
+
+	var out strings.Builder
+	dir := t.TempDir()
+	for _, c := range cases {
+		path := filepath.Join(dir, "config.json")
+		if err := os.WriteFile(path, []byte(c), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := Load(path).Save(); err != nil {
+			t.Fatal(err)
+		}
+		saved, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		fmt.Fprintf(&out, "%s %s\n", hexOrDash(c), hex.EncodeToString(saved))
+	}
+	if err := os.WriteFile(filepath.Join(os.Getenv("GOLDEN_DIR"), "config.txt"), []byte(out.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func hexOrDash(s string) string {
+	if s == "" {
+		return "-"
+	}
+	return hex.EncodeToString([]byte(s))
+}

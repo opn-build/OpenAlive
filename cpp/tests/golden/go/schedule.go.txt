@@ -1,0 +1,104 @@
+package schedule
+
+import (
+	"encoding/hex"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"openalive/internal/config"
+	"openalive/internal/i18n"
+)
+
+func write(t *testing.T, name, text string) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(os.Getenv("GOLDEN_DIR"), name), []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// One line per case: the text in hexadecimal, then minutes since midnight or "-".
+func TestGoldenParseTime(t *testing.T) {
+	cases := []string{"", " ", ":", "8", "8:", ":30", "bad", "0830", "08.30", "08:30", "8:30", "8:5", "08:30abc", "08:30 ",
+		"08:30:15", " 08:30", "  8:30", "\t8:30", "\n8:30", "\r\n8:30", "\r8:30", "08 :30", "08: 30", "08:\t30", "08:\n30",
+		"+8:30", "8:+30", "-8:30", "-0:30", "8:-0", "8:-5", "+-8:30", "++8:30", "+ 8:30", "008:30", "8:030", "00:00", "23:59", "24:00",
+		"08:60", "8:999", "8_0:30", "1_2:30", "0x8:30", "0b1:30", "0o7:30", "99999999999999999999:30",
+		"9223372036854775808:0", "8:99999999999999999999", "\u00a08:30", "\u20038:30", "\u30008:30", "\u00858:30",
+		"\v8:30", "\f8:30", "\u20288:30", "\u202f8:30", "\u205f8:30", "\u16808:30", "\ufeff8:30", "\u200b8:30",
+		"8\uff1a30", "\uff18:30", "\xff8:30", "8:\u00a030", "\x008:30", "8:30\x00", "\x858:30", "\xa08:30", "8 8:30", "8::30",
+		"12:34", "8:3 0", "+:30", "8:+", "8:x"}
+	var out strings.Builder
+	for _, c := range cases {
+		in := hex.EncodeToString([]byte(c))
+		if in == "" {
+			in = "-"
+		}
+		if minutes, ok := parseTime(c); ok {
+			fmt.Fprintf(&out, "%s %d\n", in, minutes)
+		} else {
+			fmt.Fprintf(&out, "%s -\n", in)
+		}
+	}
+	write(t, "parse_time.txt", out.String())
+}
+
+// One line per case, separated by "|": manual switch, schedule on, lunch on, the
+// four times, local time with milliseconds, status and English text.
+func TestGoldenSchedule(t *testing.T) {
+	i18n.SetLang("en")
+	times := [][4]string{
+		{"08:00", "18:00", "13:00", "14:00"},
+		{"22:00", "06:00", "01:00", "02:00"}, // overnight
+		{"00:00", "23:59", "12:00", "12:00"},
+		{"08:00", "18:00", "07:00", "08:30"}, // lunch across the start
+		{"08:00", "18:00", "17:30", "19:00"}, // lunch across the end
+		{"08:00", "18:00", "14:00", "13:00"},
+		{"x", "18:00", "13:00", "14:00"},
+		{"08:00", "x", "13:00", "14:00"},
+		{"08:00", "18:00", "x", "14:00"},
+		{"08:00", "18:00", "13:00", "x"},
+		{"x", "x", "x", "x"},
+		{"09:30", "09:30", "09:30", "09:30"},
+	}
+	clocks := []string{"00:00:00.000", "00:00:30.000", "00:59:59.999", "01:00:00.000", "01:30:15.500", "02:00:59.000",
+		"02:01:00.000", "05:59:59.000", "06:00:30.000", "06:30:00.000", "07:00:00.000", "07:59:00.000", "07:59:00.001",
+		"07:59:59.999", "08:00:00.000", "08:30:59.000", "08:31:00.000", "08:39:00.000", "09:29:59.000", "09:30:30.000",
+		"09:31:00.000", "11:59:59.000", "12:00:00.000", "12:00:59.999", "12:01:00.000", "12:30:00.000", "12:59:59.999",
+		"13:00:00.000", "13:30:00.000", "14:00:00.000", "14:00:59.999", "14:01:00.000", "17:00:00.000", "17:30:00.000",
+		"17:59:59.000", "18:00:00.000", "18:00:59.999", "18:01:00.000", "19:00:30.000", "21:59:59.000", "22:00:00.000",
+		"23:58:59.000", "23:59:00.000", "23:59:59.999"}
+	orig := nowFn
+	defer func() { nowFn = orig }()
+	var out strings.Builder
+	for _, tm := range times {
+		for _, flags := range [][3]bool{{true, true, true}, {true, true, false}, {true, false, true}, {false, true, true}} {
+			store := config.Load(filepath.Join(t.TempDir(), "none.json"))
+			store.Apply(func(c *config.Config) {
+				c.StartActive, c.ScheduleEnabled, c.LunchEnabled = flags[0], flags[1], flags[2]
+				c.WorkStart, c.WorkEnd, c.LunchStart, c.LunchEnd = tm[0], tm[1], tm[2], tm[3]
+			})
+			s := New(store)
+			for _, clock := range clocks {
+				now, err := time.Parse("2006-01-02 15:04:05.000", "2026-03-10 "+clock)
+				if err != nil {
+					t.Fatal(err)
+				}
+				nowFn = func() time.Time { return now }
+				status := s.Status()
+				fmt.Fprintf(&out, "%d|%d|%d|%s|%s|%s|%s\n", bit(flags[0]), bit(flags[1]), bit(flags[2]),
+					strings.Join(tm[:], "|"), clock, status, s.NextEvent(status))
+			}
+		}
+	}
+	write(t, "schedule.txt", out.String())
+}
+
+func bit(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}

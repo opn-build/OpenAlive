@@ -1,0 +1,15 @@
+// Records the simulated input instead of sending it.
+package winput
+
+var VKCodes = map[string]uint16{
+	"shift": 0x10, "ctrl": 0x11, "alt": 0x12,
+	"f13": 0x7C, "f14": 0x7D, "f15": 0x7E, "f16": 0x7F,
+	"scrolllock": 0x91, "numlock": 0x90, "capslock": 0x14,
+}
+
+var OnMove func(dx, dy int)
+var OnTap func(vk uint16)
+
+func Available() bool        { return true }
+func MoveMouse(dx, dy int)   { OnMove(dx, dy) }
+func TapKey(vk uint16)       { OnTap(vk) }
