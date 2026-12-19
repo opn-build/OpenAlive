@@ -1,11 +1,15 @@
 #include "platform/config_file.hpp"
+#include "platform/host_window.hpp"
 #include "platform/run_entry.hpp"
 #include "platform/single_instance.hpp"
 #include "platform/system_clock.hpp"
 #include "platform/system_input.hpp"
+#include "platform/timer_thread.hpp"
 #include "platform/tray.hpp"
 
 #include <gtest/gtest.h>
+#include <shellapi.h>
+#include <wtsapi32.h>
 
 #include <filesystem>
 #include <fstream>
@@ -319,6 +323,38 @@ TEST(SystemClock, PausesForTheTimeAsked) {
     const Duration passed = clock.monotonic() - start;
     EXPECT_GE(passed, 79ms);
     EXPECT_LT(passed, 120ms);
+}
+
+// Hidden window. Shows a tray icon for a moment.
+
+TEST(HostWindow, PassesOnWhatItReceives) {
+    std::vector<TrayCommand> commands;
+    std::vector<EngineEvent> events;
+    int changes = 0;
+    HostWindow host(L"OpenAliveHostTest", {.command = [&](TrayCommand c) { commands.push_back(c); },
+                                           .engine = [&](const EngineEvent& e) { events.push_back(e); },
+                                           .conditions_changed = [&] { ++changes; }});
+    const auto send = [&](UINT message, WPARAM w = 0, LPARAM l = 0) { SendMessageW(host.handle(), message, w, l); };
+
+    send(WM_TIMECHANGE);
+    send(WM_POWERBROADCAST, PBT_APMRESUMEAUTOMATIC);
+    send(WM_WTSSESSION_CHANGE, WTS_SESSION_LOCK);
+    send(WM_WTSSESSION_CHANGE, WTS_SESSION_UNLOCK);
+    EXPECT_EQ(changes, 4);
+    send(WM_POWERBROADCAST, PBT_APMSUSPEND);
+    send(WM_WTSSESSION_CHANGE, WTS_SESSION_LOGON);
+    EXPECT_EQ(changes, 4);
+
+    send(HostWindow::kTrayMessage, 1, WM_LBUTTONDOWN);
+    send(HostWindow::kTrayMessage, 1, NIN_KEYSELECT);  // ADR 0015
+    send(show_window_message());                       // ADR 0011
+    send(HostWindow::kTrayMessage, 1, WM_MOUSEMOVE);
+    EXPECT_EQ(commands, std::vector(3, TrayCommand::show));
+
+    const PostedEvent event = encode(StatusChanged{Status::lunch});
+    send(HostWindow::kEngineMessage, event.wparam, event.lparam);
+    ASSERT_EQ(events.size(), 1u);
+    EXPECT_EQ(std::get<StatusChanged>(events[0]).status, Status::lunch);
 }
 
 // Tray

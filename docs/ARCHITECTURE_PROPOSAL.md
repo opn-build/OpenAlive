@@ -11,8 +11,9 @@
   [ADR 0005](adr/0005-keep-lock-key-state.md) and
   [ADR 0006](adr/0006-report-input-failures.md), PD-07 in
   [ADR 0008](adr/0008-overnight-work-hours.md), PD-12 in
-  [ADR 0009](adr/0009-validate-settings-on-load.md), and PD-06, PD-10, PD-11, PD-15
-  and PD-22 in ADR 0011 to 0015. Anything else that alters behavior is listed in
+  [ADR 0009](adr/0009-validate-settings-on-load.md), PD-06, PD-10, PD-11, PD-15
+  and PD-22 in ADR 0011 to 0015, and PD-14, PD-16, PD-17 (window) and PD-19 to PD-21
+  in ADR 0016 to 0019. Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -82,7 +83,8 @@ as its own library, and its tests run without a window, a mouse or a registry.
 
 ## 3. Interfaces
 
-The core has all but the status view, which is added with the window.
+The core has all but the status view: no test needed to replace it, because the tests
+use the real window.
 
 Small, owned by `core`, and only where a test needs to replace something.
 
@@ -242,4 +244,4 @@ structure makes easy to change, but **none of them is included**:
 
 | Decision | What would change |
 |---|---|
-| PD-19 | Per-monitor DPI |
+| PD-18 | Installer details |

@@ -10,7 +10,7 @@ not requirements.
 
 Phases 0 and 1 are finished: native controls with GDI were chosen
 ([ADR 0007](adr/0007-native-controls-and-gdi.md)). Phase 2 is finished on
-`feat/cpp23`, and so is phase 3 except for some checks by hand. The comparison with
+`feat/cpp23`, and so are phases 3 and 4 except for some checks by hand. The comparison with
 v1.3.0, the checks and the measurements are in [cpp/README.md](../cpp/README.md).
 The prototypes are throwaway code.
 
@@ -35,7 +35,7 @@ in the same session.
 | 1. Prototypes (done: **A** chosen) | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
 | 2. Core (done) | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
 | 3. Platform (done, except the checks by hand listed in [cpp/README.md](../cpp/README.md)) | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
-| 4. Window | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
+| 4. Window (done, with the same exception) | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
 | 5. Distribution | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
 | 6. Parity review | Whole matrix, measurements, long run | Owner decides whether to move production, in a new ADR |
 
@@ -65,7 +65,7 @@ stops and the result is reviewed with the owner.
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
 6. A difference is a defect, unless an approved decision explains it. So far
-   those are PD-01 to PD-07, PD-10 to PD-12, PD-15 and PD-22.
+   those are PD-01 to PD-07, PD-10 to PD-12, PD-14 to PD-17 and PD-19 to PD-22.
 
 ## Pending decisions
 
@@ -98,7 +98,15 @@ reproduce v1.3.0.
   ([ADR 0014](adr/0014-update-autostart-path.md)).
 - **PD-22 is approved**: the tray icon works with the keyboard
   ([ADR 0015](adr/0015-tray-keyboard.md)).
-- PD-14 and PD-16 to PD-21 are open.
+- **PD-14 and PD-16 are approved**: unsaved changes can be kept, also when quitting
+  ([ADR 0016](adr/0016-unsaved-changes.md)).
+- **PD-17 is approved** for the window: all its text is translated
+  ([ADR 0017](adr/0017-translate-the-window.md)). The installer part is open.
+- **PD-19 and PD-20 are approved**: fixed window, sharp on every monitor
+  ([ADR 0018](adr/0018-fixed-window-per-monitor-dpi.md)).
+- **PD-21 is approved**: "Language applied" only if it changed
+  ([ADR 0019](adr/0019-report-real-language-changes.md)).
+- PD-18 and the installer part of PD-17 are open.
 
 ## Safety
 

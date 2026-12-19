@@ -160,8 +160,12 @@ Approved so far: **PD-01**, see [ADR 0002](adr/0002-act-only-when-user-is-idle.m
 **PD-06**, see [ADR 0011](adr/0011-show-running-instance.md),
 **PD-10**, see [ADR 0012](adr/0012-safe-settings-file.md),
 **PD-11**, see [ADR 0013](adr/0013-report-save-errors.md),
-**PD-15**, see [ADR 0014](adr/0014-update-autostart-path.md), and
-**PD-22**, see [ADR 0015](adr/0015-tray-keyboard.md).
+**PD-15**, see [ADR 0014](adr/0014-update-autostart-path.md),
+**PD-22**, see [ADR 0015](adr/0015-tray-keyboard.md),
+**PD-14** and **PD-16**, see [ADR 0016](adr/0016-unsaved-changes.md),
+**PD-17** for the window, see [ADR 0017](adr/0017-translate-the-window.md),
+**PD-19** and **PD-20**, see [ADR 0018](adr/0018-fixed-window-per-monitor-dpi.md), and
+**PD-21**, see [ADR 0019](adr/0019-report-real-language-changes.md).
 PD-08, PD-09 and PD-13 are kept by decision, see
 [ADR 0010](adr/0010-keep-timing-and-time-format.md).
 All others are open.
@@ -181,14 +185,14 @@ All others are open.
 | PD-11 | Errors saving settings or setting autostart are ignored, and the UI reports success. **Change approved** for the C++ build | `tabs_windows.go:325`, `tabs_windows.go:388` |
 | PD-12 | Values are not validated on load. An unknown key or language shows the first list entry and marks the tab as edited. An invalid work time means "always within hours". **Change approved** for the C++ build | `config.go:78`, `tabs_windows.go:270`, `schedule.go:131` |
 | PD-13 | Actions fall on a 2 s grid, so spacing exceeds the configured interval. **Kept** | section 2 |
-| PD-14 | The unsaved-changes prompt is Yes/No: there is no way to cancel and keep editing | `window_windows.go:325` |
+| PD-14 | The unsaved-changes prompt is Yes/No: there is no way to cancel and keep editing. **Change approved** for the C++ build | `window_windows.go:325` |
 | PD-15 | Moving the portable folder leaves the autostart entry pointing to the old path. **Change approved** for the C++ build | `main.go:163` |
-| PD-16 | Quitting discards unsaved edits without asking | `window_windows.go:267` |
-| PD-17 | Some text is not translated: the `activity` header, `work`/`lunch` in the time error, key names, and Spanish text in the installer | `window_windows.go:465`, `tabs_windows.go:295`, `setup.iss:59`, `setup.iss:64` |
+| PD-16 | Quitting discards unsaved edits without asking. **Change approved** for the C++ build | `window_windows.go:267` |
+| PD-17 | Some text is not translated: the `activity` header, `work`/`lunch` in the time error, key names, and Spanish text in the installer. **Change approved** for the window of the C++ build; the installer is open | `window_windows.go:465`, `tabs_windows.go:295`, `setup.iss:59`, `setup.iss:64` |
 | PD-18 | The installer does not detect a running copy, leaves `config.json` behind on uninstall, and links to a different repository | `setup.iss:8`, `setup.iss:11` |
-| PD-19 | Windows scales the window as a bitmap on monitors whose DPI differs from the system's | `assets/app.manifest` |
-| PD-20 | The window can be resized, although only the maximize button was meant to go | `window_windows.go:146` |
-| PD-21 | The first save of Settings with no saved language reports "Language applied" even if it did not change | `tabs_windows.go:374` |
+| PD-19 | Windows scales the window as a bitmap on monitors whose DPI differs from the system's. **Change approved** for the C++ build | `assets/app.manifest` |
+| PD-20 | The window can be resized, although only the maximize button was meant to go. **Change approved** for the C++ build | `window_windows.go:146` |
+| PD-21 | The first save of Settings with no saved language reports "Language applied" even if it did not change. **Change approved** for the C++ build | `tabs_windows.go:374` |
 | PD-22 | Enter and the space bar do nothing on the tray icon. The menu key opens its menu, but at the mouse pointer (from reading the code, not tested). **Change approved** for the C++ build | `tray_windows.go:58` |
 
 PD-07, PD-09, PD-10 and PD-12 were confirmed with throwaway tests against the

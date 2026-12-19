@@ -1,6 +1,6 @@
 # Opens the test shell with a config.json of its own and saves a picture of each tab.
 # Reads only its window. It does not send input: tabs change with window messages.
-param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Out, [string[]]$Languages = @('es'))
+param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Out, [string[]]$Languages = @('es'), [string]$Theme = 'light')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type @'
@@ -22,7 +22,7 @@ $copy = Join-Path $dir 'shell.exe'; Copy-Item $Exe $copy
 try { foreach ($language in $Languages) {
   @{ language = $language; schedule_enabled = $true; work_start = '00:00'; work_end = '23:59'; lunch_enabled = $false
      start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $false } | ConvertTo-Json | Set-Content (Join-Path $dir 'config.json') -Encoding ASCII
-  $p = Start-Process $copy -PassThru; $null = $p.Handle; Start-Sleep 13
+  $p = Start-Process $copy -ArgumentList $Theme -PassThru; $null = $p.Handle; Start-Sleep 13
   $w = [C]::FindWindow('OpenAliveMain', [NullString]::Value); $tabs = [C]::GetDlgItem($w, 100)
   foreach ($i in 0..3) {
     if ($i) { $null = [C]::SendMessage($tabs, 0x100, [IntPtr]0x27, [IntPtr]0); Start-Sleep -Milliseconds 300 }

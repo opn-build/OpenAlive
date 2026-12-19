@@ -1,13 +1,16 @@
 # OpenAlive in C++23
 
-Work in progress, see the [migration plan](../docs/MIGRATION.md). So far it has
-the logic (`core/`) and the Windows layer (`platform/`); there is no application
-yet.
+Work in progress, see the [migration plan](../docs/MIGRATION.md). The application is
+complete, with the version `dev`; the installer and the release are missing.
+
+![The four tabs in both themes](captures/window.png)
 
 | Folder | Content |
 |---|---|
 | `core/` | Settings, schedule, strings, engine and presentation. No Windows headers |
 | `platform/` | Files, registry, instances, input, clock, timer thread, hidden window and tray icon |
+| `platform/ui/` | Main window, themes and scaling |
+| `app/` | Joins everything; the executable |
 | `tests/` | GoogleTest. `golden/` has results recorded from v1.3.0 |
 | `tools/` | Build script, string generator and checks of the test shell |
 
@@ -42,15 +45,19 @@ window code. Its tests come from reading it; the next event text is the exceptio
 | Program | What it checks | Sends input |
 |---|---|---|
 | `platform_test` | Files, registry, instances, events, clock and thread. Part of the build | No |
-| `shell` with `tools/behavior.ps1` | Tray, menu, second instance, system notices, and no growth after 100 menus | No |
-| `shell` with `tools/measure.ps1` | Memory and CPU in the tray | No |
+| `window_test` | The real window, hidden: forms, unsaved changes, and that every text fits in 8 languages and 4 scalings. Part of the build | No |
+| `shell` with `tools/behavior.ps1` | The whole application: keyboard, settings file, autostart, tray, second instance, activity with a menu or a question open, and no growth after 100 repetitions | No |
+| `shell` with `tools/capture.ps1` | Pictures of each tab, by language and theme | No |
 | `real_input_check --send` | Cursor, lock keys and engine with real input, 45 s. `--send-moves` only moves the mouse, 5 s. **Nobody may use the PC** | Yes |
 
-The test shell uses its own mutex, window class and registry key.
+`shell` is the same application with its own mutex, registry key and `config.json`.
+`capture.ps1` sometimes catches a label half drawn, because taking the picture makes
+the window draw again.
 
 Still to check by hand: suspend and resume, locking the session, changing the clock,
-restarting Explorer, several monitors with different scaling, and Windows 10. The
-notices of the first four are only simulated.
+restarting Explorer, several monitors with different scaling, the real high contrast
+mode, screen readers, and Windows 10. The notices of the first four and the change of
+scaling are only simulated.
 
 Results with real input, on one PC with Windows 11: the cursor returns to the exact
 position, lock keys keep their state, and the engine is not delayed by its own
@@ -63,16 +70,20 @@ runs as administrator, so that case is still logged as done.
 
 ## Memory and CPU
 
-The test shell in the tray, **without the main window**, which will add to these
-numbers. v1.3.0 was measured in the same session.
+Both measured in the same session, with the activity off and the method of
+[baseline.md](../docs/baseline.md). Windows 11, 96 DPI.
 
-| | v1.3.0 | Test shell | Goal |
+| | v1.3.0 | C++ | Goal |
 |---|---|---|---|
-| Private memory | 19.2 MB | 1.6 MB | 9.5 MB |
-| Private working set | 7.28 MB | 1.17 MB | 3.6 MB |
-| CPU when off | 0.329 M cycles/s | 0 | 0.405 |
-| CPU when on, every 5 s | not measured | 0.209 M cycles/s | |
-| Executable | 6.74 MB | 0.23 MB | 1.5 MB |
+| Tray: private memory | 19.07 MB | 2.55 MB | 9.5 MB |
+| Tray: private working set | 7.19 MB | 1.91 MB | 3.6 MB |
+| Visible: private memory | 19.02 MB | 2.49 MB | |
+| Visible: private working set | 7.16 MB | 1.88 MB | |
+| Tray: CPU | 0.483 M cycles/s | 0.084 M cycles/s | 0.405 |
+| Visible: CPU | 0.498 M cycles/s | 0.026 M cycles/s | |
+| First launch | 583 ms | 253 ms | 660 ms |
+| Next launches | 182 and 167 ms | 141 and 143 ms | 165 ms |
+| Executable | 6.74 MB | 0.29 MB | 1.5 MB |
 
 ## Size
 

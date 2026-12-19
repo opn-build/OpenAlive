@@ -119,6 +119,7 @@ private:
     void create_controls();
     void make_fonts();
     void load_theme();
+    void color_link() const;
     void set_text(int id, std::string_view text);
     std::string text_of(int id) const;
     void set_checked(int id, bool on) const;

@@ -204,6 +204,16 @@ void MainWindow::load_theme() {
     card_.reset(CreateSolidBrush(theme_.card));
     field_.reset(CreateSolidBrush(theme_.field));
     apply_theme(window_, theme_);
+    color_link();
+}
+
+// The usual blue cannot be read on a dark background, so there the link looks like the
+// text, underlined.
+void MainWindow::color_link() const {
+    LITEM link{.mask = LIF_ITEMINDEX | LIF_STATE, .iLink = 0};
+    link.stateMask = LIS_DEFAULTCOLORS;
+    link.state = theme_.dark ? LIS_DEFAULTCOLORS : 0;
+    SendMessageW(item(kSupportBody), LM_SETITEM, 0, reinterpret_cast<LPARAM>(&link));
 }
 
 // Showing and hiding
@@ -250,7 +260,6 @@ void MainWindow::update(Status status, const std::string& next_event) {
     // Painted by paint_log(); screen readers read this.
     set_text(kLog, std::string(text(lang_, "status.activity")) + "\n" + log_.previous() + "\n" + log_.current() +
                        "\n\u2192 " + next_event);
-    InvalidateRect(item(kBadge), nullptr, FALSE);
 }
 
 void MainWindow::add_log(std::string_view message) {
@@ -267,6 +276,7 @@ void MainWindow::retranslate() {
     for (const Spec& spec : kSpecs) {
         if (spec.text) set_text(spec.id, text(lang_, *spec.text));
     }
+    color_link();  // the new text has a new link
     const LRESULT key = SendMessageW(item(kKey), CB_GETCURSEL, 0, 0);
     SendMessageW(item(kKey), CB_RESETCONTENT, 0, 0);
     for (std::size_t i = 0; i < kKeyNames.size(); ++i)

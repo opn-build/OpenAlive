@@ -78,9 +78,12 @@ The window limits these fields to 5 characters. Text is saved as typed.
 Four keys are not used by the code in the tag: `status.state`,
 `status.activity`, `settings.err_numeric` and `support.donate_btn`.
 
-The C++ build adds three keys: `engine.input_failed`
-([ADR 0006](adr/0006-report-input-failures.md)), `settings.err_save` and
-`settings.err_autostart` ([ADR 0013](adr/0013-report-save-errors.md)). They are not
+The C++ build uses the second and the last of those
+([ADR 0017](adr/0017-translate-the-window.md)) and adds seven keys:
+`engine.input_failed` ([ADR 0006](adr/0006-report-input-failures.md)),
+`settings.err_save` and `settings.err_autostart`
+([ADR 0013](adr/0013-report-save-errors.md)), and `key.shift`, `key.scroll_lock`,
+`key.num_lock` and `key.caps_lock` (ADR 0017). They are not
 part of v1.3.0 and are not in this table.
 
 | Key | English text | Placeholders |
