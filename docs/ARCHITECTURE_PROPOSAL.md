@@ -1,7 +1,9 @@
 # Target architecture in C++23
 
-- **Status:** Proposed. It becomes accepted when the prototype in
-  [MIGRATION.md](MIGRATION.md) validates it.
+- **Status:** Proposed, except for the interface: native controls with GDI are
+  accepted in [ADR 0007](adr/0007-native-controls-and-gdi.md). The rest becomes
+  accepted when the owner approves the plan for phase 2 in
+  [MIGRATION.md](MIGRATION.md).
 - **Baseline:** v1.3.0, as described in [GO_AUDIT.md](GO_AUDIT.md).
 - **Rule:** only the inside changes. Behavior and external contracts stay as in
   v1.3.0, except for PD-01 to PD-05, approved in
@@ -174,7 +176,7 @@ overlap.
 | 4 | Published copies instead of shared locks | Three kinds of shared state | Under 1 KB | Low | No |
 | 5 | Sleep until the next event | Constant wake-ups while off | None; less CPU | **High**: clock and suspend changes | No, with the 2 s grid kept |
 | 6 | Strings built into a table | JSON for 8 languages is parsed and kept in memory | About 35 KB in the file; only the pages used are loaded | Low: generated at build time from `strings.json` | No |
-| 7 | Native controls, no toolkit | Toolkit size and memory | Less of both; by how much is unknown | **High**: layout, keyboard use and icon recovery must be written | No; look is settled by the prototype |
+| 7 | Native controls, no toolkit | Toolkit size and memory | Less of both: the prototype has a 0.50 MB file and 2.49 MB of private memory in the tray | **High**: layout, keyboard use and icon recovery must be written | No; look settled in ADR 0007 |
 | 8 | Static C++ runtime | Users would need to install the Visual C++ runtime | Roughly 100 to 300 KB in the file | Low: security fixes need a new release | No |
 | 9 | One JSON parser, for `config.json` only | Settings compatibility | Roughly 100 to 200 KB in the file | Medium: must match the loading rules in the schema | No |
 | 10 | Act only when the user is idle (PD-01) | The app moves the mouse while the user works | Negligible | Medium: the app's own input must not count as user activity | **Yes, approved** in ADR 0002 |

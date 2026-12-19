@@ -37,7 +37,8 @@ yet, and must be before use.
 | GoogleTest | Tests | Never in the shipped executable |
 | spdlog | none | Rejected: v1.3.0 writes no log file |
 | Qt, Electron, WebView2 | none | Rejected |
-| Direct2D, DirectWrite | Interface | Only if the prototype justifies it |
+| GDI, native controls | Interface | Chosen in [ADR 0007](adr/0007-native-controls-and-gdi.md) |
+| Direct2D, DirectWrite | none | Rejected in ADR 0007: over the memory goal |
 
 No telemetry, and no network code: v1.3.0 makes no requests.
 
