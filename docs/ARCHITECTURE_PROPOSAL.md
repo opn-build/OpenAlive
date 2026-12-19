@@ -1,0 +1,218 @@
+# Target architecture in C++23
+
+- **Status:** Proposed. It becomes accepted when the prototype in
+  [MIGRATION.md](MIGRATION.md) validates it.
+- **Baseline:** v1.3.0, as described in [GO_AUDIT.md](GO_AUDIT.md).
+- **Rule:** only the inside changes. Behavior and external contracts stay as in
+  v1.3.0. Anything that alters behavior is listed in
+  [section 8](#8-pending-decisions) and is not part of the proposal until approved.
+
+## 1. Where v1.3.0 stands
+
+```
+                cmd/openalive
+     ┌──────────┬─────┴────┬──────────┐
+     ui        tray      engine ──► winput ──► user32
+     │ └─► icons ◄┘         │
+     ├──────────┬───────────┤
+     ▼          ▼           ▼
+   config ◄─ schedule ──► i18n
+```
+
+(`ui`, `tray` and `engine` all use `i18n`; `ui` and `engine` use `config` and
+`schedule`.)
+
+What limits it:
+
+- `engine` calls `winput` directly, so its timing and event order cannot be
+  tested without moving the real mouse.
+- Validation, unsaved-change checks and status presentation live inside window
+  code, so they cannot be tested without a window.
+- `engine`, `winput`, `tray` and `ui` have no tests.
+- Settings, manual switch and language are shared between goroutines, each with
+  its own lock.
+- Two periodic wake-ups run forever, even when the app is off and hidden.
+
+## 2. Layers
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ app        composition, startup and shutdown order       │
+├──────────────────────────────────────────────────────────┤
+│ platform   winput · tray · ui · autostart ·              │
+│ (Win32)    single_instance · timer_thread · config_file  │
+├──────────────── implements the interfaces ───────────────┤
+│ core       config · schedule · i18n · engine ·           │
+│            presentation                                  │
+└──────────────────────────────────────────────────────────┘
+```
+
+Dependencies point down only. `core` does not include Windows headers, builds
+as its own library, and its tests run without a window, a mouse or a registry.
+
+### Core
+
+| Module | Contains | Depends on |
+|---|---|---|
+| `config` | The 15 settings, defaults, JSON text to settings and back | JSON parser |
+| `schedule` | Status, time parsing, next event as data (kind and minutes) | `config` |
+| `i18n` | String table and lookup | none |
+| `engine` | Decides when to act, builds the action, reports the result | `config`, `schedule`, input and clock interfaces |
+| `presentation` | Form validation, unsaved-change checks, status to color and text, menu and log content | `config`, `schedule`, `i18n` |
+
+### Platform
+
+| Module | Contains |
+|---|---|
+| `winput` | Builds the input events and sends them |
+| `tray` | Icon, menu, balloon, recovery after Explorer restarts |
+| `ui` | Window, tabs, controls, painting |
+| `autostart` | `HKCU` Run value |
+| `single_instance` | Mutex and the second-launch message |
+| `timer_thread` | Thread, waitable timer and events that drive `engine` |
+| `config_file` | Reads and writes `config.json` next to the executable |
+
+## 3. Interfaces
+
+Small, owned by `core`, and only where a test needs to replace something.
+
+| Interface | Operations | Production | In tests |
+|---|---|---|---|
+| Input | move by offset, tap key | `winput` | Records the sequence |
+| Clock | local time, monotonic time, pause | system clock | Set by the test |
+| Settings storage | read text, write text | `config_file` | In memory, can fail |
+| Autostart | enable, disable | `autostart` | Records the calls |
+| Status view | show status, add log line | `ui` and `tray` | Records the calls |
+| Event sink | publish an engine event | message to the UI thread | List of events |
+
+`ui` and `tray` stay thin: they read controls, call `presentation` and draw the
+result.
+
+## 4. Testing
+
+| v1.3.0 module | Without tests today | How it becomes testable |
+|---|---|---|
+| `engine` | Timing, order, key handling | Fake clock and input; the full schedule runs in milliseconds |
+| `ui` | Validation, unsaved changes, texts | Moved to `presentation`, tested as plain functions |
+| `tray` | Menu, tooltip, one-time balloon | Content comes from `presentation`; the icon itself has an integration test |
+| `winput` | Event building | Building is separate from sending, so the exact events are compared |
+
+The tests of `config`, `schedule` and `i18n` are ported. What still needs Windows
+is compared side by side with the v1.3.0 executable.
+
+## 5. Threads, ownership and communication
+
+| Thread | Owns | Sends |
+|---|---|---|
+| **UI**: message loop | Window, tray icon, language, settings and manual switch. It is their only writer | A copy of settings and switch, then the *wake* event |
+| **Timer**: waits with `MsgWaitForMultipleObjectsEx` on a waitable timer, the *wake* event and the *exit* event | `engine`: last status, next action time. It also sends the input and makes the 80 ms pause | A posted message to the UI thread; it never waits for an answer |
+
+```
+UI thread                                   Timer thread
+─────────                                   ────────────
+user saves / toggles
+  ├─ update own state
+  ├─ publish copy ───────[short lock]─────►  (read on wake)
+  └─ set wake event ─────────────────────►  take latest copy, recompute
+                                              │ due: act, log result
+show status, log line ◄──posted message──────┘
+quit: set exit event, wait for the thread ►  finish current action, end
+```
+
+- **Why two threads.** Menus and message boxes run their own message loop. A
+  timer waited on by the UI thread would stop while one is open; in v1.3.0
+  activity continues.
+- **Events carry data, not text.** The UI thread translates, so only one thread
+  uses the language.
+- **One shared item.** The published copy is replaced whole under a short lock.
+  No other state is shared.
+- **Shutdown cannot deadlock**: the timer thread only posts messages, and an
+  action lasts about 80 ms.
+- `WaitForMultipleObjects` would be enough while this thread has no windows or
+  messages. `MsgWaitForMultipleObjectsEx` is the chosen call; if the thread ever
+  gets a message queue, it must also empty it.
+
+### Sleeping instead of polling
+
+v1.3.0 wakes every 2 s. The timer thread instead computes the next useful moment
+and sleeps until then:
+
+| State | Wakes at |
+|---|---|
+| Switched off | Only on *wake* or *exit* |
+| Active | The earlier of the next action and the next schedule change |
+| Lunch or outside hours | The next schedule change |
+
+Moments are rounded up to the **same 2 s grid that starts with the engine**, so
+actions and status changes happen when v1.3.0 would make them.
+
+This is the main risk. A long sleep can miss a changed clock, so the thread must
+also wake on resume from suspend, system time changes and time zone or daylight
+saving changes. The UI thread receives those notices and sets the *wake* event.
+
+The window keeps its 10 s text refresh while visible. While hidden it stops, and
+the text is refreshed on showing, so the user sees no difference.
+
+## 6. Changes compared with Go
+
+Costs are **estimates to be measured in the prototype**, relative to a minimal
+native program. Savings are not added up, because the runtime and toolkit
+overlap.
+
+| # | Change | Problem it solves | RAM and size cost | Risk | Alters behavior |
+|---|---|---|---|---|---|
+| 1 | Core separated from platform | Logic cannot be tested without Windows | None expected | Low: more files and build targets | No |
+| 2 | Small interfaces | `engine`, `ui`, `tray` and `winput` have no tests | Negligible RAM, a few KB of code | Low: too many interfaces would add noise; limited to the six above | No |
+| 3 | Dedicated timer thread | Activity must survive open menus and dialogs | One thread: tens of KB of private memory | Medium: start and stop order | No |
+| 4 | Published copies instead of shared locks | Three kinds of shared state | Under 1 KB | Low | No |
+| 5 | Sleep until the next event | Constant wake-ups while off | None; less CPU | **High**: clock and suspend changes | No, with the 2 s grid kept |
+| 6 | Strings built into a table | JSON for 8 languages is parsed and kept in memory | About 35 KB in the file; only the pages used are loaded | Low: generated at build time from `strings.json` | No |
+| 7 | Native controls, no toolkit | Toolkit size and memory | Less of both; by how much is unknown | **High**: layout, keyboard use and icon recovery must be written | No; look is settled by the prototype |
+| 8 | Static C++ runtime | Users would need to install the Visual C++ runtime | Roughly 100 to 300 KB in the file | Low: security fixes need a new release | No |
+| 9 | One JSON parser, for `config.json` only | Settings compatibility | Roughly 100 to 200 KB in the file | Medium: must match the loading rules in the schema | No |
+
+## 7. Destination of every v1.3.0 file
+
+| File in the tag | Destination |
+|---|---|
+| `cmd/openalive/main.go` | `app`; autostart to `platform/autostart`; mutex and message to `platform/single_instance`; status mapping to `core/presentation` |
+| `cmd/openalive/resource_windows_amd64.syso` | Not carried over; resources are compiled from their sources |
+| `internal/config/config.go` | `core/config`; file access to `platform/config_file` |
+| `internal/config/config_test.go` | `core` tests |
+| `internal/engine/engine.go` | `core/engine`; thread and waiting to `platform/timer_thread` |
+| `internal/i18n/i18n.go` | `core/i18n` |
+| `internal/i18n/i18n_test.go` | `core` tests |
+| `internal/i18n/strings.json` | Source of the generated table in `core/i18n` |
+| `internal/icons/icons.go` | Status colors to `core/presentation`; drawing to `platform/tray` |
+| `internal/icons/icon_app.png` | Replaced by `assets/icon.ico` in the resources, if it looks the same |
+| `internal/icons/paypal_donate.png` | Application resource, used by `platform/ui` |
+| `internal/schedule/schedule.go` | `core/schedule`; text to `core/presentation` |
+| `internal/schedule/schedule_test.go` | `core` tests |
+| `internal/tray/tray_windows.go` | `platform/tray`; content to `core/presentation` |
+| `internal/ui/window_windows.go` | `platform/ui`; unsaved-change guard, log and summary to `core/presentation` |
+| `internal/ui/tabs_windows.go` | `platform/ui`; validation and comparison to `core/presentation` |
+| `internal/winput/winput_windows.go` | `platform/winput` |
+| `internal/winput/winput_other.go` | Not needed; replaced by the input interface in tests |
+| `assets/app.manifest` | Application manifest, same DPI mode |
+| `assets/icon.ico` | Application resource |
+| `assets/versioninfo.json` | Version resource |
+| `assets/paypal_donate.png` | Not carried over; unused duplicate |
+| `installer/setup.iss` | Same installer, same `AppId` |
+| `build_release.sh` | Release script for the C++ build; the Go one stays |
+| `go.mod`, `go.sum` | Stay with the Go implementation |
+| `README.md`, `LICENSE`, `.gitignore` | Shared |
+
+## 8. Pending decisions
+
+The proposal reproduces all of `PD-01` to `PD-22` in
+[GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). These are the ones the new
+structure makes easy to change, but **none is included**:
+
+| Decision | What would change |
+|---|---|
+| PD-01, PD-02 | Act only when the user is idle and the session unlocked; adds queries to the input interface |
+| PD-03 | Restore the exact cursor position |
+| PD-05, PD-11 | Show input, save and autostart errors |
+| PD-10 | Write settings through a temporary file |
+| PD-13 | Drop the 2 s grid and respect the exact interval |
+| PD-19 | Per-monitor DPI |

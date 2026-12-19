@@ -1,0 +1,76 @@
+# Migration plan: Go v1.3.0 to C++23
+
+- Decision: [ADR 0001](adr/0001-cpp23-future-direction.md)
+- Design: [ARCHITECTURE_PROPOSAL.md](ARCHITECTURE_PROPOSAL.md) (*Proposed*)
+- Rules for the code: [cpp-guidelines.md](cpp-guidelines.md)
+
+**v1.3.0 is the only reference**, for features and for performance. Differences
+with later work are in [VERSION_DIFFERENCES.md](VERSION_DIFFERENCES.md) and are
+not requirements.
+
+No C++ has been written yet.
+
+## Goals
+
+| Measure | v1.3.0 | Goal |
+|---|---|---|
+| Executable | 6.74 MB | 1.5 MB or less |
+| Private memory in the tray | 19.14 MB | 9.5 MB or less |
+| Private working set in the tray | 7.26 MB | 3.6 MB or less |
+| CPU in the tray | 0.405 M cycles/s | Not higher |
+| Time to visible window | 660 ms first, 165 ms next | Not slower |
+
+Measured as described in [baseline.md](baseline.md), with v1.3.0 measured again
+in the same session.
+
+## Phases
+
+| Phase | Work | Finished when |
+|---|---|---|
+| 0. Tools | Install the C++ workload, Windows SDK and CMake; create `feat/cpp23` | An empty program builds with the flags in the guidelines |
+| 1. Prototypes | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
+| 2. Core | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
+| 3. Platform | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
+| 4. Window | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
+| 5. Distribution | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
+| 6. Parity review | Whole matrix, measurements, long run | Owner decides whether to move production, in a new ADR |
+
+### Prototype rules
+
+- A is tried first. B is adopted only if its visual gain is worth the extra
+  memory.
+- Dark mode in classic Win32 controls relies partly on undocumented system
+  behavior. The prototype must show what happens without it.
+- High contrast mode and keyboard use must work in both.
+- The prototype also tests the risky parts of the architecture: sleep and
+  resume, clock changes, and activity while a menu is open.
+
+### Stop rule
+
+If the minimal prototype (window, tray and timer) misses the memory goal, work
+stops and the result is reviewed with the owner.
+
+## Acceptance
+
+1. Every check compares the C++ build with the **v1.3.0 executable**, identified
+   by its hash.
+2. Tests of `config`, `schedule` and `i18n` are ported first, with the same cases.
+3. Areas without tests in v1.3.0 are compared side by side: injected events and
+   their timing, screenshots, registry and `config.json`.
+4. Both versions use the same mutex, so they cannot run together. They run one
+   after the other with the same `config.json`.
+5. Recording real activity moves the mouse: use an idle machine or a virtual one.
+6. A difference is a defect, unless an approved pending decision explains it.
+
+## Pending decisions
+
+The list is in [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). The default is to
+reproduce v1.3.0. **PD-01 matters most**: v1.3.0 moves the mouse while the user
+is working. Approvals are best given before phase 2, since several affect the
+engine.
+
+## Safety
+
+- The Go code, `main`, existing branches and releases stay as they are.
+- Go keeps shipping until the decision in phase 6.
+- Nothing is pushed or released without approval.
