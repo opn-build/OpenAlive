@@ -8,10 +8,12 @@ Compared: tag `v1.3.0` (`82b4ad6`) and the development branch
 `feat/tailscale-walk` (`7149fd4`). "Related" points to the matching entry in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions).
 
-**Approved so far:** PD-01, defined in
-[ADR 0002](adr/0002-act-only-when-user-is-idle.md), and PD-02, defined in
-[ADR 0003](adr/0003-pause-while-session-is-locked.md). The log line that v1.4.0 writes
-when pausing is not included.
+**Approved so far**, as defined in each ADR and not as v1.4.0 does it: PD-01,
+[ADR 0002](adr/0002-act-only-when-user-is-idle.md); PD-02,
+[ADR 0003](adr/0003-pause-while-session-is-locked.md); PD-03,
+[ADR 0004](adr/0004-restore-exact-cursor-position.md); PD-04,
+[ADR 0005](adr/0005-keep-lock-key-state.md). The pause log line, the shorter key
+list and the new default key of v1.4.0 are not included.
 
 ## Behavior
 

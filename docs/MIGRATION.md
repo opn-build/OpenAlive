@@ -61,7 +61,7 @@ stops and the result is reviewed with the owner.
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
 6. A difference is a defect, unless an approved decision explains it. So far
-   those are PD-01 and PD-02.
+   those are PD-01 to PD-04.
 
 ## Pending decisions
 
@@ -72,7 +72,11 @@ reproduce v1.3.0.
   ([ADR 0002](adr/0002-act-only-when-user-is-idle.md)).
 - **PD-02 is approved**: it pauses while the session is locked
   ([ADR 0003](adr/0003-pause-while-session-is-locked.md)).
-- PD-03 to PD-22 are open. Approvals are best given before phase 2, since several
+- **PD-03 is approved**: the cursor returns to its exact position
+  ([ADR 0004](adr/0004-restore-exact-cursor-position.md)).
+- **PD-04 is approved** for Caps, Num and Scroll Lock, which keep their state
+  ([ADR 0005](adr/0005-keep-lock-key-state.md)). Alt stays as in v1.3.0.
+- PD-05 to PD-22 are open. Approvals are best given before phase 2, since several
   affect the engine.
 
 ## Safety

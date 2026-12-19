@@ -7,7 +7,9 @@ executable** (see [baseline.md](baseline.md) for its hash).
 - Paths refer to the tag `v1.3.0`. `PD-nn` entries are defined in
   [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions).
 - Approved exceptions to parity: A10, from [ADR 0002](adr/0002-act-only-when-user-is-idle.md),
-  and A11, from [ADR 0003](adr/0003-pause-while-session-is-locked.md). A3 and A4 are
+  A11, from [ADR 0003](adr/0003-pause-while-session-is-locked.md), A12, from
+  [ADR 0004](adr/0004-restore-exact-cursor-position.md), and A13, from
+  [ADR 0005](adr/0005-keep-lock-key-state.md). A3 and A4 are
   compared with v1.3.0 while nobody uses the PC and the session is unlocked.
 - *Test*: what covers the feature in the tag. "none" means a side-by-side
   comparison with the v1.3.0 executable is required.
@@ -16,17 +18,19 @@ executable** (see [baseline.md](baseline.md) for its hash).
 
 | ID | Feature and exact behavior | Source | Test | Acceptance against v1.3.0 |
 |---|---|---|---|---|
-| A1 | Moves the cursor by ±N px on each axis, random sign per axis, waits 80 ms, moves back by the opposite amount | `engine.go:110` `performAction`, `winput` `MoveMouse` | none | Same sequence of injected events |
+| A1 | Moves the cursor by ±N px on each axis, random sign per axis, waits 80 ms, moves back by the opposite amount | `engine.go:110` `performAction`, `winput` `MoveMouse` | none | Same outward move and pause; the return follows A12 |
 | A2 | N is `mouse_move_pixels`, at least 1 | `engine.go:117` | none | Same amounts for 0, 1, 25, 500 |
 | A3 | First action no earlier than 5 s after start | `engine.go:78` | none | Same tick as v1.3.0 |
 | A4 | Later actions use `mouse_interval_seconds`, at least 5, on a 2 s grid (PD-13) | `engine.go:91` | none | Same spacing for 5, 30 and 31 s |
-| A5 | Optional key press after the move, as separate down and up events | `engine.go:135`, `winput` `TapKey` | none | Same events for each of the 10 keys |
+| A5 | Optional key press after the move, as separate down and up events | `engine.go:135`, `winput` `TapKey` | none | Same events for the 7 keys that are not lock keys; the others follow A13 |
 | A6 | Ten keys: shift, ctrl, alt, f13, f14, f15, f16, scrolllock, numlock, capslock. An unknown key is skipped | `winput_windows.go:24`, `window_windows.go:25` | none | Same virtual-key codes |
 | A7 | Each action writes one log line, with the key when one was pressed | `engine.go:142` | none | Same text in all 8 languages |
 | A8 | `Available` is always true on Windows; the "simulated" message belongs to the non-Windows stub | `winput_windows.go:62` | none | Not applicable on Windows |
 | A9 | `Start` is idempotent; `Stop` waits for the loop to end | `engine.go:48`, `engine.go:61` | none | Quitting during an action exits cleanly |
 | A10 | **Approved change, not in v1.3.0:** no mouse or key action while the user is using the PC | [ADR 0002](adr/0002-act-only-when-user-is-idle.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
 | A11 | **Approved change, not in v1.3.0:** no mouse or key action while the session is locked | [ADR 0003](adr/0003-pause-while-session-is-locked.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
+| A12 | **Approved change, not in v1.3.0:** the cursor returns to its exact position | [ADR 0004](adr/0004-restore-exact-cursor-position.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
+| A13 | **Approved change, not in v1.3.0:** Caps, Num and Scroll Lock keep their state | [ADR 0005](adr/0005-keep-lock-key-state.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
 
 ## Schedule and status
 
