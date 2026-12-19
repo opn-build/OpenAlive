@@ -1,0 +1,36 @@
+// The settings of config.json. Reading and writing follow v1.3.0, so both builds
+// can share the file: see docs/CONFIGURATION_SCHEMA.md.
+#pragma once
+#include <cstdint>
+#include <string>
+#include <string_view>
+
+namespace oa {
+
+struct Settings {
+    std::string work_start = "08:00";
+    std::string work_end = "18:00";
+    std::string lunch_start = "13:00";
+    std::string lunch_end = "14:00";
+    bool lunch_enabled = true;
+    std::int64_t mouse_move_pixels = 25;
+    std::int64_t mouse_interval_seconds = 30;
+    bool keystroke_enabled = false;
+    std::string keystroke_key = "shift";
+    bool minimize_on_close = true;
+    bool start_active = false;
+    bool start_with_windows = false;
+    bool schedule_enabled = false;
+    std::string language;
+    bool tray_hint_shown = false;
+
+    bool operator==(const Settings&) const = default;
+};
+
+// Never fails: a wrong type keeps the default of that setting, and text that is
+// not a JSON object gives all the defaults.
+Settings parse_settings(std::string_view json);
+
+std::string to_json(const Settings& settings);
+
+}  // namespace oa

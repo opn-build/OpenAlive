@@ -1,15 +1,15 @@
 #include "core/json.hpp"
 
+#include "core/utf8.hpp"
+
 #include <charconv>
 
 namespace oa::json {
 namespace {
 
 constexpr std::size_t kMaxDepth = 10000;
-constexpr char32_t kReplacement = 0xFFFD;
 
 bool is_digit(char c) { return c >= '0' && c <= '9'; }
-bool is_surrogate(char32_t c) { return c >= 0xD800 && c < 0xE000; }
 
 int hex_digit(char c) {
     if (is_digit(c)) return c - '0';
@@ -23,59 +23,6 @@ char32_t hex4(std::string_view text) {
     char32_t code = 0;
     for (const char c : text.substr(0, 4)) code = code * 16 + hex_digit(c);
     return code;
-}
-
-void append_utf8(std::string& out, char32_t c) {
-    const auto tail = [](char32_t bits) { return static_cast<char>(0x80 | (bits & 0x3F)); };
-    if (c < 0x80) {
-        out += static_cast<char>(c);
-    } else if (c < 0x800) {
-        out += static_cast<char>(0xC0 | (c >> 6));
-        out += tail(c);
-    } else if (c < 0x10000) {
-        out += static_cast<char>(0xE0 | (c >> 12));
-        out += tail(c >> 6);
-        out += tail(c);
-    } else {
-        out += static_cast<char>(0xF0 | (c >> 18));
-        out += tail(c >> 12);
-        out += tail(c >> 6);
-        out += tail(c);
-    }
-}
-
-struct Decoded {
-    char32_t code;
-    std::size_t size;
-    bool valid;
-};
-
-// First character of a non-empty text. An invalid one takes a single byte.
-Decoded decode_utf8(std::string_view text) {
-    constexpr Decoded invalid{kReplacement, 1, false};
-    const auto byte = [&](std::size_t i) { return static_cast<unsigned char>(text[i]); };
-    const unsigned char first = byte(0);
-    if (first < 0x80) return {first, 1, true};
-
-    std::size_t size = 0;
-    char32_t code = 0;
-    char32_t smallest = 0;
-    if ((first & 0xE0) == 0xC0) {
-        size = 2, code = first & 0x1F, smallest = 0x80;
-    } else if ((first & 0xF0) == 0xE0) {
-        size = 3, code = first & 0x0F, smallest = 0x800;
-    } else if ((first & 0xF8) == 0xF0) {
-        size = 4, code = first & 0x07, smallest = 0x10000;
-    } else {
-        return invalid;
-    }
-    if (text.size() < size) return invalid;
-    for (std::size_t i = 1; i < size; ++i) {
-        if ((byte(i) & 0xC0) != 0x80) return invalid;
-        code = code << 6 | (byte(i) & 0x3F);
-    }
-    if (code < smallest || code > 0x10FFFF || is_surrogate(code)) return invalid;
-    return {code, size, true};
 }
 
 // Moves over the text checking its syntax. Every function returns false, or an

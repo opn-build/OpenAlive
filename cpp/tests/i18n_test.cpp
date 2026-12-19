@@ -1,0 +1,75 @@
+#include "core/i18n.hpp"
+#include "core/json.hpp"
+#include "tests/files.hpp"
+
+#include <gtest/gtest.h>
+
+#include <set>
+
+namespace {
+
+using oa::Lang;
+using oa::text;
+
+TEST(I18n, HasEightLanguagesInDisplayOrder) {
+    const char* codes[] = {"es", "en", "pt-BR", "fr", "ja", "zh-CN", "ko", "ht"};
+    for (std::size_t i = 0; i < std::size(codes); ++i) {
+        EXPECT_EQ(oa::kLanguages[i].code, codes[i]);
+        EXPECT_EQ(oa::find_language(codes[i]), static_cast<Lang>(i));
+    }
+}
+
+TEST(I18n, UnknownLanguageIsEnglish) {
+    for (const char* code : {"", "xx", "ES", "pt"}) {
+        EXPECT_FALSE(oa::find_language(code)) << code;
+        EXPECT_EQ(oa::language_or_english(code), Lang::en) << code;
+    }
+    EXPECT_EQ(oa::language_or_english("fr"), Lang::fr);
+}
+
+TEST(I18n, ResolvesSpanish) { EXPECT_EQ(text(Lang::es, "tab.status"), "Estado"); }
+
+TEST(I18n, ReplacesPlaceholders) {
+    EXPECT_EQ(text(Lang::en, "status.state", {{"label", "Active"}}), "Status: Active");
+    EXPECT_EQ(text(Lang::en, "sched.lunch_in", {{"h", "4"}, {"m", "21"}}), "Lunch in 4h 21m");
+    EXPECT_EQ(text(Lang::en, "status.state", {{"other", "x"}}), "Status: {label}");
+}
+
+// Like v1.3.0: a later placeholder also applies to text inserted by an earlier one.
+TEST(I18n, ReplacesInOrder) {
+    EXPECT_EQ(text(Lang::en, "engine.mouse_action", {{"px", "{extra}"}, {"extra", "!"}}),
+              "Mouse \u00b1!px!");
+}
+
+TEST(I18n, MatchesEveryStringOfTheGoBuild) {
+    const std::string file = read_file(GO_STRINGS);
+    const auto languages = oa::json::parse_object(file);
+    ASSERT_TRUE(languages);
+    ASSERT_EQ(languages->size(), oa::kLanguages.size());
+    for (const auto& [code, value] : *languages) {
+        const auto lang = oa::find_language(code);
+        ASSERT_TRUE(lang) << code;
+        const auto strings = oa::json::parse_object(value.raw);
+        ASSERT_TRUE(strings);
+        ASSERT_EQ(strings->size(), 79u);
+        std::set<std::string> missing;
+        for (const auto& [key, expected] : *strings) {
+            missing.insert(key);
+            for (std::size_t i = 0; i < std::size(oa::kStringKeys); ++i) {
+                if (oa::kStringKeys[i] != key) continue;
+                EXPECT_EQ(text(*lang, oa::StringKey(i)), expected.as_string()) << code << ' ' << key;
+                missing.erase(key);
+            }
+        }
+        EXPECT_TRUE(missing.empty()) << code << " lacks " << *missing.begin();
+    }
+}
+
+TEST(I18n, AddsOnlyTheApprovedString) {
+    EXPECT_EQ(std::size(oa::kStringKeys), 80u);
+    EXPECT_EQ(text(Lang::en, "engine.input_failed", {{"code", "5"}}), "Input simulation failed (code 5)");
+    EXPECT_EQ(text(Lang::es, "engine.input_failed", {{"code", "5"}}),
+              "Error al simular la entrada (c\u00f3digo 5)");
+}
+
+}  // namespace

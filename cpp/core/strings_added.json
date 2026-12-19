@@ -1,0 +1,10 @@
+{
+ "es": {"engine.input_failed": "Error al simular la entrada (código {code})"},
+ "en": {"engine.input_failed": "Input simulation failed (code {code})"},
+ "pt-BR": {"engine.input_failed": "Falha ao simular entrada (código {code})"},
+ "fr": {"engine.input_failed": "Échec de la simulation d'entrée (code {code})"},
+ "ja": {"engine.input_failed": "入力のシミュレーションに失敗しました (コード {code})"},
+ "zh-CN": {"engine.input_failed": "模拟输入失败（代码 {code}）"},
+ "ko": {"engine.input_failed": "입력 시뮬레이션 실패 (코드 {code})"},
+ "ht": {"engine.input_failed": "Simulasyon antre a echwe (kòd {code})"}
+}

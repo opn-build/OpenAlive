@@ -36,7 +36,7 @@ func TestGoldenConfig(t *testing.T) {
 	}
 	add(`{"language":"es","LANGUAGE":"fr"}`, `{"LANGUAGE":"fr","language":"es"}`, `{"language":"es","language":"fr"}`,
 		`{"language":"es","language":null}`, `{"language":"es","language":5}`, `{"\u006canguage":"es"}`,
-		`{"ſtart_active":true}`, `{"KEYſTROKE_KEY":"f15"}`, `{"Keystroke_key":"f15"}`, `{" language":"es"}`, `{"language ":"es"}`,
+		`{"ſtart_active":true}`, `{"KEYſTROKE_KEY":"f15"}`, "{\"\u212aeystroke_key\":\"f15\"}", `{" language":"es"}`, `{"language ":"es"}`,
 		`{"unknown":{"a":[1,{"b":null}]},"language":"es"}`, `{"unknown":[1,],"language":"es"}`)
 	for _, depth := range []int{9999, 10000} {
 		add(`{"language":"es","x":` + strings.Repeat("[", depth) + strings.Repeat("]", depth) + `}`)

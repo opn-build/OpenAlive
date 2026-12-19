@@ -1,0 +1,105 @@
+#include "core/config.hpp"
+
+#include "core/json.hpp"
+
+#include <variant>
+
+namespace oa {
+namespace {
+
+using Member = std::variant<std::string Settings::*, bool Settings::*, std::int64_t Settings::*>;
+
+struct Field {
+    std::string_view name;
+    Member member;
+};
+
+// In the order they are written.
+constexpr Field kFields[] = {
+    {"work_start", &Settings::work_start},
+    {"work_end", &Settings::work_end},
+    {"lunch_start", &Settings::lunch_start},
+    {"lunch_end", &Settings::lunch_end},
+    {"lunch_enabled", &Settings::lunch_enabled},
+    {"mouse_move_pixels", &Settings::mouse_move_pixels},
+    {"mouse_interval_seconds", &Settings::mouse_interval_seconds},
+    {"keystroke_enabled", &Settings::keystroke_enabled},
+    {"keystroke_key", &Settings::keystroke_key},
+    {"minimize_on_close", &Settings::minimize_on_close},
+    {"start_active", &Settings::start_active},
+    {"start_with_windows", &Settings::start_with_windows},
+    {"schedule_enabled", &Settings::schedule_enabled},
+    {"language", &Settings::language},
+    {"tray_hint_shown", &Settings::tray_hint_shown},
+};
+
+// Go ignores case in names, and for that purpose two other characters are also
+// an "s" and a "k".
+std::string folded(std::string_view key) {
+    std::string out;
+    while (!key.empty()) {
+        if (key.starts_with("\u017F")) {
+            out += 's';
+            key.remove_prefix(2);
+        } else if (key.starts_with("\u212A")) {
+            out += 'k';
+            key.remove_prefix(3);
+        } else {
+            const char c = key.front();
+            out += c >= 'A' && c <= 'Z' ? static_cast<char>(c - 'A' + 'a') : c;
+            key.remove_prefix(1);
+        }
+    }
+    return out;
+}
+
+template <class T>
+void assign(T& setting, std::optional<T> value) {
+    if (value) setting = *std::move(value);
+}
+
+struct Reader {
+    Settings& settings;
+    const json::Value& value;
+
+    void operator()(std::string Settings::* member) const { assign(settings.*member, value.as_string()); }
+    void operator()(bool Settings::* member) const { assign(settings.*member, value.as_bool()); }
+    void operator()(std::int64_t Settings::* member) const { assign(settings.*member, value.as_integer()); }
+};
+
+struct Writer {
+    const Settings& settings;
+    std::string& out;
+
+    void operator()(std::string Settings::* member) const { json::append_string(out, settings.*member); }
+    void operator()(bool Settings::* member) const { out += settings.*member ? "true" : "false"; }
+    void operator()(std::int64_t Settings::* member) const { out += std::to_string(settings.*member); }
+};
+
+}  // namespace
+
+Settings parse_settings(std::string_view json) {
+    Settings settings;
+    const auto members = json::parse_object(json);
+    if (!members) return settings;
+    for (const auto& [key, value] : *members) {
+        const std::string name = folded(key);
+        for (const Field& field : kFields) {
+            if (field.name == name) std::visit(Reader{settings, value}, field.member);
+        }
+    }
+    return settings;
+}
+
+std::string to_json(const Settings& settings) {
+    std::string out = "{";
+    for (const Field& field : kFields) {
+        out += &field == kFields ? "\n  \"" : ",\n  \"";
+        out += field.name;
+        out += "\": ";
+        std::visit(Writer{settings, out}, field.member);
+    }
+    return out + "\n}";
+}
+
+}  // namespace oa
