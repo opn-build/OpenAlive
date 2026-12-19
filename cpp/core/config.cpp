@@ -1,6 +1,9 @@
 #include "core/config.hpp"
 
+#include "core/i18n.hpp"
+#include "core/input.hpp"
 #include "core/json.hpp"
+#include "core/time_of_day.hpp"
 
 #include <variant>
 
@@ -88,6 +91,21 @@ Settings parse_settings(std::string_view json) {
             if (field.name == name) std::visit(Reader{settings, value}, field.member);
         }
     }
+    return settings;
+}
+
+Settings load_settings(std::string_view json) {
+    Settings settings = parse_settings(json);
+    const Settings defaults;
+    for (const auto member : {&Settings::work_start, &Settings::work_end, &Settings::lunch_start, &Settings::lunch_end}) {
+        if (!parse_time(settings.*member)) settings.*member = defaults.*member;
+    }
+    if (settings.mouse_move_pixels < kMinPixels || settings.mouse_move_pixels > kMaxPixels)
+        settings.mouse_move_pixels = defaults.mouse_move_pixels;
+    if (settings.mouse_interval_seconds < kMinIntervalSeconds || settings.mouse_interval_seconds > kMaxIntervalSeconds)
+        settings.mouse_interval_seconds = defaults.mouse_interval_seconds;
+    if (!find_key(settings.keystroke_key)) settings.keystroke_key = defaults.keystroke_key;
+    if (!find_language(settings.language)) settings.language = defaults.language;
     return settings;
 }
 

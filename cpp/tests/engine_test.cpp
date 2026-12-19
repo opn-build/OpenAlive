@@ -241,9 +241,26 @@ TEST(Engine, MatchesGoWhileNobodyUsesThePc) {
         });
         std::vector<std::string> actual;
         for (const auto& fact : facts) actual.push_back(fact.text);
-        EXPECT_EQ(actual, expected);
+        if (head.at(1) == "overnight") {
+            EXPECT_NE(actual, expected);  // ADR 0008
+        } else {
+            EXPECT_EQ(actual, expected);
+        }
     }
     EXPECT_EQ(scenarios, 19);
+}
+
+// ADR 0008
+TEST(Engine, ActsDuringOvernightHours) {
+    Harness h(23h + 59min + 30s);
+    h.settings.schedule_enabled = true;
+    h.settings.lunch_enabled = false;
+    h.settings.work_start = "22:00";
+    h.settings.work_end = "00:01";
+    h.run_until(5min);
+    EXPECT_EQ(h.action_times(), (Times{6000, 38000, 70000, 102000, 134000}));  // until 00:01:59
+    ASSERT_EQ(h.events.back().first, 150s);
+    EXPECT_EQ(h.of<oa::StatusChanged>().back().status, oa::Status::outside_hours);
 }
 
 TEST(Engine, MovesInEveryDiagonalDirection) {
@@ -257,6 +274,7 @@ TEST(Engine, MovesInEveryDiagonalDirection) {
     EXPECT_EQ(directions, (std::set<std::pair<int, int>>{{25, 25}, {25, -25}, {-25, 25}, {-25, -25}}));
 }
 
+// They cannot come from the file or the window, but must not overflow.
 TEST(Engine, AcceptsExtremeSettings) {
     Harness h;
     h.settings.mouse_interval_seconds = INT64_MAX;

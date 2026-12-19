@@ -27,8 +27,10 @@ records the results. The C++ tests must give the same.
 Differences, all expected:
 
 - The changes approved in ADR 0002 to 0006.
-- An interval of more than a hundred years, only possible by editing the file, is
-  limited to a hundred years. In v1.3.0 even larger values overflow.
+- Work hours across midnight, which never work in v1.3.0 (ADR 0008). Their recorded
+  cases are left out and have their own tests.
+- Values of `config.json` that the window would not accept (ADR 0009). The recorded
+  files are compared before that check.
 
 `presentation` has no recorded data, because in v1.3.0 that logic is inside the
 window code. Its tests come from reading it; the next event text is the exception.

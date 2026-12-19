@@ -54,4 +54,40 @@ TEST(Config, LoadsAndSavesEveryReferenceFileLikeGo) {
     }
 }
 
+// ADR 0009: values that the window would not accept.
+
+TEST(Config, LoadingReplacesInvalidValuesByTheirDefaults) {
+    for (const char* json : {
+             R"({"work_start":"x"})", R"({"work_end":"24:00"})", R"({"lunch_start":""})", R"({"lunch_end":"8"})",
+             R"({"mouse_move_pixels":0})", R"({"mouse_move_pixels":-5})", R"({"mouse_move_pixels":501})",
+             R"({"mouse_interval_seconds":4})", R"({"mouse_interval_seconds":3601})",
+             R"({"mouse_interval_seconds":9223372036854775807})", R"({"keystroke_key":"f99"})",
+             R"({"keystroke_key":"Shift"})", R"({"keystroke_key":""})", R"({"language":"xx"})", R"({"language":"ES"})"}) {
+        EXPECT_NE(parse_settings(json), Settings{}) << json;
+        EXPECT_EQ(oa::load_settings(json), Settings{}) << json;
+    }
+}
+
+TEST(Config, LoadingChecksEverySettingOnItsOwn) {
+    Settings expected;
+    expected.work_start = "09:00";
+    expected.mouse_move_pixels = 7;
+    expected.language = "fr";
+    EXPECT_EQ(oa::load_settings(R"({"work_start":"09:00","work_end":"x","mouse_move_pixels":7,
+                                    "mouse_interval_seconds":1,"keystroke_key":"f99","language":"fr"})"),
+              expected);
+}
+
+TEST(Config, LoadingKeepsValidValues) {
+    for (const char* json : {
+             R"({"mouse_move_pixels":1,"mouse_interval_seconds":5})",
+             R"({"mouse_move_pixels":500,"mouse_interval_seconds":3600})",
+             R"({"work_start":"22:00","work_end":"06:00"})",   // ADR 0008
+             R"({"work_start":"8:5","work_end":"18:30abc"})",  // loose forms stay (PD-09)
+             R"({"work_start":"08:00","work_end":"08:00"})", R"({"keystroke_key":"capslock"})", R"({"language":"ht"})"}) {
+        EXPECT_NE(parse_settings(json), Settings{}) << json;
+        EXPECT_EQ(oa::load_settings(json), parse_settings(json)) << json;
+    }
+}
+
 }  // namespace

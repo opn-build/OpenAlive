@@ -64,7 +64,7 @@ stops and the result is reviewed with the owner.
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
 6. A difference is a defect, unless an approved decision explains it. So far
-   those are PD-01 to PD-05.
+   those are PD-01 to PD-05, PD-07 and PD-12.
 
 ## Pending decisions
 
@@ -81,8 +81,13 @@ reproduce v1.3.0.
   ([ADR 0005](adr/0005-keep-lock-key-state.md)). Alt stays as in v1.3.0.
 - **PD-05 is approved**: a failed simulation is logged as an error
   ([ADR 0006](adr/0006-report-input-failures.md)).
-- PD-06 to PD-22 are open. The core reproduces PD-07, PD-08, PD-09, PD-12 and PD-13;
-  the owner decides on them now that it has been compared with v1.3.0.
+- **PD-07 is approved**: work hours may cross midnight
+  ([ADR 0008](adr/0008-overnight-work-hours.md)).
+- **PD-12 is approved**: invalid settings take their default on load
+  ([ADR 0009](adr/0009-validate-settings-on-load.md)).
+- **PD-08, PD-09 and PD-13 are kept** as in v1.3.0
+  ([ADR 0010](adr/0010-keep-timing-and-time-format.md)).
+- PD-06, PD-10, PD-11 and PD-14 to PD-22 are open.
 
 ## Safety
 

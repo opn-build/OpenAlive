@@ -9,8 +9,10 @@ executable** (see [baseline.md](baseline.md) for its hash).
 - Approved exceptions to parity: A10, from [ADR 0002](adr/0002-act-only-when-user-is-idle.md),
   A11, from [ADR 0003](adr/0003-pause-while-session-is-locked.md), A12, from
   [ADR 0004](adr/0004-restore-exact-cursor-position.md), A13, from
-  [ADR 0005](adr/0005-keep-lock-key-state.md), and A14, from
-  [ADR 0006](adr/0006-report-input-failures.md). A3 and A4 are
+  [ADR 0005](adr/0005-keep-lock-key-state.md), A14, from
+  [ADR 0006](adr/0006-report-input-failures.md), S2 and the hour checks, from
+  [ADR 0008](adr/0008-overnight-work-hours.md), and the values read from `config.json`,
+  from [ADR 0009](adr/0009-validate-settings-on-load.md). A3 and A4 are
   compared with v1.3.0 while nobody uses the PC and the session is unlocked.
 - *Test*: what covers the feature in the tag. "none" means a side-by-side
   comparison with the v1.3.0 executable is required.

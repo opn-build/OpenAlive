@@ -2,16 +2,25 @@
 #pragma once
 #include "core/clock.hpp"
 #include "core/config.hpp"
+#include "core/time_of_day.hpp"
 
 #include <optional>
-#include <string_view>
 
 namespace oa {
 
 enum class Status { active, manual_off, outside_hours, lunch };
 
-// Minutes since midnight. Accepts the same loose forms as v1.3.0.
-std::optional<int> parse_time(std::string_view text);
+// Work hours, in minutes since midnight. An end before the start is on the next day
+// (ADR 0008).
+struct Shift {
+    int start;
+    int end;  // included
+
+    bool overnight() const { return end < start; }
+    // Puts the minutes of an overnight shift in order by counting from its start.
+    int order(int minute) const { return overnight() ? (minute - start + kMinutesPerDay) % kMinutesPerDay : minute; }
+    bool contains(int minute) const { return order(start) <= order(minute) && order(minute) <= order(end); }
+};
 
 Status status_at(const Settings& settings, bool manual_on, int minute_of_day);
 

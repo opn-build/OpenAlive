@@ -1,87 +1,46 @@
 #include "core/schedule.hpp"
 
-#include "core/utf8.hpp"
-
 #include <algorithm>
-#include <charconv>
 
 namespace oa {
 namespace {
 
-constexpr int kDay = 24 * 60;
-
-bool is_space(char32_t c) {
-    return (c >= 0x09 && c <= 0x0D) || c == 0x20 || c == 0x85 || c == 0xA0 || c == 0x1680 ||
-           (c >= 0x2000 && c <= 0x200A) || c == 0x2028 || c == 0x2029 || c == 0x202F || c == 0x205F || c == 0x3000;
+// Empty if a time is not valid; then the app is always within hours.
+std::optional<Shift> shift_of(const Settings& settings) {
+    const auto start = parse_time(settings.work_start);
+    const auto end = parse_time(settings.work_end);
+    if (!start || !end) return {};
+    return Shift{*start, *end};
 }
 
-// Takes a number from the start of the text as Go's "%d" does: spaces before it
-// and a sign are fine, a line feed is not.
-std::optional<std::int64_t> take_number(std::string_view& text) {
-    while (!text.empty()) {
-        const Decoded next = decode_utf8(text);
-        if (next.code == '\n') return {};
-        if (!is_space(next.code)) break;
-        text.remove_prefix(next.size);
-    }
-    if (text.starts_with('+')) {
-        text.remove_prefix(1);
-        if (text.starts_with('-')) return {};
-    }
-    std::int64_t number = 0;
-    const auto [stop, error] = std::from_chars(text.data(), text.data() + text.size(), number);
-    if (error != std::errc{}) return {};
-    text.remove_prefix(stop - text.data());
-    return number;
-}
-
-struct Range {
-    int first;
-    int last;  // included
-
-    bool contains(int minute) const { return first <= minute && minute <= last; }
-};
-
-std::optional<Range> range(const std::string& start, const std::string& end) {
-    const auto first = parse_time(start);
-    const auto last = parse_time(end);
-    if (!first || !last) return {};
-    return Range{*first, *last};
-}
-
-std::optional<int> minutes_until(Clock& clock, const std::string& time) {
-    const auto minute = parse_time(time);
-    if (!minute) return {};
-    const auto left = std::chrono::duration_cast<std::chrono::minutes>(clock.until(0, *minute));
-    return std::max(0, static_cast<int>(left.count()));
-}
+int order(const std::optional<Shift>& shift, int minute) { return shift ? shift->order(minute) : minute; }
 
 }  // namespace
-
-std::optional<int> parse_time(std::string_view text) {
-    const auto hour = take_number(text);
-    if (!hour || !text.starts_with(':')) return {};
-    text.remove_prefix(1);
-    const auto minute = take_number(text);
-    if (!minute || *hour < 0 || *hour > 23 || *minute < 0 || *minute > 59) return {};
-    return static_cast<int>(*hour * 60 + *minute);
-}
 
 Status status_at(const Settings& settings, bool manual_on, int minute_of_day) {
     if (!manual_on) return Status::manual_off;
     if (!settings.schedule_enabled) return Status::active;
-    const auto work = range(settings.work_start, settings.work_end);
-    if (work && !work->contains(minute_of_day)) return Status::outside_hours;
-    const auto lunch = range(settings.lunch_start, settings.lunch_end);
-    if (settings.lunch_enabled && lunch && lunch->contains(minute_of_day)) return Status::lunch;
+    const auto shift = shift_of(settings);
+    if (shift && !shift->contains(minute_of_day)) return Status::outside_hours;
+    const auto lunch_start = parse_time(settings.lunch_start);
+    const auto lunch_end = parse_time(settings.lunch_end);
+    const int now = order(shift, minute_of_day);
+    if (settings.lunch_enabled && lunch_start && lunch_end && order(shift, *lunch_start) <= now &&
+        now <= order(shift, *lunch_end))
+        return Status::lunch;
     return Status::active;
 }
 
 NextEvent next_event(const Settings& settings, Status status, Clock& clock) {
     using Kind = NextEvent::Kind;
-    const auto event = [&](Kind kind, const std::string& time) {
-        const auto minutes = minutes_until(clock, time);
-        return minutes ? NextEvent{kind, *minutes} : NextEvent{Kind::unknown};
+    const auto shift = shift_of(settings);
+    const int now = clock.minute_of_day();
+    const auto event = [&](Kind kind, const std::string& time) -> NextEvent {
+        const auto minute = parse_time(time);
+        if (!minute) return {Kind::unknown};
+        const bool tomorrow = shift && shift->overnight() && *minute < now;
+        const auto left = std::chrono::duration_cast<std::chrono::minutes>(clock.until(tomorrow, *minute));
+        return {kind, std::max(0, static_cast<int>(left.count()))};
     };
     switch (status) {
         case Status::manual_off:
@@ -98,7 +57,7 @@ NextEvent next_event(const Settings& settings, Status status, Clock& clock) {
         case Status::active: {
             if (!settings.schedule_enabled) return {Kind::no_schedule};
             const auto lunch = parse_time(settings.lunch_start);
-            if (settings.lunch_enabled && lunch && clock.minute_of_day() < *lunch)
+            if (settings.lunch_enabled && lunch && order(shift, now) < order(shift, *lunch))
                 return event(Kind::lunch_starts, settings.lunch_start);
             return event(Kind::work_ends, settings.work_end);
         }
@@ -109,13 +68,13 @@ NextEvent next_event(const Settings& settings, Status status, Clock& clock) {
 std::optional<Duration> until_status_change(const Settings& settings, bool manual_on, Clock& clock) {
     if (!manual_on || !settings.schedule_enabled) return {};
 
-    const auto status = [&](int minute) { return status_at(settings, true, minute % kDay); };
+    const auto status = [&](int minute) { return status_at(settings, true, minute % kMinutesPerDay); };
     std::optional<Duration> nearest;
     const auto consider = [&](const std::string& time, int offset) {
         const auto parsed = parse_time(time);
         if (!parsed) return;
         const int minute = *parsed + offset;
-        if (status(minute) == status(minute + kDay - 1)) return;
+        if (status(minute) == status(minute + kMinutesPerDay - 1)) return;
         Duration left = clock.until(0, minute);
         if (left <= Duration::zero()) left = clock.until(1, minute);
         if (!nearest || left < *nearest) nearest = left;

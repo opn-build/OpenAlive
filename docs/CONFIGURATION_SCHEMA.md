@@ -43,6 +43,10 @@ Confirmed with throwaway tests against the tag:
 
 None of these cases shows a message.
 
+The C++ build then replaces values that the window would not accept by their
+defaults ([ADR 0009](adr/0009-validate-settings-on-load.md)), and accepts work hours
+across midnight ([ADR 0008](adr/0008-overnight-work-hours.md)). Neither is in v1.3.0.
+
 ### Saving
 
 All 15 keys, in the order of the table, as UTF-8 without BOM, with two-space

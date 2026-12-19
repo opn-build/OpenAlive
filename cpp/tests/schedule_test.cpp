@@ -67,6 +67,7 @@ TEST(Schedule, StatusMatchesGo) {
     EXPECT_GT(lines.size(), 2000u);
     for (const auto& line : lines) {
         GoldenSchedule c(line);
+        if (c.is_overnight()) continue;
         EXPECT_EQ(status_at(c.settings, c.manual_on, c.clock.minute_of_day()), names.at(c.status)) << line;
     }
 }
@@ -116,6 +117,90 @@ TEST(Schedule, NothingChangesWithoutASchedule) {
 TEST(Schedule, ChangesAfterTheInclusiveLastMinute) {
     FakeClock clock(17h + 59min + 30s);
     EXPECT_EQ(until_status_change(scheduled(), true, clock), 90s);
+}
+
+// ADR 0008: hours that cross midnight.
+
+Settings overnight() {
+    Settings settings = scheduled();
+    settings.work_start = "22:00";
+    settings.work_end = "06:00";
+    settings.lunch_start = "23:30";
+    settings.lunch_end = "00:30";
+    return settings;
+}
+
+TEST(Overnight, FollowsWorkHoursAcrossMidnight) {
+    Settings settings = overnight();
+    settings.lunch_enabled = false;
+    for (const int minute : {at(22, 0), at(23, 59), at(0, 0), at(3, 0), at(6, 0)})
+        EXPECT_EQ(status_at(settings, true, minute), Status::active) << minute;
+    for (const int minute : {at(6, 1), at(12, 0), at(21, 59)})
+        EXPECT_EQ(status_at(settings, true, minute), Status::outside_hours) << minute;
+}
+
+TEST(Overnight, LunchMayCrossMidnight) {
+    for (const int minute : {at(23, 30), at(0, 0), at(0, 30)})
+        EXPECT_EQ(status_at(overnight(), true, minute), Status::lunch) << minute;
+    for (const int minute : {at(22, 0), at(23, 29), at(0, 31), at(6, 0)})
+        EXPECT_EQ(status_at(overnight(), true, minute), Status::active) << minute;
+}
+
+TEST(Overnight, LunchMayBeOnEitherSideOfMidnight) {
+    Settings settings = overnight();
+    settings.lunch_start = "02:00";
+    settings.lunch_end = "03:00";
+    EXPECT_EQ(status_at(settings, true, at(2, 30)), Status::lunch);
+    EXPECT_EQ(status_at(settings, true, at(23, 0)), Status::active);
+    settings.lunch_start = "22:30";
+    settings.lunch_end = "23:00";
+    EXPECT_EQ(status_at(settings, true, at(22, 45)), Status::lunch);
+    EXPECT_EQ(status_at(settings, true, at(2, 30)), Status::active);
+}
+
+TEST(Overnight, LunchInTheWrongOrderNeverHappens) {
+    Settings settings = overnight();
+    settings.lunch_start = "03:00";
+    settings.lunch_end = "02:00";
+    for (int minute = 0; minute < at(24, 0); ++minute)
+        EXPECT_NE(status_at(settings, true, minute), Status::lunch) << minute;
+}
+
+TEST(Overnight, AnnouncesTheNextEventAcrossMidnight) {
+    using Kind = NextEvent::Kind;
+    const auto event = [](oa::Duration now) {
+        FakeClock clock(now);
+        return next_event(overnight(), status_at(overnight(), true, clock.minute_of_day()), clock);
+    };
+    EXPECT_EQ(event(22h), (NextEvent{Kind::lunch_starts, 90}));
+    EXPECT_EQ(event(23h + 45min), (NextEvent{Kind::lunch_ends, 45}));
+    EXPECT_EQ(event(10min), (NextEvent{Kind::lunch_ends, 20}));
+    EXPECT_EQ(event(30min + 30s), (NextEvent{Kind::lunch_ends, 0}));
+    EXPECT_EQ(event(1h), (NextEvent{Kind::work_ends, 300}));
+    EXPECT_EQ(event(6h + 30s), (NextEvent{Kind::work_ends, 0}));
+    EXPECT_EQ(event(7h), (NextEvent{Kind::work_starts, 15 * 60}));
+
+    Settings no_lunch = overnight();
+    no_lunch.lunch_enabled = false;
+    FakeClock clock(23h);
+    EXPECT_EQ(next_event(no_lunch, Status::active, clock), (NextEvent{Kind::work_ends, 7 * 60}));
+
+    Settings lunch_after_midnight = overnight();
+    lunch_after_midnight.lunch_start = "02:00";
+    lunch_after_midnight.lunch_end = "03:00";
+    EXPECT_EQ(next_event(lunch_after_midnight, Status::active, clock), (NextEvent{Kind::lunch_starts, 180}));
+}
+
+TEST(Overnight, ChangesAtTheRightMoments) {
+    const auto left = [](oa::Duration now) {
+        FakeClock clock(now);
+        return until_status_change(overnight(), true, clock);
+    };
+    EXPECT_EQ(left(21h), 1h);
+    EXPECT_EQ(left(22h), 90min);
+    EXPECT_EQ(left(23h + 30min), 61min);
+    EXPECT_EQ(left(1h), 5h + 1min);
+    EXPECT_EQ(left(6h + 1min), 15h + 59min);
 }
 
 // The first minute with a different status must be the one announced.

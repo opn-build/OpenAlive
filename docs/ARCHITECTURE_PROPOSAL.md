@@ -9,7 +9,9 @@
   [ADR 0003](adr/0003-pause-while-session-is-locked.md),
   [ADR 0004](adr/0004-restore-exact-cursor-position.md),
   [ADR 0005](adr/0005-keep-lock-key-state.md) and
-  [ADR 0006](adr/0006-report-input-failures.md). Anything else that alters behavior is listed in
+  [ADR 0006](adr/0006-report-input-failures.md), PD-07 in
+  [ADR 0008](adr/0008-overnight-work-hours.md) and PD-12 in
+  [ADR 0009](adr/0009-validate-settings-on-load.md). Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -185,6 +187,8 @@ overlap.
 | 12 | Return the cursor to its exact position (PD-03) | Pointer acceleration can leave it displaced | Negligible | Medium: must not pull the cursor back if the user moves it during the pause | **Yes, approved** in ADR 0004 |
 | 13 | Tap lock keys twice (PD-04) | Their state flips on every action | Negligible | Low: one Windows keyboard option can defeat it for Caps Lock | **Yes, approved** in ADR 0005 |
 | 14 | Report input failures (PD-05) | Failed actions are logged as done | Negligible, one more string in 8 languages | Low: a key sent only in part must be released | **Yes, approved** in ADR 0006 |
+| 15 | Work hours across midnight (PD-07) | Night shifts cannot use the schedule | Negligible | Low: swapped times are no longer an error | **Yes, approved** in ADR 0008 |
+| 16 | Check settings on load (PD-12) | Invalid values are ignored or misread in silence | Negligible | Low | **Yes, approved** in ADR 0009 |
 
 ## 7. Destination of every v1.3.0 file
 
@@ -224,8 +228,10 @@ PD-01 to PD-05 are approved and part of this design
 [ADR 0003](adr/0003-pause-while-session-is-locked.md),
 [ADR 0004](adr/0004-restore-exact-cursor-position.md),
 [ADR 0005](adr/0005-keep-lock-key-state.md),
-[ADR 0006](adr/0006-report-input-failures.md)). The proposal reproduces all
-of `PD-06` to `PD-22` in
+[ADR 0006](adr/0006-report-input-failures.md)), and so are PD-07 and PD-12
+([ADR 0008](adr/0008-overnight-work-hours.md),
+[ADR 0009](adr/0009-validate-settings-on-load.md)). The design reproduces all
+the others in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). These are the ones the new
 structure makes easy to change, but **none of them is included**:
 
@@ -233,5 +239,4 @@ structure makes easy to change, but **none of them is included**:
 |---|---|
 | PD-11 | Show save and autostart errors |
 | PD-10 | Write settings through a temporary file |
-| PD-13 | Drop the 2 s grid and respect the exact interval |
 | PD-19 | Per-monitor DPI |

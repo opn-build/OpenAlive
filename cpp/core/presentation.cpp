@@ -110,14 +110,17 @@ Message ScheduleForm::save(Lang lang, Settings& settings) const {
     const auto work_from = parse_time(work_start);
     const auto work_to = parse_time(work_end);
     if (!work_from || !work_to) return invalid("work");
-    if (*work_to <= *work_from) return error(text(lang, "schedule.err_order_work"));
+    if (*work_to == *work_from) return error(text(lang, "schedule.err_order_work"));
     if (lunch_enabled) {
         const auto lunch_from = parse_time(lunch_start);
         const auto lunch_to = parse_time(lunch_end);
         if (!lunch_from || !lunch_to) return invalid("lunch");
-        if (*lunch_to <= *lunch_from) return error(text(lang, "schedule.err_order_lunch"));
-        if (*lunch_from < *work_from || *lunch_to > *work_to)
-            return error(text(lang, "schedule.err_lunch_in_work"));
+        const Shift shift{*work_from, *work_to};
+        const bool inside = shift.contains(*lunch_from) && shift.contains(*lunch_to);
+        const bool ordered = shift.order(*lunch_from) < shift.order(*lunch_to);
+        // Outside an overnight shift the order means nothing.
+        if (!ordered && (inside || !shift.overnight())) return error(text(lang, "schedule.err_order_lunch"));
+        if (!inside) return error(text(lang, "schedule.err_lunch_in_work"));
     }
 
     settings.schedule_enabled = enabled;
@@ -155,10 +158,10 @@ bool SettingsForm::differs_from(const Settings& s, Lang current) const {
 }
 
 Message SettingsForm::save(Lang& lang, Settings& settings) const {
-    if (pixels < 1) return error(text(lang, "settings.err_pixels"));
-    if (pixels > 500) return error(text(lang, "settings.err_pixels_max"));
-    if (interval < 5) return error(text(lang, "settings.err_interval"));
-    if (interval > 3600) return error(text(lang, "settings.err_interval_max"));
+    if (pixels < kMinPixels) return error(text(lang, "settings.err_pixels"));
+    if (pixels > kMaxPixels) return error(text(lang, "settings.err_pixels_max"));
+    if (interval < kMinIntervalSeconds) return error(text(lang, "settings.err_interval"));
+    if (interval > kMaxIntervalSeconds) return error(text(lang, "settings.err_interval_max"));
     if (!key) return error(text(lang, "settings.err_invalid_key"));
 
     const std::string_view code = language ? kLanguages[*language].code : std::string_view{};

@@ -1,5 +1,6 @@
 #pragma once
 #include "core/config.hpp"
+#include "core/time_of_day.hpp"
 #include "tests/fake_clock.hpp"
 #include "tests/files.hpp"
 
@@ -17,6 +18,13 @@ struct GoldenSchedule {
         clock = FakeClock(time_of_day(parts.at(7)));
         status = parts.at(8);
         next_event = parts.at(9);
+    }
+
+    // Overnight hours work in this build (ADR 0008); in v1.3.0 they never do.
+    bool is_overnight() const {
+        const auto start = oa::parse_time(settings.work_start);
+        const auto end = oa::parse_time(settings.work_end);
+        return manual_on && settings.schedule_enabled && start && end && *end < *start;
     }
 
     // HH:MM:SS.mmm

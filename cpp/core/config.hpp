@@ -7,6 +7,12 @@
 
 namespace oa {
 
+// Limits of the window.
+inline constexpr std::int64_t kMinPixels = 1;
+inline constexpr std::int64_t kMaxPixels = 500;
+inline constexpr std::int64_t kMinIntervalSeconds = 5;
+inline constexpr std::int64_t kMaxIntervalSeconds = 3600;
+
 struct Settings {
     std::string work_start = "08:00";
     std::string work_end = "18:00";
@@ -30,6 +36,10 @@ struct Settings {
 // Never fails: a wrong type keeps the default of that setting, and text that is
 // not a JSON object gives all the defaults.
 Settings parse_settings(std::string_view json);
+
+// What the app uses at startup: parse_settings(), with the default in place of every
+// value that the window would not accept (ADR 0009).
+Settings load_settings(std::string_view json);
 
 std::string to_json(const Settings& settings);
 

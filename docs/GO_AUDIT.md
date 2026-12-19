@@ -154,7 +154,11 @@ Approved so far: **PD-01**, see [ADR 0002](adr/0002-act-only-when-user-is-idle.m
 **PD-02**, see [ADR 0003](adr/0003-pause-while-session-is-locked.md),
 **PD-03**, see [ADR 0004](adr/0004-restore-exact-cursor-position.md),
 **PD-04** for the lock keys, see [ADR 0005](adr/0005-keep-lock-key-state.md), and
-**PD-05**, see [ADR 0006](adr/0006-report-input-failures.md).
+**PD-05**, see [ADR 0006](adr/0006-report-input-failures.md),
+**PD-07**, see [ADR 0008](adr/0008-overnight-work-hours.md), and
+**PD-12**, see [ADR 0009](adr/0009-validate-settings-on-load.md).
+PD-08, PD-09 and PD-13 are kept by decision, see
+[ADR 0010](adr/0010-keep-timing-and-time-format.md).
 All others are open.
 
 | ID | v1.3.0 behavior | Evidence |
@@ -165,13 +169,13 @@ All others are open.
 | PD-04 | Caps Lock, Num Lock and Scroll Lock are tapped once, so their state flips on every action. Alt can focus the active window's menu. **Change approved** for the three lock keys; Alt stays as it is | `engine.go:137`, `winput_windows.go:76` |
 | PD-05 | `SendInput` failures are ignored and logged as success. **Change approved** for the C++ build | `winput_windows.go:72` |
 | PD-06 | A second launch shows a message, always in English because the language is not loaded yet. The README says it focuses the window | `main.go:29` |
-| PD-07 | Overnight schedules are rejected by the UI. Written by hand, they leave the app always "outside hours" | `tabs_windows.go:298`, `schedule.go:135` |
-| PD-08 | End times are inclusive: with `18:00` the app is active until 18:00:59 | `schedule.go:135`, `schedule.go:145` |
-| PD-09 | The time parser accepts `8:5`, `+8:30` and `08:30abc` (the last one only from the file) | `schedule.go:157`, `tabs_windows.go:434` |
+| PD-07 | Overnight schedules are rejected by the UI. Written by hand, they leave the app always "outside hours". **Change approved** for the C++ build | `tabs_windows.go:298`, `schedule.go:135` |
+| PD-08 | End times are inclusive: with `18:00` the app is active until 18:00:59. **Kept** | `schedule.go:135`, `schedule.go:145` |
+| PD-09 | The time parser accepts `8:5`, `+8:30` and `08:30abc` (the last one only from the file). **Kept** | `schedule.go:157`, `tabs_windows.go:434` |
 | PD-10 | `config.json` is truncated before writing, so an interruption can corrupt it. A file with a syntax error or a BOM is ignored without notice and overwritten by the next save | `config.go:113`, `config.go:83` |
 | PD-11 | Errors saving settings or setting autostart are ignored, and the UI reports success | `tabs_windows.go:325`, `tabs_windows.go:388` |
-| PD-12 | Values are not validated on load. An unknown key or language shows the first list entry and marks the tab as edited. An invalid work time means "always within hours" | `config.go:78`, `tabs_windows.go:270`, `schedule.go:131` |
-| PD-13 | Actions fall on a 2 s grid, so spacing exceeds the configured interval | section 2 |
+| PD-12 | Values are not validated on load. An unknown key or language shows the first list entry and marks the tab as edited. An invalid work time means "always within hours". **Change approved** for the C++ build | `config.go:78`, `tabs_windows.go:270`, `schedule.go:131` |
+| PD-13 | Actions fall on a 2 s grid, so spacing exceeds the configured interval. **Kept** | section 2 |
 | PD-14 | The unsaved-changes prompt is Yes/No: there is no way to cancel and keep editing | `window_windows.go:325` |
 | PD-15 | Moving the portable folder leaves the autostart entry pointing to the old path | `main.go:163` |
 | PD-16 | Quitting discards unsaved edits without asking | `window_windows.go:267` |

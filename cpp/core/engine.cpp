@@ -19,10 +19,6 @@ constexpr Duration kSettle = 20ms;
 // The system stamps input with a clock of about 16 ms.
 constexpr Duration kStampError = 50ms;
 
-constexpr std::int64_t kMinIntervalSeconds = 5;
-// Only against overflow, for a value written by hand: a century is never.
-constexpr std::int64_t kMaxIntervalSeconds = 100LL * 365 * 24 * 60 * 60;
-
 Duration interval_of(const Settings& settings) {
     return std::chrono::seconds{
         std::clamp(settings.mouse_interval_seconds, kMinIntervalSeconds, kMaxIntervalSeconds)};
@@ -31,13 +27,6 @@ Duration interval_of(const Settings& settings) {
 std::optional<Duration> earliest(std::optional<Duration> a, Duration b) { return a ? std::min(*a, b) : b; }
 
 }  // namespace
-
-std::optional<Key> find_key(std::string_view name) {
-    for (std::size_t i = 0; i < kKeyNames.size(); ++i) {
-        if (kKeyNames[i] == name) return static_cast<Key>(i);
-    }
-    return {};
-}
 
 Engine::Engine(Clock& clock, Input& input, EventSink& sink, std::uint32_t seed)
     : clock_(clock),

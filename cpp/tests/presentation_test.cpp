@@ -33,6 +33,7 @@ TEST(Presentation, ShowsEveryStatus) {
 TEST(Presentation, NextEventTextMatchesGo) {
     for (const auto& line : golden_lines("schedule.txt")) {
         GoldenSchedule c(line);
+        if (c.is_overnight()) continue;
         const Status status = status_at(c.settings, c.manual_on, c.clock.minute_of_day());
         EXPECT_EQ(next_event_text(Lang::en, next_event(c.settings, status, c.clock)), c.next_event) << line;
     }
@@ -124,7 +125,6 @@ TEST(ScheduleForm, RejectsInvalidTimes) {
         {"x", "18:00", "13:00", "14:00", "Invalid format for 'work': use HH:MM"},
         {"08:00", "24:00", "x", "14:00", "Invalid format for 'work': use HH:MM"},
         {"08:00", "08:00", "x", "x", "Work end must be after work start"},
-        {"22:00", "06:00", "23:00", "23:30", "Work end must be after work start"},
         {"08:00", "18:00", "x", "14:00", "Invalid format for 'lunch': use HH:MM"},
         {"08:00", "18:00", "13:00", "", "Invalid format for 'lunch': use HH:MM"},
         {"08:00", "18:00", "14:00", "14:00", "Lunch end must be after lunch start"},
@@ -145,6 +145,32 @@ TEST(ScheduleForm, AcceptsLunchAtTheEdges) {
     EXPECT_TRUE((ScheduleForm{true, "08:00", "18:00", true, "08:00", "18:00"}).save(Lang::en, settings).ok);
 }
 
+// ADR 0008
+TEST(ScheduleForm, AcceptsOvernightHours) {
+    const struct {
+        const char *lunch_start, *lunch_end, *error;
+    } cases[] = {
+        {"23:30", "00:30", nullptr},
+        {"22:00", "06:00", nullptr},
+        {"22:30", "23:00", nullptr},
+        {"02:00", "03:00", nullptr},
+        {"02:00", "02:00", "Lunch end must be after lunch start"},
+        {"03:00", "02:00", "Lunch end must be after lunch start"},
+        {"00:30", "23:30", "Lunch end must be after lunch start"},
+        {"21:59", "23:00", "Lunch break must fall within work hours"},
+        {"05:00", "06:01", "Lunch break must fall within work hours"},
+        {"13:00", "14:00", "Lunch break must fall within work hours"},
+    };
+    for (const auto& c : cases) {
+        Settings settings;
+        const Message message =
+            ScheduleForm{true, "22:00", "06:00", true, c.lunch_start, c.lunch_end}.save(Lang::en, settings);
+        EXPECT_EQ(message.text, c.error ? std::string("\u2715 ") + c.error : "\u2713 Schedule saved")
+            << c.lunch_start;
+        EXPECT_EQ(settings.work_start, c.error ? "08:00" : "22:00");
+    }
+}
+
 TEST(SettingsForm, ShowsTheSettings) {
     Settings settings;
     settings.keystroke_key = "f15";
@@ -163,7 +189,7 @@ TEST(SettingsForm, ShowsTheLanguageInUseIfNoneIsSaved) {
     EXPECT_FALSE(form.differs_from(Settings{}, Lang::en));
 }
 
-// PD-12, as in v1.3.0.
+// As in v1.3.0, although load_settings() already replaces these values (ADR 0009).
 TEST(SettingsForm, ShowsTheFirstEntryForUnknownValuesAndCountsItAsAChange) {
     Settings unknown_key;
     unknown_key.keystroke_key = "f99";
