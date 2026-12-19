@@ -152,8 +152,9 @@ v1.3.0.** Changing any of them needs explicit approval by the project owner.
 
 Approved so far: **PD-01**, see [ADR 0002](adr/0002-act-only-when-user-is-idle.md),
 **PD-02**, see [ADR 0003](adr/0003-pause-while-session-is-locked.md),
-**PD-03**, see [ADR 0004](adr/0004-restore-exact-cursor-position.md), and
-**PD-04** for the lock keys, see [ADR 0005](adr/0005-keep-lock-key-state.md).
+**PD-03**, see [ADR 0004](adr/0004-restore-exact-cursor-position.md),
+**PD-04** for the lock keys, see [ADR 0005](adr/0005-keep-lock-key-state.md), and
+**PD-05**, see [ADR 0006](adr/0006-report-input-failures.md).
 All others are open.
 
 | ID | v1.3.0 behavior | Evidence |
@@ -162,7 +163,7 @@ All others are open.
 | PD-02 | Keeps acting, and logging success, while the session is locked. **Change approved** for the C++ build | `engine.go:89`: no session check |
 | PD-03 | Returns the cursor with a relative move, which pointer acceleration can distort. **Change approved** for the C++ build | `engine.go:130` |
 | PD-04 | Caps Lock, Num Lock and Scroll Lock are tapped once, so their state flips on every action. Alt can focus the active window's menu. **Change approved** for the three lock keys; Alt stays as it is | `engine.go:137`, `winput_windows.go:76` |
-| PD-05 | `SendInput` failures are ignored and logged as success | `winput_windows.go:72` |
+| PD-05 | `SendInput` failures are ignored and logged as success. **Change approved** for the C++ build | `winput_windows.go:72` |
 | PD-06 | A second launch shows a message, always in English because the language is not loaded yet. The README says it focuses the window | `main.go:29` |
 | PD-07 | Overnight schedules are rejected by the UI. Written by hand, they leave the app always "outside hours" | `tabs_windows.go:298`, `schedule.go:135` |
 | PD-08 | End times are inclusive: with `18:00` the app is active until 18:00:59 | `schedule.go:135`, `schedule.go:145` |

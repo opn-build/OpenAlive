@@ -4,11 +4,12 @@
   [MIGRATION.md](MIGRATION.md) validates it.
 - **Baseline:** v1.3.0, as described in [GO_AUDIT.md](GO_AUDIT.md).
 - **Rule:** only the inside changes. Behavior and external contracts stay as in
-  v1.3.0, except for PD-01 to PD-04, approved in
+  v1.3.0, except for PD-01 to PD-05, approved in
   [ADR 0002](adr/0002-act-only-when-user-is-idle.md),
   [ADR 0003](adr/0003-pause-while-session-is-locked.md),
-  [ADR 0004](adr/0004-restore-exact-cursor-position.md) and
-  [ADR 0005](adr/0005-keep-lock-key-state.md). Anything else that alters behavior is listed in
+  [ADR 0004](adr/0004-restore-exact-cursor-position.md),
+  [ADR 0005](adr/0005-keep-lock-key-state.md) and
+  [ADR 0006](adr/0006-report-input-failures.md). Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -82,7 +83,7 @@ Small, owned by `core`, and only where a test needs to replace something.
 
 | Interface | Operations | Production | In tests |
 |---|---|---|---|
-| Input | move by offset, read and set the cursor position, tap key, time since the last input, session locked or not | `winput` | Records the sequence; idle time, lock and cursor position set by the test |
+| Input | move by offset, read and set the cursor position, tap key, time since the last input, session locked or not. Moves and taps report success or an error code | `winput` | Records the sequence; idle time, lock, cursor position and failures set by the test |
 | Clock | local time, monotonic time, pause | system clock | Set by the test |
 | Settings storage | read text, write text | `config_file` | In memory, can fail |
 | Autostart | enable, disable | `autostart` | Records the calls |
@@ -180,6 +181,7 @@ overlap.
 | 11 | Pause while the session is locked (PD-02) | Input cannot reach a locked desktop, yet v1.3.0 logs it as done | Negligible | Medium: a missed unlock notice would leave the app paused, so the state is read again once per interval | **Yes, approved** in ADR 0003 |
 | 12 | Return the cursor to its exact position (PD-03) | Pointer acceleration can leave it displaced | Negligible | Medium: must not pull the cursor back if the user moves it during the pause | **Yes, approved** in ADR 0004 |
 | 13 | Tap lock keys twice (PD-04) | Their state flips on every action | Negligible | Low: one Windows keyboard option can defeat it for Caps Lock | **Yes, approved** in ADR 0005 |
+| 14 | Report input failures (PD-05) | Failed actions are logged as done | Negligible, one more string in 8 languages | Low: a key sent only in part must be released | **Yes, approved** in ADR 0006 |
 
 ## 7. Destination of every v1.3.0 file
 
@@ -214,18 +216,19 @@ overlap.
 
 ## 8. Pending decisions
 
-PD-01 to PD-04 are approved and part of this design
+PD-01 to PD-05 are approved and part of this design
 ([ADR 0002](adr/0002-act-only-when-user-is-idle.md),
 [ADR 0003](adr/0003-pause-while-session-is-locked.md),
 [ADR 0004](adr/0004-restore-exact-cursor-position.md),
-[ADR 0005](adr/0005-keep-lock-key-state.md)). The proposal reproduces all
-of `PD-05` to `PD-22` in
+[ADR 0005](adr/0005-keep-lock-key-state.md),
+[ADR 0006](adr/0006-report-input-failures.md)). The proposal reproduces all
+of `PD-06` to `PD-22` in
 [GO_AUDIT.md](GO_AUDIT.md#6-pending-decisions). These are the ones the new
 structure makes easy to change, but **none of them is included**:
 
 | Decision | What would change |
 |---|---|
-| PD-05, PD-11 | Show input, save and autostart errors |
+| PD-11 | Show save and autostart errors |
 | PD-10 | Write settings through a temporary file |
 | PD-13 | Drop the 2 s grid and respect the exact interval |
 | PD-19 | Per-monitor DPI |

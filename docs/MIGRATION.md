@@ -61,7 +61,7 @@ stops and the result is reviewed with the owner.
    after the other with the same `config.json`.
 5. Recording real activity moves the mouse: use an idle machine or a virtual one.
 6. A difference is a defect, unless an approved decision explains it. So far
-   those are PD-01 to PD-04.
+   those are PD-01 to PD-05.
 
 ## Pending decisions
 
@@ -76,7 +76,9 @@ reproduce v1.3.0.
   ([ADR 0004](adr/0004-restore-exact-cursor-position.md)).
 - **PD-04 is approved** for Caps, Num and Scroll Lock, which keep their state
   ([ADR 0005](adr/0005-keep-lock-key-state.md)). Alt stays as in v1.3.0.
-- PD-05 to PD-22 are open. Approvals are best given before phase 2, since several
+- **PD-05 is approved**: a failed simulation is logged as an error
+  ([ADR 0006](adr/0006-report-input-failures.md)).
+- PD-06 to PD-22 are open. Approvals are best given before phase 2, since several
   affect the engine.
 
 ## Safety

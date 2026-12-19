@@ -71,6 +71,10 @@ The window limits these fields to 5 characters. Text is saved as typed.
 Four keys are not used by the code in the tag: `status.state`,
 `status.activity`, `settings.err_numeric` and `support.donate_btn`.
 
+The C++ build adds one key, `engine.input_failed`, approved in
+[ADR 0006](adr/0006-report-input-failures.md). It is not part of v1.3.0 and is not
+in this table.
+
 | Key | English text | Placeholders |
 |---|---|---|
 | `tab.status` | Status |  |
