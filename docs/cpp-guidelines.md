@@ -23,8 +23,8 @@ yet, and must be before use.
   2022 17.13 and later) as C++23 only, without a stable ABI.
 - Use a C++23 feature only after it compiles on the pinned toolset.
 - Build from Windows. The release script can no longer cross-compile from Linux.
-- Static C++ runtime in every target, so no redistributable is needed. The CMake
-  setting is *(to verify)*.
+- Static C++ runtime in every target, so no redistributable is needed. It is set
+  with `CMAKE_MSVC_RUNTIME_LIBRARY`.
 - Warnings at `/W4` and treated as errors; `/permissive-`; release builds
   optimized for size.
 
@@ -33,7 +33,7 @@ yet, and must be before use.
 | Library | Use | Decision |
 |---|---|---|
 | Standard library, Win32 | Everything | Preferred |
-| nlohmann/json | `config.json` only | Provisional: measure its size first |
+| nlohmann/json | none | Rejected: 122 KB against 24 KB for `core/json`, and it drops a file with invalid UTF-8, which v1.3.0 reads |
 | GoogleTest | Tests | Never in the shipped executable |
 | spdlog | none | Rejected: v1.3.0 writes no log file |
 | Qt, Electron, WebView2 | none | Rejected |
@@ -59,8 +59,8 @@ No telemetry, and no network code: v1.3.0 makes no requests.
 - **Settings.** v1.3.0 reads key by key: a wrong type affects only that key,
   while a syntax error drops the file. A direct conversion to a structure usually
   fails as a whole, so read each key separately. Key matching ignores case. See
-  [CONFIGURATION_SCHEMA.md](CONFIGURATION_SCHEMA.md). Parser error handling is
-  *(to verify)*.
+  [CONFIGURATION_SCHEMA.md](CONFIGURATION_SCHEMA.md). The
+  rules are in `core/json` and checked against recorded results.
 - **Time fields.** Reproduce the accepted and rejected forms in the schema.
 - **Modal loops.** Timed work must not depend on the UI thread.
 - **Tray.** Add the icon again after `TaskbarCreated`.

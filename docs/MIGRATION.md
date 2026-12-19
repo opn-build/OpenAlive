@@ -9,8 +9,9 @@ with later work are in [VERSION_DIFFERENCES.md](VERSION_DIFFERENCES.md) and are
 not requirements.
 
 Phases 0 and 1 are finished: native controls with GDI were chosen
-([ADR 0007](adr/0007-native-controls-and-gdi.md)). No product code in C++ has been
-written yet; the prototypes are throwaway code.
+([ADR 0007](adr/0007-native-controls-and-gdi.md)). Phase 2 is finished on
+`feat/cpp23`; its comparison with v1.3.0 is in [cpp/README.md](../cpp/README.md).
+The prototypes are throwaway code.
 
 ## Goals
 
@@ -31,7 +32,7 @@ in the same session.
 |---|---|---|
 | 0. Tools (done) | Install the C++ workload, Windows SDK and CMake; create `feat/cpp23` | An empty program builds with the flags in the guidelines |
 | 1. Prototypes (done: **A** chosen) | Two throwaway versions of the Status tab with tray icon and timer thread: **A** native controls, custom styling, GDI and dark mode; **B** Direct2D/DirectWrite | Both measured and captured; the owner chooses |
-| 2. Core | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
+| 2. Core (done) | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
 | 3. Platform | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
 | 4. Window | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
 | 5. Distribution | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
@@ -80,8 +81,8 @@ reproduce v1.3.0.
   ([ADR 0005](adr/0005-keep-lock-key-state.md)). Alt stays as in v1.3.0.
 - **PD-05 is approved**: a failed simulation is logged as an error
   ([ADR 0006](adr/0006-report-input-failures.md)).
-- PD-06 to PD-22 are open. Approvals are best given before phase 2, since several
-  affect the engine.
+- PD-06 to PD-22 are open. The core reproduces PD-07, PD-08, PD-09, PD-12 and PD-13;
+  the owner decides on them now that it has been compared with v1.3.0.
 
 ## Safety
 

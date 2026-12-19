@@ -1,9 +1,7 @@
 # Target architecture in C++23
 
-- **Status:** Proposed, except for the interface: native controls with GDI are
-  accepted in [ADR 0007](adr/0007-native-controls-and-gdi.md). The rest becomes
-  accepted when the owner approves the plan for phase 2 in
-  [MIGRATION.md](MIGRATION.md).
+- **Status:** Accepted on 2026-12-19, with the approval of the plan for phase 2. The
+  interface was accepted in [ADR 0007](adr/0007-native-controls-and-gdi.md).
 - **Baseline:** v1.3.0, as described in [GO_AUDIT.md](GO_AUDIT.md).
 - **Rule:** only the inside changes. Behavior and external contracts stay as in
   v1.3.0, except for PD-01 to PD-05, approved in
@@ -80,6 +78,9 @@ as its own library, and its tests run without a window, a mouse or a registry.
 | `config_file` | Reads and writes `config.json` next to the executable |
 
 ## 3. Interfaces
+
+The core has the first two and the event sink. The other three are added with the
+phase that needs them.
 
 Small, owned by `core`, and only where a test needs to replace something.
 
@@ -164,7 +165,7 @@ the text is refreshed on showing, so the user sees no difference.
 
 ## 6. Changes compared with Go
 
-Costs are **estimates to be measured in the prototype**, relative to a minimal
+Costs are **estimates**, except where measured, relative to a minimal
 native program. Savings are not added up, because the runtime and toolkit
 overlap.
 
@@ -178,7 +179,7 @@ overlap.
 | 6 | Strings built into a table | JSON for 8 languages is parsed and kept in memory | About 35 KB in the file; only the pages used are loaded | Low: generated at build time from `strings.json` | No |
 | 7 | Native controls, no toolkit | Toolkit size and memory | Less of both: the prototype has a 0.50 MB file and 2.49 MB of private memory in the tray | **High**: layout, keyboard use and icon recovery must be written | No; look settled in ADR 0007 |
 | 8 | Static C++ runtime | Users would need to install the Visual C++ runtime | Roughly 100 to 300 KB in the file | Low: security fixes need a new release | No |
-| 9 | One JSON parser, for `config.json` only | Settings compatibility | Roughly 100 to 200 KB in the file | Medium: must match the loading rules in the schema | No |
+| 9 | One JSON parser, for `config.json` only | Settings compatibility | 24 KB in the file, measured; nlohmann/json would add 122 KB | Medium: must match the loading rules in the schema | No |
 | 10 | Act only when the user is idle (PD-01) | The app moves the mouse while the user works | Negligible | Medium: the app's own input must not count as user activity | **Yes, approved** in ADR 0002 |
 | 11 | Pause while the session is locked (PD-02) | Input cannot reach a locked desktop, yet v1.3.0 logs it as done | Negligible | Medium: a missed unlock notice would leave the app paused, so the state is read again once per interval | **Yes, approved** in ADR 0003 |
 | 12 | Return the cursor to its exact position (PD-03) | Pointer acceleration can leave it displaced | Negligible | Medium: must not pull the cursor back if the user moves it during the pause | **Yes, approved** in ADR 0004 |
