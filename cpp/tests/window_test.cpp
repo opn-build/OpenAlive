@@ -278,7 +278,7 @@ TEST_F(WindowTest, OpensTheLinks) {
     link.hdr = {item(kSupportBody), kSupportBody, static_cast<UINT>(NM_CLICK)};
     wcscpy_s(link.item.szUrl, L"https://example.com");
     SendMessageW(window.handle(), WM_NOTIFY, kSupportBody, reinterpret_cast<LPARAM>(&link));
-    EXPECT_EQ(urls, (std::vector<std::wstring>{L"https://paypal.me/fcapuz", L"https://example.com"}));
+    EXPECT_EQ(urls, (std::vector<std::wstring>{L"https://ko-fi.com/openalive", L"https://example.com"}));
 }
 
 TEST_F(WindowTest, TranslatesEverything) {

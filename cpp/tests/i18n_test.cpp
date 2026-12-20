@@ -41,7 +41,7 @@ TEST(I18n, ReplacesInOrder) {
               "Mouse \u00b1!px!");
 }
 
-TEST(I18n, MatchesEveryStringOfTheGoBuild) {
+TEST(I18n, MatchesTheStringsOfTheGoBuildExceptTheDonateButton) {  // ADR 0020
     const std::string file = read_file(GO_STRINGS);
     const auto languages = oa::json::parse_object(file);
     ASSERT_TRUE(languages);
@@ -57,7 +57,12 @@ TEST(I18n, MatchesEveryStringOfTheGoBuild) {
             missing.insert(key);
             for (std::size_t i = 0; i < std::size(oa::kStringKeys); ++i) {
                 if (oa::kStringKeys[i] != key) continue;
-                EXPECT_EQ(text(*lang, oa::StringKey(i)), expected.as_string()) << code << ' ' << key;
+                const std::string_view actual = text(*lang, oa::StringKey(i));
+                if (key == "support.donate_btn")
+                    EXPECT_NE(actual.find("Ko-fi"), actual.npos) << code;
+                else
+                    EXPECT_EQ(actual, expected.as_string()) << code << ' ' << key;
+                EXPECT_EQ(actual.find("PayPal"), actual.npos) << code << ' ' << key;
                 missing.erase(key);
             }
         }

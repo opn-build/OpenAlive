@@ -6,7 +6,7 @@ target_link_libraries(json PUBLIC options)
 add_executable(generate_strings ${PROJECT_SOURCE_DIR}/tools/generate_strings.cpp)
 target_link_libraries(generate_strings PRIVATE json)
 
-# The strings of v1.3.0, plus those added by an approved decision.
+# The strings of v1.3.0, plus those added or replaced by an approved decision.
 set(strings ${PROJECT_SOURCE_DIR}/../internal/i18n/strings.json ${CMAKE_CURRENT_SOURCE_DIR}/strings_added.json)
 set(generated ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${generated})

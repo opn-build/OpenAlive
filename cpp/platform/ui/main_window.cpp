@@ -13,7 +13,7 @@ namespace oa {
 namespace {
 
 constexpr const wchar_t* kClass = L"OpenAliveMain";
-constexpr const wchar_t* kDonateUrl = L"https://paypal.me/fcapuz";
+constexpr const wchar_t* kDonateUrl = L"https://ko-fi.com/openalive";
 constexpr UINT_PTR kRefreshTimer = 1;
 constexpr DWORD kStyle = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN;
 

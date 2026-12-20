@@ -133,8 +133,4 @@ OpenAlive runs entirely on your machine. It makes no network requests, sends no 
 
 ## Donate ❤️
 
-<p align="center">
-  <a href="https://www.paypal.com/paypalme/fcapuz">
-    <img src="assets/paypal_donate.png" alt="Donate via PayPal" />
-  </a>
-</p>
+[Support OpenAlive on Ko-fi](https://ko-fi.com/openalive)

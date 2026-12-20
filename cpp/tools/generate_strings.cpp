@@ -1,6 +1,7 @@
 // Build step: turns the string files into C++ tables.
 // Usage: generate_strings <output folder> <file.json>...
-// Fails if a language lacks a key or uses different placeholders.
+// A later file replaces the texts of an earlier one. Fails if a language lacks a key or
+// uses different placeholders.
 #include "core/json.hpp"
 
 #include <fstream>
@@ -55,10 +56,12 @@ int main(int argc, char** argv) {
         for (const auto& [language, texts] : *languages) {
             const auto members = oa::json::parse_object(texts.raw);
             if (!members) return fail(language + " is not an object");
+            std::set<std::string> seen;
             for (const auto& [key, value] : *members) {
                 const auto text = value.as_string();
                 if (!text) return fail(language + ": " + key + " is not a string");
-                if (!table[language].emplace(key, *text).second) return fail(language + ": " + key + " is repeated");
+                if (!seen.insert(key).second) return fail(language + ": " + key + " is repeated");
+                table[language][key] = *text;
             }
         }
     }

@@ -6,7 +6,8 @@
     "key.shift": "Mayús",
     "key.scroll_lock": "Bloq Despl",
     "key.num_lock": "Bloq Num",
-    "key.caps_lock": "Bloq Mayús"
+    "key.caps_lock": "Bloq Mayús",
+    "support.donate_btn": "Apoyar en Ko-fi"
   },
   "en": {
     "engine.input_failed": "Input simulation failed (code {code})",
@@ -15,7 +16,8 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "Support on Ko-fi"
   },
   "pt-BR": {
     "engine.input_failed": "Falha ao simular entrada (código {code})",
@@ -24,7 +26,8 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "Apoiar no Ko-fi"
   },
   "fr": {
     "engine.input_failed": "Échec de la simulation d'entrée (code {code})",
@@ -33,7 +36,8 @@
     "key.shift": "Maj",
     "key.scroll_lock": "Arrêt défil",
     "key.num_lock": "Verr Num",
-    "key.caps_lock": "Verr Maj"
+    "key.caps_lock": "Verr Maj",
+    "support.donate_btn": "Soutenir sur Ko-fi"
   },
   "ja": {
     "engine.input_failed": "入力のシミュレーションに失敗しました (コード {code})",
@@ -42,7 +46,8 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "Ko-fi で支援"
   },
   "zh-CN": {
     "engine.input_failed": "模拟输入失败（代码 {code}）",
@@ -51,7 +56,8 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "在 Ko-fi 上支持"
   },
   "ko": {
     "engine.input_failed": "입력 시뮬레이션 실패 (코드 {code})",
@@ -60,7 +66,8 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "Ko-fi에서 후원"
   },
   "ht": {
     "engine.input_failed": "Simulasyon antre a echwe (kòd {code})",
@@ -69,6 +76,7 @@
     "key.shift": "Shift",
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
-    "key.caps_lock": "Caps Lock"
+    "key.caps_lock": "Caps Lock",
+    "support.donate_btn": "Sipòte sou Ko-fi"
   }
 }
