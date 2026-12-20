@@ -75,15 +75,18 @@ Both measured in the same session, with the activity off and the method of
 
 | | v1.3.0 | C++ | Goal |
 |---|---|---|---|
-| Tray: private memory | 19.07 MB | 2.55 MB | 9.5 MB |
-| Tray: private working set | 7.19 MB | 1.91 MB | 3.6 MB |
-| Visible: private memory | 19.02 MB | 2.49 MB | |
-| Visible: private working set | 7.16 MB | 1.88 MB | |
+| Tray: private memory | 19.07 MB | 2.56 MB | 9.5 MB |
+| Tray: private working set | 7.19 MB | 1.93 MB | 3.6 MB |
+| Visible: private memory | 19.02 MB | 2.50 MB | |
+| Visible: private working set | 7.16 MB | 1.89 MB | |
 | Tray: CPU | 0.483 M cycles/s | 0.084 M cycles/s | 0.405 |
 | Visible: CPU | 0.498 M cycles/s | 0.026 M cycles/s | |
 | First launch | 583 ms | 253 ms | 660 ms |
 | Next launches | 182 and 167 ms | 141 and 143 ms | 165 ms |
-| Executable | 6.74 MB | 0.29 MB | 1.5 MB |
+| Executable | 6.74 MB | 0.30 MB | 1.5 MB |
+
+Memory and size of the C++ build were measured again after adding the choice of theme;
+the rest did not change beyond the variation between runs.
 
 ## Size
 

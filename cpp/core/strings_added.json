@@ -7,7 +7,11 @@
     "key.scroll_lock": "Bloq Despl",
     "key.num_lock": "Bloq Num",
     "key.caps_lock": "Bloq Mayús",
-    "support.donate_btn": "Apoyar en Ko-fi"
+    "support.donate_btn": "Apoyar en Ko-fi",
+    "settings.theme_label": "Tema:",
+    "settings.theme_system": "Igual que Windows",
+    "settings.theme_light": "Claro",
+    "settings.theme_dark": "Oscuro"
   },
   "en": {
     "engine.input_failed": "Input simulation failed (code {code})",
@@ -17,7 +21,11 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "Support on Ko-fi"
+    "support.donate_btn": "Support on Ko-fi",
+    "settings.theme_label": "Theme:",
+    "settings.theme_system": "Same as Windows",
+    "settings.theme_light": "Light",
+    "settings.theme_dark": "Dark"
   },
   "pt-BR": {
     "engine.input_failed": "Falha ao simular entrada (código {code})",
@@ -27,7 +35,11 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "Apoiar no Ko-fi"
+    "support.donate_btn": "Apoiar no Ko-fi",
+    "settings.theme_label": "Tema:",
+    "settings.theme_system": "Igual ao Windows",
+    "settings.theme_light": "Claro",
+    "settings.theme_dark": "Escuro"
   },
   "fr": {
     "engine.input_failed": "Échec de la simulation d'entrée (code {code})",
@@ -37,7 +49,11 @@
     "key.scroll_lock": "Arrêt défil",
     "key.num_lock": "Verr Num",
     "key.caps_lock": "Verr Maj",
-    "support.donate_btn": "Soutenir sur Ko-fi"
+    "support.donate_btn": "Soutenir sur Ko-fi",
+    "settings.theme_label": "Thème :",
+    "settings.theme_system": "Comme Windows",
+    "settings.theme_light": "Clair",
+    "settings.theme_dark": "Sombre"
   },
   "ja": {
     "engine.input_failed": "入力のシミュレーションに失敗しました (コード {code})",
@@ -47,7 +63,11 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "Ko-fi で支援"
+    "support.donate_btn": "Ko-fi で支援",
+    "settings.theme_label": "テーマ:",
+    "settings.theme_system": "Windows と同じ",
+    "settings.theme_light": "ライト",
+    "settings.theme_dark": "ダーク"
   },
   "zh-CN": {
     "engine.input_failed": "模拟输入失败（代码 {code}）",
@@ -57,7 +77,11 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "在 Ko-fi 上支持"
+    "support.donate_btn": "在 Ko-fi 上支持",
+    "settings.theme_label": "主题:",
+    "settings.theme_system": "与 Windows 相同",
+    "settings.theme_light": "浅色",
+    "settings.theme_dark": "深色"
   },
   "ko": {
     "engine.input_failed": "입력 시뮬레이션 실패 (코드 {code})",
@@ -67,7 +91,11 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "Ko-fi에서 후원"
+    "support.donate_btn": "Ko-fi에서 후원",
+    "settings.theme_label": "테마:",
+    "settings.theme_system": "Windows와 동일",
+    "settings.theme_light": "밝게",
+    "settings.theme_dark": "어둡게"
   },
   "ht": {
     "engine.input_failed": "Simulasyon antre a echwe (kòd {code})",
@@ -77,6 +105,10 @@
     "key.scroll_lock": "Scroll Lock",
     "key.num_lock": "Num Lock",
     "key.caps_lock": "Caps Lock",
-    "support.donate_btn": "Sipòte sou Ko-fi"
+    "support.donate_btn": "Sipòte sou Ko-fi",
+    "settings.theme_label": "Tèm:",
+    "settings.theme_system": "Menm jan ak Windows",
+    "settings.theme_light": "Klè",
+    "settings.theme_dark": "Fonse"
   }
 }

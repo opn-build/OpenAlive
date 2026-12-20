@@ -178,13 +178,15 @@ SettingsForm SettingsForm::from(const Settings& s, Lang current) {
             static_cast<std::size_t>(language),
             s.minimize_on_close,
             s.start_with_windows,
-            s.start_active};
+            s.start_active,
+            static_cast<std::size_t>(find_theme(s.theme).value_or(ThemeChoice::system))};
 }
 
 bool SettingsForm::differs_from(const Settings& s, Lang current) const {
     if (pixels != s.mouse_move_pixels || interval != s.mouse_interval_seconds ||
         key_enabled != s.keystroke_enabled || minimize_on_close != s.minimize_on_close ||
-        start_with_windows != s.start_with_windows || start_active != s.start_active)
+        start_with_windows != s.start_with_windows || start_active != s.start_active ||
+        kThemeNames[theme] != s.theme)
         return true;
     if (key && kKeyNames[*key] != s.keystroke_key) return true;
     const std::string_view saved =
@@ -209,6 +211,7 @@ Message SettingsForm::apply(Lang& lang, Settings& settings) const {
     settings.minimize_on_close = minimize_on_close;
     settings.start_with_windows = start_with_windows;
     settings.start_active = start_active;
+    settings.theme = kThemeNames[theme];
     settings.language = code;
 
     if (!language_changed) return success(text(lang, "settings.saved"));

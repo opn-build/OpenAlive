@@ -26,6 +26,10 @@ file is created by the first save, not at startup.
 | `language` | string | `""` | 8 codes | Empty or unknown means English |
 | `tray_hint_shown` | boolean | `false` | not shown | Set after the first tray balloon |
 
+The C++ build adds one key, always last: `theme`, a string with `"system"` (the
+default), `"light"` or `"dark"` ([ADR 0021](adr/0021-choose-the-theme.md)). v1.3.0
+ignores it and drops it when saving.
+
 ### Loading
 
 Confirmed with throwaway tests against the tag:
@@ -51,7 +55,7 @@ copy of a damaged file as `config.json.damaged` before the next save
 
 ### Saving
 
-All 15 keys, in the order of the table, as UTF-8 without BOM, with two-space
+All 15 keys, in the order of the table (then `theme` in the C++ build), as UTF-8 without BOM, with two-space
 indentation, line feeds and no final newline. The file is overwritten in place; the
 C++ build replaces it with a complete new one.
 
@@ -79,11 +83,14 @@ Four keys are not used by the code in the tag: `status.state`,
 `status.activity`, `settings.err_numeric` and `support.donate_btn`.
 
 The C++ build uses the second and the last of those
-([ADR 0017](adr/0017-translate-the-window.md)) and adds seven keys:
+([ADR 0017](adr/0017-translate-the-window.md)) and adds eleven keys:
 `engine.input_failed` ([ADR 0006](adr/0006-report-input-failures.md)),
 `settings.err_save` and `settings.err_autostart`
 ([ADR 0013](adr/0013-report-save-errors.md)), and `key.shift`, `key.scroll_lock`,
-`key.num_lock` and `key.caps_lock` (ADR 0017). They are not
+`key.num_lock` and `key.caps_lock` (ADR 0017), and `settings.theme_label`,
+`settings.theme_system`, `settings.theme_light` and `settings.theme_dark` (ADR 0021).
+It also replaces the text of `support.donate_btn`
+([ADR 0020](adr/0020-support-on-ko-fi.md)). The new keys are not
 part of v1.3.0 and are not in this table.
 
 | Key | English text | Placeholders |

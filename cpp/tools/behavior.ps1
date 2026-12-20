@@ -19,6 +19,18 @@ public static class U {
   [DllImport("user32.dll")] static extern int GetDlgCtrlID(IntPtr h);
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
   [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint thread, ref Gui g);
+  [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+  [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h, IntPtr dc);
+  [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
+  [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr dc);
+  [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleBitmap(IntPtr dc, int w, int h);
+  [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr dc, IntPtr o);
+  [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr o);
+  [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
+  [DllImport("gdi32.dll")] static extern int GetPixel(IntPtr dc, int x, int y);
+  // The client area only: next to its left edge there is always background.
+  public static int Background(IntPtr h) { IntPtr s = GetDC(IntPtr.Zero), dc = CreateCompatibleDC(s), b = CreateCompatibleBitmap(s, 20, 320), o = SelectObject(dc, b);
+    PrintWindow(h, dc, 1); int c = GetPixel(dc, 3, 300); SelectObject(dc, o); DeleteObject(b); DeleteDC(dc); ReleaseDC(IntPtr.Zero, s); return c; }
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
   [DllImport("user32.dll")] public static extern int GetGuiResources(IntPtr p, int kind);
   [DllImport("kernel32.dll")] public static extern bool QueryProcessCycleTime(IntPtr h, out ulong c);
@@ -37,7 +49,7 @@ public static class U {
 '@
 # The numbers of ControlId in platform/ui/main_window.hpp.
 $id = @{ tabs = 100; badge = 101; next = 102; log = 104; workStart = 108; saveSchedule = 117; scheduleMessage = 118
-         pixels = 121; key = 127; language = 130; autostart = 133; saveSettings = 135; settingsMessage = 136 }
+         pixels = 121; key = 127; language = 130; autostart = 133; theme = 136; saveSettings = 137; settingsMessage = 138 }
 $dir = Join-Path $env:TEMP ('openalive-shell-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $dir | Out-Null
 $shell = Join-Path $dir 'shell.exe'; Copy-Item $Exe $shell
@@ -61,7 +73,7 @@ function Saved { Get-Content $config -Raw -Encoding UTF8 | ConvertFrom-Json }
 function Actions { @((Text 'log') -split "`n" | Where-Object { $_ -match 'Mouse' }).Count }
 function Open([hashtable]$settings) {
   if ($settings) { $settings | ConvertTo-Json | Set-Content $config -Encoding ASCII }
-  $script:p = Start-Process $shell -ArgumentList light -PassThru; $null = $p.Handle
+  $script:p = Start-Process $shell -PassThru; $null = $p.Handle
   $null = Until { [U]::Find($p.Id, 'OpenAliveMain') -ne [IntPtr]::Zero } 5000
   $script:main = [U]::Find($p.Id, 'OpenAliveMain'); $script:h = [U]::FindWindow('OpenAliveShellTestHost', [NullString]::Value) }
 try {
@@ -96,6 +108,9 @@ try {
   Check ((Get-ItemProperty $key).OpenAlive -eq "`"$shell`"") 'autostart: written when saving it on'
   $null = [U]::SendMessage((Item 'language'), 0x14E, [IntPtr]0, [IntPtr]0); Click 'saveSettings'
   Check ((Text 'settingsMessage') -match 'Idioma aplicado' -and (Text 'saveSettings') -match 'Guardar') 'settings: the language changes at once'
+  foreach ($t in @(@(2, 'dark', 0x202020), @(1, 'light', 0xF3F3F3), @(2, 'dark', 0x202020))) {
+    $null = [U]::SendMessage((Item 'theme'), 0x14E, [IntPtr]$t[0], [IntPtr]0); Click 'saveSettings'; Start-Sleep -Milliseconds 200
+    Check ((Saved).theme -eq $t[1] -and [U]::Background($main) -eq $t[2]) "theme: $($t[1]) is saved and used at once" }
   Set-ItemProperty $config IsReadOnly $true
   Click 'autostart'; Click 'saveSettings'
   Check ((Text 'settingsMessage') -match 'No se pudo guardar.*5') "settings: a read-only file is reported"
@@ -141,7 +156,8 @@ try {
   Check ($p.WaitForExit(5000)) 'it closes'
 
   # On
-  Open @{ start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $true }
+  Open @{ start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $true; theme = 'dark' }
+  Check (Until { [U]::Background($main) -eq 0x202020 }) 'theme: dark from the start'
   Check (Until { (Actions) -eq 1 } 8000) 'on: the first action is in the log'
   $first = Text 'log'
   Tray 0x205; $null = Until { Has '#32768' }

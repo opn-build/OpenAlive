@@ -1,6 +1,6 @@
 // The real application for the checks of tools/: it has names and a registry key of its
 // own, keeps config.json next to it and never sends input.
-//   shell [dark | light | contrast]
+//   shell [contrast]   as if Windows used high contrast
 #include "app/app.hpp"
 #include "platform/config_file.hpp"
 #include "platform/run_entry.hpp"
@@ -29,10 +29,7 @@ struct DryInput : SystemInput {
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     const SingleInstance instance(kMutex);
     if (!instance.is_first()) return show_running_instance(kHostClass) ? 2 : 3;
-    if (__argc > 1) {
-        const std::wstring_view theme = __wargv[1];
-        forced_theme = theme == L"dark" ? ThemeKind::dark : theme == L"contrast" ? ThemeKind::high_contrast : ThemeKind::light;
-    }
+    forced_high_contrast = __argc > 1 && std::wstring_view(__wargv[1]) == L"contrast";
     ConfigFile file;
     RunEntry autostart(kTestRunKey);
     (void)autostart.update_path();

@@ -73,6 +73,8 @@ constexpr Spec kSpecs[] = {
     {kMinimize, WC_BUTTONW, kCheck, StringKey("settings.minimize")},
     {kAutostart, WC_BUTTONW, kCheck, StringKey("settings.autostart")},
     {kStartActive, WC_BUTTONW, kCheck, StringKey("settings.start_active")},
+    {kThemeLabel, WC_STATICW, kLabel, StringKey("settings.theme_label")},
+    {kTheme, WC_COMBOBOXW, kList, {}},
     {kSaveSettings, WC_BUTTONW, kPush, StringKey("settings.save_btn")},
     {kSettingsMessage, WC_STATICW, kWrapped, {}},
 
@@ -85,6 +87,10 @@ static_assert(std::size(kSpecs) == kControlEnd - kTabs);
 const Spec& spec_of(int id) { return kSpecs[id - kTabs]; }
 
 constexpr StringKey kTabTexts[] = {"tab.status", "tab.schedule", "tab.settings", "tab.support"};
+
+// In the order of ThemeChoice.
+constexpr StringKey kThemeTexts[] = {"settings.theme_system", "settings.theme_light", "settings.theme_dark"};
+static_assert(std::size(kThemeTexts) == kThemeNames.size());
 
 Page page_of(int id) {
     if (id < kScheduleOn) return Page::status;
@@ -171,10 +177,10 @@ void MainWindow::create_controls() {
     }
     for (const Language& language : kLanguages)
         SendMessageW(item(kLanguage), CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(to_wide(language.label).c_str()));
-    for (const int id : {kKey, kLanguage}) SendMessageW(item(id), CB_SETMINVISIBLE, 12, 0);
+    for (const int id : {kKey, kLanguage, kTheme}) SendMessageW(item(id), CB_SETMINVISIBLE, 12, 0);
     for (const int id : {kWorkStart, kWorkEnd, kLunchStart, kLunchEnd}) SendMessageW(item(id), EM_LIMITTEXT, 5, 0);
     for (const int id : {kPixels, kInterval}) SendMessageW(item(id), EM_LIMITTEXT, 4, 0);
-    for (const int id : {kTabs, kKey, kLanguage, kPixels, kInterval})
+    for (const int id : {kTabs, kKey, kLanguage, kTheme, kPixels, kInterval})
         SetWindowSubclass(item(id), child_procedure, static_cast<UINT_PTR>(id), reinterpret_cast<DWORD_PTR>(this));
 }
 
@@ -199,12 +205,17 @@ void MainWindow::make_fonts() {
 }
 
 void MainWindow::load_theme() {
-    theme_ = current_theme();
+    theme_ = current_theme(find_theme(settings_.theme).value_or(ThemeChoice::system));
     background_.reset(CreateSolidBrush(theme_.background));
     card_.reset(CreateSolidBrush(theme_.card));
     field_.reset(CreateSolidBrush(theme_.field));
     apply_theme(window_, theme_);
     color_link();
+}
+
+void MainWindow::reload_theme() {
+    load_theme();
+    RedrawWindow(window_, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
 }
 
 // The usual blue cannot be read on a dark background, so there the link looks like the
@@ -277,11 +288,15 @@ void MainWindow::retranslate() {
         if (spec.text) set_text(spec.id, text(lang_, *spec.text));
     }
     color_link();  // the new text has a new link
-    const LRESULT key = SendMessageW(item(kKey), CB_GETCURSEL, 0, 0);
-    SendMessageW(item(kKey), CB_RESETCONTENT, 0, 0);
-    for (std::size_t i = 0; i < kKeyNames.size(); ++i)
-        SendMessageW(item(kKey), CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(to_wide(key_label(lang_, static_cast<Key>(i))).c_str()));
-    SendMessageW(item(kKey), CB_SETCURSEL, static_cast<WPARAM>(key), 0);
+    const auto refill = [&](int id, std::size_t count, auto label) {
+        const LRESULT selected = SendMessageW(item(id), CB_GETCURSEL, 0, 0);
+        SendMessageW(item(id), CB_RESETCONTENT, 0, 0);
+        for (std::size_t i = 0; i < count; ++i)
+            SendMessageW(item(id), CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(to_wide(label(i)).c_str()));
+        SendMessageW(item(id), CB_SETCURSEL, static_cast<WPARAM>(selected), 0);
+    };
+    refill(kKey, kKeyNames.size(), [&](std::size_t i) { return key_label(lang_, static_cast<Key>(i)); });
+    refill(kTheme, kThemeNames.size(), [&](std::size_t i) { return text(lang_, kThemeTexts[i]); });
     update(status_, next_event_);
     lay_out();
 }
@@ -309,6 +324,7 @@ void MainWindow::load_forms() {
     set_checked(kMinimize, settings.minimize_on_close);
     set_checked(kAutostart, settings.start_with_windows);
     set_checked(kStartActive, settings.start_active);
+    SendMessageW(item(kTheme), CB_SETCURSEL, settings.theme, 0);
     sync_enabled();
 }
 
@@ -324,7 +340,8 @@ SettingsForm MainWindow::settings_form() const {
         return static_cast<std::size_t>(index);
     };
     return {to_number(text_of(kPixels)), to_number(text_of(kInterval)), is_checked(kKeyOn),    selected(kKey),
-            selected(kLanguage),         is_checked(kMinimize),         is_checked(kAutostart), is_checked(kStartActive)};
+            selected(kLanguage),         is_checked(kMinimize),         is_checked(kAutostart), is_checked(kStartActive),
+            selected(kTheme).value_or(0)};
 }
 
 bool MainWindow::has_unsaved_changes() const {
@@ -456,8 +473,7 @@ LRESULT MainWindow::on_message(UINT message, WPARAM wparam, LPARAM lparam) {
         case WM_SETTINGCHANGE:
         case WM_SYSCOLORCHANGE:
         case WM_THEMECHANGED:
-            load_theme();
-            RedrawWindow(window_, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
+            reload_theme();
             return 0;
     }
     return DefWindowProcW(window_, message, wparam, lparam);
@@ -722,6 +738,7 @@ int MainWindow::flow(Page page, int width, int height, bool place, int& needed) 
                 f.row({kMinimize});
                 f.row({kAutostart});
                 f.row({kStartActive});
+                f.row({kThemeLabel, kFill, kTheme});
             });
             f.gap(10);
             f.row({kSaveSettings});

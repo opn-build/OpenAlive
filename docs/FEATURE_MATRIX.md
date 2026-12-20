@@ -63,10 +63,11 @@ executable** (see [baseline.md](baseline.md) for its hash).
 | W9 | Settings tab: pixels 1–500, interval 5–3600, key, language, minimize, autostart, start active | `tabs_windows.go:148` | none | Same limits and messages |
 | W10 | Saving applies at once; the language changes without a restart | `tabs_windows.go:344`, `Retranslate` | none | Every visible text changes |
 | W11 | Leaving an edited tab asks to save (Yes/No); failed validation stays on the tab | `window_windows.go:305` | none | Same outcomes |
-| W12 | Support tab: text with license link, donate button; both open the browser | `tabs_windows.go:198`, `PaypalDonate` | none | Same targets |
+| W12 | Support tab: text with license link, donate button; both open the browser. The button changed by [ADR 0020](adr/0020-support-on-ko-fi.md) | `tabs_windows.go:198`, `PaypalDonate` | none | Same license link; the button opens Ko-fi |
 | W13 | Minimizing hides to the tray, with no taskbar button | `window_windows.go:259`, `Hide` | none | Same state |
 | W14 | Closing hides to the tray, or quits if `minimize_on_close` is false | `window_windows.go:267`, `Exit` | none | Same for both values |
 | W15 | Window icon; message loop and cross-thread updates | `AppIcon`, `Run`, `SafeUpdate`, `Form` | none | Icon comparison; the rest is internal |
+| W16 | **Approved change, not in v1.3.0:** theme same as Windows, light or dark | [ADR 0021](adr/0021-choose-the-theme.md) | none | Not compared with v1.3.0; checked against the rules in the ADR |
 
 ## Tray
 

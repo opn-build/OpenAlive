@@ -14,6 +14,7 @@ bool apps_are_dark() {
 }
 
 bool high_contrast() {
+    if (forced_high_contrast) return true;
     HIGHCONTRASTW info{.cbSize = sizeof info};
     return SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof info, &info, 0) && (info.dwFlags & HCF_HIGHCONTRASTON);
 }
@@ -39,17 +40,10 @@ void set_menu_theme(bool dark) {
     flush_menus();
 }
 
-ThemeKind theme_kind() {
-    if (forced_theme) return *forced_theme;
-    if (high_contrast()) return ThemeKind::high_contrast;
-    return apps_are_dark() ? ThemeKind::dark : ThemeKind::light;
-}
-
 }  // namespace
 
-Theme current_theme() {
-    const ThemeKind kind = theme_kind();
-    if (kind == ThemeKind::high_contrast) {
+Theme current_theme(ThemeChoice choice) {
+    if (high_contrast()) {
         const COLORREF window = GetSysColor(COLOR_WINDOW);
         const COLORREF text = GetSysColor(COLOR_WINDOWTEXT);
         return {.dark = false,
@@ -67,7 +61,7 @@ Theme current_theme() {
                 .error = text,
                 .log_current = text};
     }
-    if (kind == ThemeKind::dark) {
+    if (choice == ThemeChoice::dark || (choice == ThemeChoice::system && apps_are_dark())) {
         return {.dark = true,
                 .high_contrast = false,
                 .background = RGB(32, 32, 32),

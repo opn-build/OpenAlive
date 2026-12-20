@@ -94,6 +94,7 @@ struct SettingsForm {
     bool minimize_on_close;
     bool start_with_windows;
     bool start_active;
+    std::size_t theme;  // position in kThemeNames
 
     // `current` is the language in use, shown when none is saved.
     static SettingsForm from(const Settings& settings, Lang current);

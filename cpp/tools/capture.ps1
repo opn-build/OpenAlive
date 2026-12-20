@@ -1,6 +1,6 @@
 # Opens the test shell with a config.json of its own and saves a picture of each tab.
 # Reads only its window. It does not send input: tabs change with window messages.
-param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Out, [string[]]$Languages = @('es'), [string]$Theme = 'light')
+param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Out, [string[]]$Languages = @('es'), [ValidateSet('light', 'dark', 'contrast')][string]$Theme = 'light')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type @'
@@ -12,7 +12,14 @@ public static class C {
   [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr h, int id);
   [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
-  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr p, IntPtr a, string c, string t);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
+  [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr c);
+  // Of that process only: the real application may be open and has the same class.
+  public static IntPtr Find(uint process) {
+    for (IntPtr h = IntPtr.Zero; (h = FindWindowEx(IntPtr.Zero, h, "OpenAliveMain", null)) != IntPtr.Zero;) {
+      uint p; GetWindowThreadProcessId(h, out p); if (p == process) return h; }
+    return IntPtr.Zero; }
 }
 '@
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -21,9 +28,10 @@ New-Item -ItemType Directory $dir | Out-Null
 $copy = Join-Path $dir 'shell.exe'; Copy-Item $Exe $copy
 try { foreach ($language in $Languages) {
   @{ language = $language; schedule_enabled = $true; work_start = '00:00'; work_end = '23:59'; lunch_enabled = $false
-     start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $false } | ConvertTo-Json | Set-Content (Join-Path $dir 'config.json') -Encoding ASCII
+     start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $false; theme = $Theme } | ConvertTo-Json | Set-Content (Join-Path $dir 'config.json') -Encoding ASCII
   $p = Start-Process $copy -ArgumentList $Theme -PassThru; $null = $p.Handle; Start-Sleep 13
-  $w = [C]::FindWindow('OpenAliveMain', [NullString]::Value); $tabs = [C]::GetDlgItem($w, 100)
+  $null = [C]::SetThreadDpiAwarenessContext([IntPtr]-4)  # real pixels
+  $w = [C]::Find($p.Id); if ($w -eq [IntPtr]::Zero) { throw 'No window' } $tabs = [C]::GetDlgItem($w, 100)
   foreach ($i in 0..3) {
     if ($i) { $null = [C]::SendMessage($tabs, 0x100, [IntPtr]0x27, [IntPtr]0); Start-Sleep -Milliseconds 300 }
     $r = New-Object C+R; $null = [C]::GetWindowRect($w, [ref]$r)

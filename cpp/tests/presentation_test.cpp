@@ -182,11 +182,13 @@ TEST(SettingsForm, ShowsTheSettings) {
     Settings settings;
     settings.keystroke_key = "f15";
     settings.language = "ja";
+    settings.theme = "dark";
     const SettingsForm form = SettingsForm::from(settings, Lang::en);
     EXPECT_EQ(form.pixels, 25);
     EXPECT_EQ(form.interval, 30);
     EXPECT_EQ(form.key, 5u);
     EXPECT_EQ(form.language, 4u);
+    EXPECT_EQ(form.theme, 2u);
     EXPECT_FALSE(form.differs_from(settings, Lang::en));
 }
 
@@ -217,6 +219,7 @@ TEST(SettingsForm, NoticesEveryChange) {
         [](auto& f) { f.key_enabled = true; },       [](auto& f) { f.key = 3; },
         [](auto& f) { f.language = 0; },             [](auto& f) { f.minimize_on_close = false; },
         [](auto& f) { f.start_with_windows = true; }, [](auto& f) { f.start_active = true; },
+        [](auto& f) { f.theme = 1; },
     };
     for (const auto& edit : edits) {
         SettingsForm form = SettingsForm::from(Settings{}, Lang::en);
@@ -226,7 +229,7 @@ TEST(SettingsForm, NoticesEveryChange) {
 }
 
 TEST(SettingsForm, SavesEverySetting) {
-    const SettingsForm form{500, 3600, true, 9, 1, false, true, true};
+    const SettingsForm form{500, 3600, true, 9, 1, false, true, true, 2};
     Settings settings;
     settings.language = "en";
     settings.work_start = "07:00";
@@ -242,6 +245,7 @@ TEST(SettingsForm, SavesEverySetting) {
     expected.minimize_on_close = false;
     expected.start_with_windows = true;
     expected.start_active = true;
+    expected.theme = "dark";
     EXPECT_EQ(settings, expected);
 }
 

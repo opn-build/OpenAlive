@@ -71,7 +71,7 @@ TEST(I18n, MatchesTheStringsOfTheGoBuildExceptTheDonateButton) {  // ADR 0020
 }
 
 TEST(I18n, AddsOnlyTheApprovedStrings) {
-    EXPECT_EQ(std::size(oa::kStringKeys), 86u);
+    EXPECT_EQ(std::size(oa::kStringKeys), 90u);
     EXPECT_EQ(text(Lang::en, "engine.input_failed", {{"code", "5"}}), "Input simulation failed (code 5)");
     EXPECT_EQ(text(Lang::es, "engine.input_failed", {{"code", "5"}}),
               "Error al simular la entrada (c\u00f3digo 5)");

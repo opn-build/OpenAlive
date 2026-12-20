@@ -13,7 +13,7 @@
   [ADR 0008](adr/0008-overnight-work-hours.md), PD-12 in
   [ADR 0009](adr/0009-validate-settings-on-load.md), PD-06, PD-10, PD-11, PD-15
   and PD-22 in ADR 0011 to 0015, and PD-14, PD-16, PD-17 (window) and PD-19 to PD-21
-  in ADR 0016 to 0019. Anything else that alters behavior is listed in
+  in ADR 0016 to 0019, and Ko-fi and the choice of theme in ADR 0020 and 0021. Anything else that alters behavior is listed in
   [section 8](#8-pending-decisions) and is not part of the proposal until approved.
 
 ## 1. Where v1.3.0 stands
@@ -206,7 +206,7 @@ overlap.
 | `internal/i18n/strings.json` | Source of the generated table in `core/i18n` |
 | `internal/icons/icons.go` | Status colors to `core/presentation`; drawing to `platform/tray` |
 | `internal/icons/icon_app.png` | Replaced by `assets/icon.ico` in the resources, if it looks the same |
-| `internal/icons/paypal_donate.png` | Application resource, used by `platform/ui` |
+| `internal/icons/paypal_donate.png` | Not carried over (ADR 0017 and 0020) |
 | `internal/schedule/schedule.go` | `core/schedule`; text to `core/presentation` |
 | `internal/schedule/schedule_test.go` | `core` tests |
 | `internal/tray/tray_windows.go` | `platform/tray`; content to `core/presentation` |

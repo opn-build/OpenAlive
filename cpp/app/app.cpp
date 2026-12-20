@@ -126,8 +126,10 @@ Message App::save_schedule(const ScheduleForm& form) {
 
 Message App::save_settings(const SettingsForm& form) {
     const Lang before = lang_;
+    const std::string theme = settings_.theme;
     const Message message = form.save(lang_, settings_, store_, autostart_);
     if (lang_ != before) window_->retranslate();
+    if (settings_.theme != theme) window_->reload_theme();
     publish();
     return message;
 }

@@ -34,6 +34,7 @@ constexpr Field kFields[] = {
     {"schedule_enabled", &Settings::schedule_enabled},
     {"language", &Settings::language},
     {"tray_hint_shown", &Settings::tray_hint_shown},
+    {"theme", &Settings::theme},
 };
 
 // Go ignores case in names, and for that purpose two other characters are also
@@ -81,6 +82,13 @@ struct Writer {
 
 }  // namespace
 
+std::optional<ThemeChoice> find_theme(std::string_view name) {
+    for (std::size_t i = 0; i < kThemeNames.size(); ++i) {
+        if (kThemeNames[i] == name) return static_cast<ThemeChoice>(i);
+    }
+    return {};
+}
+
 Settings parse_settings(std::string_view json) {
     Settings settings;
     const auto members = json::parse_object(json);
@@ -111,6 +119,7 @@ Settings load_settings(std::string_view json) {
         settings.mouse_interval_seconds = defaults.mouse_interval_seconds;
     if (!find_key(settings.keystroke_key)) settings.keystroke_key = defaults.keystroke_key;
     if (!find_language(settings.language)) settings.language = defaults.language;
+    if (!find_theme(settings.theme)) settings.theme = defaults.theme;
     return settings;
 }
 

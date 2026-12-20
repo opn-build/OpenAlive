@@ -141,6 +141,7 @@ TEST_F(WindowTest, ShowsTheSettings) {
     EXPECT_TRUE(checked(kMinimize));
     EXPECT_FALSE(checked(kAutostart));
     EXPECT_FALSE(checked(kStartActive));
+    EXPECT_EQ(selected(kTheme), 0);
 }
 
 TEST_F(WindowTest, EnablesOnlyWhatIsInUse) {
@@ -180,6 +181,7 @@ TEST_F(WindowTest, SavesTheSettings) {
     for (const int id : {kKeyOn, kMinimize, kAutostart, kStartActive}) click(id);
     SendMessageW(item(kKey), CB_SETCURSEL, 9, 0);
     SendMessageW(item(kLanguage), CB_SETCURSEL, 7, 0);
+    SendMessageW(item(kTheme), CB_SETCURSEL, 2, 0);
     answer = {"wrong", false};
     click(kSaveSettings);
     ASSERT_EQ(saved_settings.size(), 1u);
@@ -192,6 +194,7 @@ TEST_F(WindowTest, SavesTheSettings) {
     EXPECT_FALSE(form.minimize_on_close);
     EXPECT_TRUE(form.start_with_windows);
     EXPECT_TRUE(form.start_active);
+    EXPECT_EQ(form.theme, 2u);
     EXPECT_EQ(text(kSettingsMessage), L"wrong");
 }
 
@@ -286,8 +289,10 @@ TEST_F(WindowTest, TranslatesEverything) {
     for (int id = kTabs; id < kControlEnd; ++id) english.push_back(text(id));
     type(kPixels, L"77");
     lang = Lang::es;
+    SendMessageW(item(kTheme), CB_SETCURSEL, 1, 0);
     window.retranslate();
     EXPECT_EQ(text(kPixels), L"77");  // not saved yet, but kept
+    EXPECT_EQ(selected(kTheme), 1);
     for (int id = kTabs; id < kControlEnd; ++id) {
         wchar_t name[32];
         GetClassNameW(item(id), name, 32);
@@ -302,6 +307,37 @@ TEST_F(WindowTest, TranslatesEverything) {
     EXPECT_STREQ(label, L"Configuraci\u00f3n");
     SendMessageW(item(kKey), CB_GETLBTEXT, 0, reinterpret_cast<LPARAM>(label));
     EXPECT_STREQ(label, L"May\u00fas");
+    SendMessageW(item(kTheme), CB_GETLBTEXT, 2, reinterpret_cast<LPARAM>(label));
+    EXPECT_STREQ(label, L"Oscuro");
+}
+
+// ADR 0021
+TEST_F(WindowTest, UsesTheChosenTheme) {
+    const auto background = [&](const char* theme) {
+        settings.theme = theme;
+        window.reload_theme();
+        const HDC dc = GetDC(window.handle());
+        SendMessageW(window.handle(), WM_CTLCOLORSTATIC, reinterpret_cast<WPARAM>(dc), reinterpret_cast<LPARAM>(item(kSummary)));
+        const COLORREF color = GetBkColor(dc);
+        ReleaseDC(window.handle(), dc);
+        return color;
+    };
+    HIGHCONTRASTW contrast{.cbSize = sizeof contrast};
+    SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof contrast, &contrast, 0);
+    if (contrast.dwFlags & HCF_HIGHCONTRASTON) GTEST_SKIP() << "Windows uses high contrast";
+    const COLORREF light = RGB(243, 243, 243);
+    const COLORREF dark = RGB(32, 32, 32);
+    EXPECT_EQ(background("dark"), dark);
+    EXPECT_EQ(background("light"), light);
+    DWORD apps_light = 1;
+    DWORD size = sizeof apps_light;
+    RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme",
+                 RRF_RT_REG_DWORD, nullptr, &apps_light, &size);
+    EXPECT_EQ(background("system"), apps_light ? light : dark);
+
+    forced_high_contrast = true;
+    for (const char* theme : {"dark", "light", "system"}) EXPECT_EQ(background(theme), GetSysColor(COLOR_WINDOW)) << theme;
+    forced_high_contrast = false;
 }
 
 // Every text in every language and scaling fits in its control, controls do not

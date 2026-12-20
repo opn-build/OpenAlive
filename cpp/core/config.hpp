@@ -1,7 +1,9 @@
 // The settings of config.json. Reading and writing follow v1.3.0, so both builds
 // can share the file: see docs/CONFIGURATION_SCHEMA.md.
 #pragma once
+#include <array>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -12,6 +14,11 @@ inline constexpr std::int64_t kMinPixels = 1;
 inline constexpr std::int64_t kMaxPixels = 500;
 inline constexpr std::int64_t kMinIntervalSeconds = 5;
 inline constexpr std::int64_t kMaxIntervalSeconds = 3600;
+
+// In display order (ADR 0021).
+enum class ThemeChoice : std::uint8_t { system, light, dark };
+inline constexpr std::array<std::string_view, 3> kThemeNames{"system", "light", "dark"};
+std::optional<ThemeChoice> find_theme(std::string_view name);
 
 struct Settings {
     std::string work_start = "08:00";
@@ -29,6 +36,7 @@ struct Settings {
     bool schedule_enabled = false;
     std::string language;
     bool tray_hint_shown = false;
+    std::string theme = "system";  // not in v1.3.0
 
     bool operator==(const Settings&) const = default;
 };

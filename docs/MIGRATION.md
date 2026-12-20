@@ -106,6 +106,9 @@ reproduce v1.3.0.
   ([ADR 0018](adr/0018-fixed-window-per-monitor-dpi.md)).
 - **PD-21 is approved**: "Language applied" only if it changed
   ([ADR 0019](adr/0019-report-real-language-changes.md)).
+- **Approved, not defects of v1.3.0:** the Support tab opens Ko-fi instead of PayPal
+  ([ADR 0020](adr/0020-support-on-ko-fi.md)), and the theme can be chosen
+  ([ADR 0021](adr/0021-choose-the-theme.md)).
 - PD-18 and the installer part of PD-17 are open.
 
 ## Safety

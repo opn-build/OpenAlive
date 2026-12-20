@@ -53,6 +53,8 @@ enum ControlId : int {
     kMinimize,
     kAutostart,
     kStartActive,
+    kThemeLabel,
+    kTheme,
     kSaveSettings,
     kSettingsMessage,
 
@@ -78,7 +80,8 @@ struct WindowEvents {
 class MainWindow {
 public:
     // The settings and the language belong to the caller and outlive the window. The
-    // caller calls retranslate() after changing the language.
+    // caller calls retranslate() after changing the language, and reload_theme() after
+    // changing the theme.
     MainWindow(const std::wstring& title, const Settings& settings, const Lang& lang, WindowEvents events);
     ~MainWindow();
     MainWindow(const MainWindow&) = delete;
@@ -92,6 +95,7 @@ public:
     void update(Status status, const std::string& next_event);
     void add_log(std::string_view message);
     void retranslate();
+    void reload_theme();
 
     bool has_unsaved_changes() const;
     // If the current tab has unsaved changes, asks what to do with them. True if it can
