@@ -1,4 +1,5 @@
-#include "platform/ui/main_window.hpp"
+#include "app/app.hpp"
+#include "fake_storage.hpp"
 
 #include <commctrl.h>
 #include <gtest/gtest.h>
@@ -983,6 +984,89 @@ TEST_F(WindowTest, ManyChangesDoNotLeak) {
     for (int i = 0; i < 100; ++i) cycle(i);
     EXPECT_LE(count(GR_GDIOBJECTS), gdi + 2);
     EXPECT_LE(count(GR_USEROBJECTS), user + 2);
+}
+
+// The whole application, hidden, as from the Microsoft Store (ADR 0029).
+
+struct NoInput : Input {
+    Result move_by(std::int32_t, std::int32_t) override { return {}; }
+    Result set_cursor(Position) override { return {}; }
+    Result tap(Key) override { return {}; }
+    std::optional<Position> cursor() override { return {}; }
+    std::optional<Duration> since_last_input() override { return {}; }
+    std::optional<bool> session_locked() override { return {}; }
+};
+
+// The user turned it off in the settings of Windows.
+struct RefusedAutostart : Autostart {
+    Result set(bool enabled) override {
+        calls.push_back(enabled);
+        return std::unexpected<ErrorCode>(ERROR_ACCESS_DENIED);
+    }
+    std::optional<bool> is_on() override { return false; }
+    std::vector<bool> calls;
+};
+
+struct StoreAppTest : testing::Test {
+    static constexpr const wchar_t* kHost = L"OpenAliveStoreAppTestHost";
+    FakeStorage storage;
+    RefusedAutostart autostart;
+    NoInput input;
+    App app{{kHost, storage, autostart, input, {}}};
+    HWND window = find();
+
+    // Only among the windows of this thread: the user may have the app open.
+    static HWND find() {
+        HWND found = nullptr;
+        EnumThreadWindows(GetCurrentThreadId(), [](HWND each, LPARAM result) -> BOOL {
+            if (!GetDlgItem(each, kSaveSettings)) return TRUE;
+            *reinterpret_cast<HWND*>(result) = each;
+            return FALSE;
+        }, reinterpret_cast<LPARAM>(&found));
+        return found;
+    }
+    void SetUp() override {
+        ASSERT_TRUE(window);
+        for (int i = 0; i < 2; ++i) SendMessageW(item(kTabs), WM_KEYDOWN, VK_RIGHT, 0);
+        ASSERT_EQ(TabCtrl_GetCurSel(item(kTabs)), static_cast<int>(Page::settings));
+    }
+    HWND item(int id) const { return GetDlgItem(window, id); }
+    void click(int id) const { SendMessageW(item(id), BM_CLICK, 0, 0); }
+    bool checked(int id) const { return SendMessageW(item(id), BM_GETCHECK, 0, 0) == BST_CHECKED; }
+    std::wstring message() const {
+        wchar_t buffer[256]{};
+        GetWindowTextW(item(kSettingsMessage), buffer, 256);
+        return buffer;
+    }
+};
+
+TEST_F(StoreAppTest, IgnoresAnAnswerAboutNewVersionsThatNobodyAskedFor) {
+    const HWND host = FindWindowW(kHost, nullptr);
+    ASSERT_TRUE(host);
+    SendMessageW(host, HostWindow::kUpdateMessage, 0, 0);  // any program can send it
+    EXPECT_FALSE(storage.text);
+}
+
+TEST_F(StoreAppTest, UnchecksTheBoxIfWindowsRefusesAndDoesNotInsist) {
+    click(kAutostart);
+    ASSERT_TRUE(checked(kAutostart));
+    click(kSaveSettings);
+    EXPECT_NE(message().find(L"(code 5)"), std::wstring::npos) << message();
+    EXPECT_FALSE(checked(kAutostart));
+
+    SetWindowTextW(item(kInterval), L"77");
+    click(kSaveSettings);
+    EXPECT_EQ(message().find(L"(code 5)"), std::wstring::npos) << message();
+    EXPECT_EQ(autostart.calls, std::vector<bool>{true});
+    EXPECT_EQ(parse_settings(storage.text.value_or("")).mouse_interval_seconds, 77);
+}
+
+TEST_F(StoreAppTest, KeepsTheBoxIfTheFormIsNotValid) {
+    click(kAutostart);
+    SetWindowTextW(item(kInterval), L"1");
+    click(kSaveSettings);
+    EXPECT_TRUE(checked(kAutostart));
+    EXPECT_TRUE(autostart.calls.empty());
 }
 
 }  // namespace

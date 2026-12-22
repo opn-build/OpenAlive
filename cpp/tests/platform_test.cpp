@@ -167,6 +167,15 @@ TEST_F(RunEntryTest, UpdatesThePathOnlyIfItStartsWithWindows) {  // ADR 0014
 
 TEST(Package, IsNotOneOutsideTheStore) { EXPECT_EQ(package_family(), L""); }
 
+// A packaged program that starts the portable build may pass it its identity.
+TEST(Package, IsOnlyTheOneOfOpenAlive) {
+    EXPECT_TRUE(is_store_package(L"opn-build.OpenAlive_08z44e193syam"));
+    EXPECT_FALSE(is_store_package(L""));
+    EXPECT_FALSE(is_store_package(L"PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0"));
+    EXPECT_FALSE(is_store_package(L"opn-build.OpenAlive_qbz5n2kfra8p0"));  // another publisher
+    EXPECT_FALSE(is_store_package(L"opn-build.OpenAlive"));
+}
+
 TEST(Package, KeepsItsFilesInItsOwnFolder) {
     const fs::path path = package_file(L"Test.OpenAlive_abc", L"config.json");
     EXPECT_TRUE(path.is_absolute());

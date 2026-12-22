@@ -184,6 +184,7 @@ void App::look_for_update() {
 }
 
 void App::on_update_answer() {
+    if (!update_check_) return;  // any program can send the message
     const std::int64_t before = settings_.update_checked;
     notice_.finish(settings_, update_check_->take(), std::time(nullptr));
     if (settings_.update_checked != before) (void)store_.save(settings_);
@@ -193,8 +194,12 @@ void App::on_update_answer() {
 Message App::save_settings(const SettingsForm& form) {
     const Lang before = lang_;
     const std::string theme = settings_.theme;
+    Lang tried_lang = lang_;
+    Settings tried = settings_;
+    const bool valid = form.apply(tried_lang, tried).ok;
     const Message message = form.save(lang_, settings_, store_, autostart_);
-    if (message.ok) window_->show_saved_autostart();
+    // Also when Windows refuses the change; a form that is not valid keeps what was typed.
+    if (valid) window_->show_saved_autostart();
     if (lang_ != before) window_->retranslate();
     if (settings_.theme != theme) window_->reload_theme();
     publish();

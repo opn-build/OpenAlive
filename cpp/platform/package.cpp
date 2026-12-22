@@ -8,11 +8,19 @@
 #include <system_error>
 
 namespace oa {
+namespace {
+
+// The name of installer/msix/AppxManifest.xml and the hash of its publisher.
+constexpr std::wstring_view kFamily = L"opn-build.OpenAlive_08z44e193syam";
+
+}  // namespace
+
+bool is_store_package(std::wstring_view family) { return family == kFamily; }
 
 std::wstring package_family() {
     wchar_t name[PACKAGE_FAMILY_NAME_MAX_LENGTH + 1]{};
     UINT32 size = static_cast<UINT32>(std::size(name));
-    return GetCurrentPackageFamilyName(&size, name) == ERROR_SUCCESS ? name : L"";
+    return GetCurrentPackageFamilyName(&size, name) == ERROR_SUCCESS && is_store_package(name) ? name : L"";
 }
 
 std::wstring package_file(const std::wstring& family, const wchar_t* name) {

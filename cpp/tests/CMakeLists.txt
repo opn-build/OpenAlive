@@ -24,7 +24,7 @@ add_test(NAME platform COMMAND platform_test)
 
 # Drives the real window, hidden. Message boxes are answered as soon as they appear.
 add_executable(window_test window_test.cpp ${PROJECT_SOURCE_DIR}/app/app.manifest)
-target_link_libraries(window_test PRIVATE platform GTest::gtest_main)
+target_link_libraries(window_test PRIVATE app GTest::gtest_main)
 add_test(NAME window COMMAND window_test)
 set_tests_properties(core platform window PROPERTIES TIMEOUT 60)
 

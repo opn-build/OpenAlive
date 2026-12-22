@@ -12,6 +12,10 @@ has the values of its **Product identity** page.
 2. Upload `Releases/<version>/OpenAlive_Store_v<version>.msix`. It is not signed: the
    Store signs it.
 
+The manifest declares 7 of the 8 languages of the app. Haitian Creole (`ht`) is not one
+of the languages of the Microsoft Store, which only has `fr-ht`, and that is French. The
+app still offers it in Settings.
+
 ## Checks before a submission
 
 With developer mode on and any other OpenAlive closed, in PowerShell:
@@ -25,7 +29,10 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
       the app starts after signing in again.
 - [ ] Turned on in Windows with the app closed, the box is checked when it opens. Changed
       in Windows with the app open, saving another setting keeps it and corrects the box.
-- [ ] Turned off in Windows, checking the box in the app reports an error.
+- [ ] Turned off in Windows, checking the box in the app and saving reports the error once
+      and unchecks the box. Saving another setting does not report it again.
+- [ ] Measure the startup with the package installed: the app asks Windows about the
+      startup task before showing the window, and waits up to 3 seconds.
 - [ ] The Support tab has no notice of new versions.
 - [ ] Tray icon, second start, and the pointer moves when the status is Active.
 - [ ] Uninstalling leaves nothing in `%LOCALAPPDATA%\Packages`.
