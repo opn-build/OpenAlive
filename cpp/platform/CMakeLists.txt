@@ -1,5 +1,5 @@
 add_library(platform STATIC
-  config_file.cpp host_window.cpp run_entry.cpp single_instance.cpp system_clock.cpp system_input.cpp
+  config_file.cpp host_window.cpp package.cpp run_entry.cpp single_instance.cpp startup_task.cpp system_clock.cpp system_input.cpp
   timer_thread.cpp tray.cpp update_check.cpp windows.cpp
   ui/canvas.cpp ui/dpi.cpp ui/main_window.cpp ui/theme.cpp)
 target_compile_definitions(platform PUBLIC UNICODE _UNICODE)

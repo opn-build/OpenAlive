@@ -334,6 +334,25 @@ TEST_F(WindowTest, TitlesKeepTheirAmpersand) {
     EXPECT_TRUE(GetWindowLongW(item(kMouseTitle), GWL_STYLE) & SS_NOPREFIX);
 }
 
+// ADR 0029: the Microsoft Store updates the app, so there is nothing to choose.
+TEST_F(WindowTest, HasNoNoticeOfNewVersionsInTheStore) {
+    const MainWindow store(L"OpenAlive test", settings, lang, {});
+    const auto child = [&](int id) { return GetDlgItem(store.handle(), id); };
+    const auto visible = [&](int id) { return (GetWindowLongW(child(id), GWL_STYLE) & WS_VISIBLE) != 0; };
+    for (int i = 0; i < 3; ++i) SendMessageW(child(kTabs), WM_KEYDOWN, VK_RIGHT, 0);
+    ASSERT_EQ(TabCtrl_GetCurSel(child(kTabs)), 3);
+    EXPECT_TRUE(visible(kDonate));
+    EXPECT_FALSE(visible(kUpdateCheck));
+    // The rest takes the room of the card.
+    go_to(Page::support);
+    RECT with, without;
+    GetWindowRect(item(kDonate), &with);
+    MapWindowPoints(nullptr, window.handle(), reinterpret_cast<POINT*>(&with), 2);
+    GetWindowRect(child(kDonate), &without);
+    MapWindowPoints(nullptr, store.handle(), reinterpret_cast<POINT*>(&without), 2);
+    EXPECT_GT(without.top, with.top);
+}
+
 // ADR 0025: saved at once, so it is never an unsaved change.
 TEST_F(WindowTest, TellsWhenTheNoticeOfNewVersionsChanges) {
     EXPECT_FALSE(checked(kUpdateCheck));

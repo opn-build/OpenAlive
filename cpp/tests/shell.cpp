@@ -3,6 +3,7 @@
 // The notice of new versions reads release.json, also next to it, and not the network.
 //   shell [contrast]   as if Windows used high contrast
 //   shell [network]    asks GitHub for real
+//   shell [store]      without that notice, as from the Microsoft Store
 #include "app/app.hpp"
 #include "platform/config_file.hpp"
 #include "platform/run_entry.hpp"
@@ -39,7 +40,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     (void)autostart.update_path();
     DryInput input;
     const bool network = __argc > 1 && std::wstring_view(__wargv[1]) == L"network";
-    const Fetch fetch = network ? Fetch(fetch_latest_release) : [] { return ConfigFile(path_beside_program(L"release.json")).read().value_or(std::nullopt); };
+    const bool store = __argc > 1 && std::wstring_view(__wargv[1]) == L"store";
+    const Fetch fetch = store ? Fetch() : network ? Fetch(fetch_latest_release) : [] { return ConfigFile(path_beside_program(L"release.json")).read().value_or(std::nullopt); };
     App({kHostClass, file, autostart, input, fetch}).run();
     return 0;
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The package of the Microsoft Store, see docs/adr/0029-microsoft-store.md.
+     The identity is the one of Partner Center; cpp/tools/package_store.sh fills in the version. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="opn-build.OpenAlive" Publisher="CN=10147C20-ADB0-4817-9A36-EB0D533E38FE" Version="@VERSION@" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>OpenAlive</DisplayName>
+    <PublisherDisplayName>opn-build</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="es" />
+    <Resource Language="pt-BR" />
+    <Resource Language="fr" />
+    <Resource Language="ja" />
+    <Resource Language="zh-Hans" />
+    <Resource Language="ko" />
+  </Resources>
+  <Applications>
+    <Application Id="OpenAlive" Executable="OpenAlive.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="OpenAlive" Description="Keeps your session active during your work hours"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Off until the user checks the box in the app. TaskId is also in platform/startup_task.cpp. -->
+        <desktop:Extension Category="windows.startupTask" Executable="OpenAlive.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="OpenAliveStartup" Enabled="false" DisplayName="OpenAlive" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

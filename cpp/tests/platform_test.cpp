@@ -1,7 +1,9 @@
 #include "platform/config_file.hpp"
 #include "platform/host_window.hpp"
+#include "platform/package.hpp"
 #include "platform/run_entry.hpp"
 #include "platform/single_instance.hpp"
+#include "platform/startup_task.hpp"
 #include "platform/system_clock.hpp"
 #include "platform/system_input.hpp"
 #include "platform/timer_thread.hpp"
@@ -159,6 +161,31 @@ TEST_F(RunEntryTest, UpdatesThePathOnlyIfItStartsWithWindows) {  // ADR 0014
     EXPECT_TRUE(RunEntry(key, L"C:\\old\\openalive.exe").set(true));
     EXPECT_TRUE(entry.update_path());
     EXPECT_EQ(value(), L"\"C:\\new folder\\openalive.exe\"");
+}
+
+// The package of the Microsoft Store (ADR 0029). The tests run without one.
+
+TEST(Package, IsNotOneOutsideTheStore) { EXPECT_EQ(package_family(), L""); }
+
+TEST(Package, KeepsItsFilesInItsOwnFolder) {
+    const fs::path path = package_file(L"Test.OpenAlive_abc", L"config.json");
+    EXPECT_TRUE(path.is_absolute());
+    EXPECT_TRUE(path.wstring().ends_with(L"\\Packages\\Test.OpenAlive_abc\\LocalState\\config.json")) << path;
+}
+
+TEST(StartupTask, OnlyWindowsCanUndoWhatTheUserTurnedOff) {
+    const Result refused = std::unexpected<ErrorCode>(ERROR_ACCESS_DENIED);
+    EXPECT_TRUE(startup_result(StartupState::enabled));
+    EXPECT_TRUE(startup_result(StartupState::enabled_by_policy));
+    EXPECT_EQ(startup_result(StartupState::disabled), refused);
+    EXPECT_EQ(startup_result(StartupState::disabled_by_user), refused);
+    EXPECT_EQ(startup_result(StartupState::disabled_by_policy), refused);
+}
+
+TEST(StartupTask, ReportsAnErrorWithoutAPackage) {
+    StartupTask task;
+    EXPECT_FALSE(task.set(true));
+    EXPECT_FALSE(task.set(false));
 }
 
 // Instances

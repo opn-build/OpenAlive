@@ -19,7 +19,7 @@ struct Environment {
     SettingsStorage& storage;
     Autostart& autostart;
     Input& input;
-    Fetch fetch;  // the latest release (ADR 0025)
+    Fetch fetch;  // the latest release (ADR 0025); empty if the app is not who tells about it (ADR 0029)
 };
 
 class App {

@@ -336,7 +336,9 @@ void MainWindow::select_page(int index) {
 void MainWindow::show_page() {
     const Page current = page();
     for (const Spec& spec : kSpecs) {
-        if (spec.id != kTabs && spec.id != kThemeToggle) ShowWindow(item(spec.id), page_of(spec.id) == current ? SW_SHOWNA : SW_HIDE);
+        if (spec.id == kTabs || spec.id == kThemeToggle) continue;
+        const bool shown = page_of(spec.id) == current && (spec.id != kUpdateCheck || offers_update_notice());
+        ShowWindow(item(spec.id), shown ? SW_SHOWNA : SW_HIDE);
     }
     InvalidateRect(window_, nullptr, FALSE);
     InvalidateRect(item(kTabs), nullptr, FALSE);
@@ -1196,7 +1198,8 @@ void MainWindow::lay_out_support(int width) {
     const int body_height = lines * px(19);
     const int block = px(44 + 12 + 20 + 12) + body_height + px(16 + 32);
     constexpr int kCardTop = 280;  // the notice of new versions, 48 high (ADR 0027)
-    const int top = px(kTabsHeight + 1) + (px(kCardTop - 12 - kTabsHeight - 1) - block) / 2;
+    const int bottom = offers_update_notice() ? kCardTop - 12 : kHeight;
+    const int top = px(kTabsHeight + 1) + (px(bottom - kTabsHeight - 1) - block) / 2;
     const int middle = width / 2;
     heart_ = {middle - px(22), top, middle + px(22), top + px(44)};
     place(kSupportTitle, {px(20), top + px(54), width - px(20), top + px(78)});  // the text at 56..76

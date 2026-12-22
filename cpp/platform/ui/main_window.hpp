@@ -85,7 +85,7 @@ struct WindowEvents {
     std::function<void()> close;
     std::function<void(const std::wstring&)> open_url;
     std::function<void()> toggle_theme;  // the light one if the window is dark, else the dark one
-    std::function<void(bool)> update_check;  // turned on or off
+    std::function<void(bool)> update_check;  // turned on or off; without it the notice is not offered (ADR 0029)
 };
 
 class MainWindow {
@@ -145,6 +145,7 @@ private:
     LRESULT on_notify(const NMHDR& header, LPARAM lparam);
     LRESULT on_tabs(UINT message, WPARAM wparam, LPARAM lparam);
 
+    bool offers_update_notice() const { return static_cast<bool>(events_.update_check); }
     HWND item(int id) const { return GetDlgItem(window_, id); }
     int px(int size) const { return MulDiv(size, dpi_, 96); }
     float scale() const { return static_cast<float>(dpi_) / 96; }

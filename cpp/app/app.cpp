@@ -38,7 +38,7 @@ App::App(const Environment& environment)
                      .close = [this] { close(); },
                      .open_url = open_page,
                      .toggle_theme = [this] { toggle_theme(); },
-                     .update_check = [this](bool on) { set_update_check(on); }});
+                     .update_check = environment.fetch ? [this](bool on) { set_update_check(on); } : std::function<void(bool)>()});
     host_ = std::make_unique<HostWindow>(
         environment.host_class,
         HostEvents{.command = [this](TrayCommand command) { on_tray(command); },
@@ -51,7 +51,8 @@ App::App(const Environment& environment)
                        },
                    .update_answered = [this] { on_update_answer(); },
                    .update_due = [this] { look_for_update(); }});
-    update_check_ = std::make_unique<UpdateCheck>(environment.fetch, host_->handle(), HostWindow::kUpdateMessage);
+    if (environment.fetch)
+        update_check_ = std::make_unique<UpdateCheck>(environment.fetch, host_->handle(), HostWindow::kUpdateMessage);
     sink_ = std::make_unique<PostingSink>(host_->handle(), HostWindow::kEngineMessage);
     thread_ = std::make_unique<TimerThread>(engine_clock_, environment.input, *sink_, TimerThread::Inputs{settings_, manual_on_});
 }
