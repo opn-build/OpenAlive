@@ -88,22 +88,22 @@ cpp/tools/build.sh     # from WSL: builds and runs the tests
 cpp/tools/package.sh   # also the installer (Inno Setup 6) and the portable zip
 ```
 
-More in [cpp/README.md](cpp/README.md). The Go code of the 1.x versions stays in this repository as a reference.
+More in [cpp/README.md](cpp/README.md).
 
 ---
 
 ## Changelog
 
 ### v2.0.0
-- Rewritten in C++: a program of 0.4 MB instead of 6.5 MB, with less memory
-- New compact interface with light and dark themes, sharp on every monitor
-- Acts only while you are not using the PC, and pauses while the session is locked
-- The cursor returns to its exact position; Scroll Lock, Num Lock and Caps Lock keep their state
-- Work hours can cross midnight; the default is now 09:00 to 18:00, with lunch from 13:00 to 14:00
-- Optional notice of new versions, at most once a day and never while the status is Active
-- Settings are saved safely, and errors when saving or simulating input are shown
-- Installer in 8 languages, which asks to close a running copy; SHA-256 for each file
+- New compact window with a light and a dark theme, sharp on every monitor
+- It waits while you're using the PC, and while the session is locked
+- The cursor goes back to the exact spot, and Scroll Lock, Num Lock and Caps Lock stay as you had them
+- Work hours can cross midnight. The default is now 09:00 to 18:00, with lunch from 13:00 to 14:00
+- It can tell you when there's a new version. It asks GitHub once a day at most, and never while it's Active
+- If your settings can't be saved, or Windows rejects the simulated input, the app tells you
+- The installer comes in 8 languages and asks you to close OpenAlive if it's running
 - The tray icon works from the keyboard
+- The program is 0.4 MB and uses about 3 MB of memory in the tray
 
 ### v1.3.0
 - Fix: program icon embedded again in the compiled binary (`build_release.sh` was missing the `goversioninfo -icon` flag)
