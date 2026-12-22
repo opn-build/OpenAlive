@@ -2,7 +2,7 @@
 #pragma once
 
 #define OA_VERSION_MAJOR 2
-#define OA_VERSION_MINOR 0
+#define OA_VERSION_MINOR 1
 #define OA_VERSION_PATCH 0
 #ifdef _DEBUG
 #define OA_VERSION_SUFFIX "-dev"
