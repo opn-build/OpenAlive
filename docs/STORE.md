@@ -47,7 +47,8 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
 **Description**
 
 > OpenAlive keeps your Windows session active while you are away from the keyboard. It
-> moves the pointer a few pixels, or presses a key you choose, at the interval you set.
+> moves the pointer a short distance, or presses a key you choose, at the interval you
+> set.
 >
 > - Work hours and a lunch break: outside of them it does nothing
 > - It waits while you are using the PC, and while the session is locked
@@ -65,9 +66,9 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
 > OpenAlive is an open source Win32 utility. Source: https://github.com/opn-build/OpenAlive
 >
 > Main function: when the user turns it on, it calls SendInput at the chosen interval to
-> move the pointer a few pixels and back, and optionally to press one key, so that the
-> session does not become idle. It does nothing while the user is using the PC, outside
-> the chosen hours or while the session is locked. It does not read what is typed.
+> move the pointer a short distance and back, and optionally to press one key, so that
+> the session does not become idle. It does nothing while the user is using the PC,
+> outside the chosen hours or while the session is locked. It does not read what is typed.
 >
 > To test: turn it on with the button of the Status tab, set the interval to 5 seconds in
 > Settings and leave the mouse still. The activity log shows each action. Closing the
@@ -75,6 +76,10 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
 >
 > runFullTrust: it is a Win32 desktop app that needs SendInput, a tray icon and the time
 > of the last input. It does not ask for administrator rights.
+>
+> ShellExecuteW, which the certification kit lists under blocked executables, only opens
+> the Ko-fi page and the source code in the browser, when the user clicks. The app starts
+> no other program.
 >
 > Startup: the startup task is off until the user checks the box in Settings.
 >
