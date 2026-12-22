@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iterator>
+#include <vector>
 
 namespace {
 
@@ -35,6 +36,19 @@ struct Recorder : EventSink {
     int failed = 0;
 };
 
+std::vector<RECT> monitors() {
+    std::vector<RECT> found;
+    EnumDisplayMonitors(nullptr, nullptr, [](HMONITOR, HDC, RECT* area, LPARAM result) -> BOOL {
+        reinterpret_cast<std::vector<RECT>*>(result)->push_back(*area);
+        return TRUE;
+    }, reinterpret_cast<LPARAM>(&found));
+    return found;
+}
+
+bool on_a_monitor(Position at) { return MonitorFromPoint({at.x, at.y}, MONITOR_DEFAULTTONULL) != nullptr; }
+
+std::string words(Position at) { return std::to_string(at.x) + "," + std::to_string(at.y); }
+
 void check_moves(SystemInput& input, SystemClock& clock) {
     const auto origin = input.cursor();
     if (!origin) return check(false, "the cursor position can be read");
@@ -45,14 +59,23 @@ void check_moves(SystemInput& input, SystemClock& clock) {
     bool steady = true;
     const int width = GetSystemMetrics(SM_CXSCREEN);
     const int height = GetSystemMetrics(SM_CYSCREEN);
-    const Position places[] = {{width / 2, height / 2}, {0, 0}, {width - 1, height - 1}, {width / 3, 7}};
+    std::vector<Position> places{{width / 2, height / 2}, {0, 0}, {width - 1, height - 1}, {width / 3, 7}};
+    for (const RECT& m : monitors()) {  // also the ones with negative coordinates
+        if (m.left == 0 && m.top == 0) continue;
+        places.insert(places.end(), {{(m.left + m.right) / 2, (m.top + m.bottom) / 2}, {m.left, m.top}, {m.right - 1, m.bottom - 1}});
+    }
+    int measured = 0;
+    int wrong = 0;
     for (const Position place : places) {
         for (std::size_t i = 0; i < std::size(sizes); ++i) {
             const int pixels = sizes[i];
             (void)input.set_cursor(place);
             clock.pause(20ms);
             const auto before = input.cursor();
-            const int direction = place.x > width / 2 ? -1 : 1;
+            const HMONITOR monitor = MonitorFromPoint({place.x, place.y}, MONITOR_DEFAULTTONEAREST);
+            MONITORINFO info{.cbSize = sizeof info};
+            GetMonitorInfoW(monitor, &info);
+            const int direction = place.x > (info.rcMonitor.left + info.rcMonitor.right) / 2 ? -1 : 1;
             const Duration start = clock.monotonic();
             if (!input.move_by(direction * pixels, direction * pixels)) check(false, "the move is accepted");
             while (input.cursor() == before && clock.monotonic() - start < 200ms) clock.pause(1ms);
@@ -62,6 +85,16 @@ void check_moves(SystemInput& input, SystemClock& clock) {
                 slowest[i] = std::max(slowest[i], clock.monotonic() - start);
             clock.pause(20ms);
             const auto settled = input.cursor();
+            // Out of the monitors the edge cuts the move.
+            const Position target{before->x + direction * pixels, before->y + direction * pixels};
+            if (on_a_monitor(target)) {
+                ++measured;
+                if (settled != target) {
+                    ++wrong;
+                    std::printf("     from %s, %d px: %s and not %s\n", words(*before).c_str(), pixels,
+                                settled ? words(*settled).c_str() : "unknown", words(target).c_str());
+                }
+            }
             clock.pause(60ms);
             steady = steady && input.cursor() == settled;
             (void)input.set_cursor(*before);
@@ -69,27 +102,44 @@ void check_moves(SystemInput& input, SystemClock& clock) {
         }
     }
     (void)input.set_cursor(*origin);
+    check(measured > 0 && wrong == 0, "the distance is exact in " + std::to_string(measured - wrong) + " of " + std::to_string(measured) +
+                                          " moves inside of the monitors");  // ADR 0030
     check(exact, "the cursor returns to the exact position, also at the corners");
     check(steady, "the cursor stays still during the pause");
     for (std::size_t i = 0; i < std::size(sizes); ++i) {
-        // With pointer acceleration Windows may turn a very small move into none.
-        check(slowest[i] < 20ms && (still[i] == 0 || sizes[i] < 5),
+        check(slowest[i] < 20ms && still[i] == 0,
               std::to_string(sizes[i]) + " px: visible after " + ms(slowest[i]) + " at most; no movement in " +
-                  std::to_string(still[i]) + " of " + std::to_string(std::size(places)));
+                  std::to_string(still[i]) + " of " + std::to_string(places.size()));
     }
 }
 
+// What the move is for: Windows counts it as activity.
 void check_last_input(SystemInput& input, SystemClock& clock) {
-    Duration worst{};
-    for (int i = 0; i < 20; ++i) {
-        clock.pause(37ms);
-        const Duration sent = clock.monotonic();
-        (void)input.move_by(i % 2 ? 1 : -1, 0);
-        clock.pause(5ms);
-        const Duration stamp = clock.monotonic() - input.since_last_input().value_or(24h);
-        worst = std::max(worst, std::chrono::abs(stamp - sent));
+    const auto origin = input.cursor();
+    const auto worst_of = [&](auto move) {
+        Duration worst{};
+        for (int i = 0; i < 20; ++i) {
+            clock.pause(37ms);
+            const Duration sent = clock.monotonic();
+            move(i);
+            clock.pause(5ms);
+            const Duration stamp = clock.monotonic() - input.since_last_input().value_or(24h);
+            worst = std::max(worst, std::chrono::abs(stamp - sent));
+        }
+        return worst;
+    };
+    const Duration moving = worst_of([&](int i) { (void)input.move_by(i % 2 ? 1 : -1, 0); });
+    check(moving < 50ms, "own input is stamped within 50 ms of sending it: " + ms(moving));
+    // Against a corner of the desktop the pointer has nowhere to go.
+    for (const RECT& m : monitors()) {
+        const Position corner{m.left, m.top};
+        if (on_a_monitor({m.left - 1, m.top}) || on_a_monitor({m.left, m.top - 1}) || on_a_monitor({m.left - 1, m.top - 1})) continue;
+        (void)input.set_cursor(corner);
+        clock.pause(100ms);
+        const Duration stopped = worst_of([&](int) { (void)input.move_by(-25, -25); });
+        check(stopped < 50ms, "also against the corner " + words(corner) + ": " + ms(stopped));
     }
-    check(worst < 50ms, "own input is stamped within 50 ms of sending it: " + ms(worst));
+    if (origin) (void)input.set_cursor(*origin);
 }
 
 void check_lock_keys(SystemInput& input, SystemClock& clock) {
@@ -140,7 +190,7 @@ void check_engine(SystemInput& input, SystemClock& clock) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    const bool only_moves = argc == 2 && std::strcmp(argv[1], "--send-moves") == 0;  // about 5 seconds
+    const bool only_moves = argc == 2 && std::strcmp(argv[1], "--send-moves") == 0;  // some seconds
     if (!only_moves && (argc != 2 || std::strcmp(argv[1], "--send") != 0)) {
         std::puts("This moves the mouse and presses keys. Run with --send to accept.");
         return 2;

@@ -2,6 +2,7 @@
 
 #include <wtsapi32.h>
 
+#include <algorithm>
 #include <span>
 
 namespace oa {
@@ -13,11 +14,33 @@ WORD virtual_key(Key key) {
     return codes[static_cast<std::size_t>(key)];
 }
 
+// Of a pixel, in the 65536 steps that go from one edge of the desktop to the other. The
+// middle of the pixel, so that no rounding of Windows gives the one next to it.
+LONG step_of(std::int64_t pixel, std::int64_t first, std::int64_t end) {
+    const std::int64_t size = end - first;
+    const std::int64_t inside = std::clamp(pixel, first, end - 1) - first;
+    return static_cast<LONG>((2 * inside + 1) * 65536 / (2 * size));
+}
+
+RECT desktop() {
+    const int left = GetSystemMetrics(SM_XVIRTUALSCREEN);
+    const int top = GetSystemMetrics(SM_YVIRTUALSCREEN);
+    return {left, top, left + GetSystemMetrics(SM_CXVIRTUALSCREEN), top + GetSystemMetrics(SM_CYVIRTUALSCREEN)};
+}
+
 }  // namespace
 
 INPUT move_event(std::int32_t dx, std::int32_t dy) {
     INPUT event{.type = INPUT_MOUSE};
     event.mi = {.dx = dx, .dy = dy, .dwFlags = MOUSEEVENTF_MOVE};
+    return event;
+}
+
+INPUT move_to_event(Position target, const RECT& desktop) {
+    INPUT event{.type = INPUT_MOUSE};
+    event.mi = {.dx = step_of(target.x, desktop.left, desktop.right),
+                .dy = step_of(target.y, desktop.top, desktop.bottom),
+                .dwFlags = MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK};
     return event;
 }
 
@@ -31,7 +54,11 @@ std::vector<INPUT> key_events(Key key) {
 }
 
 Result SystemInput::move_by(std::int32_t dx, std::int32_t dy) {
-    INPUT event = move_event(dx, dy);
+    // Windows changes the distance of a relative move with the speed and the acceleration
+    // of the pointer (ADR 0030).
+    const auto from = cursor();
+    const RECT all = desktop();
+    INPUT event = from && !IsRectEmpty(&all) ? move_to_event({from->x + dx, from->y + dy}, all) : move_event(dx, dy);
     if (send_(1, &event, sizeof event) != 1) return last_error();
     return {};
 }

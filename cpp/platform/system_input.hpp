@@ -8,6 +8,9 @@ namespace oa {
 
 // The exact events, apart from sending them so they can be tested.
 INPUT move_event(std::int32_t dx, std::int32_t dy);
+// To the exact pixel, or to the nearest one of the desktop: the rectangle around all the
+// monitors, which starts below zero if there is one to the left or above (ADR 0030).
+INPUT move_to_event(Position target, const RECT& desktop);
 // Down and up. Twice for the lock keys, so their state does not change (ADR 0005).
 std::vector<INPUT> key_events(Key key);
 

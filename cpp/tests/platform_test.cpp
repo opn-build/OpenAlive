@@ -263,6 +263,50 @@ TEST(InputEvents, MoveIsRelative) {
     EXPECT_EQ(event.mi.dwFlags, static_cast<DWORD>(MOUSEEVENTF_MOVE));
 }
 
+// How Windows turns the 65536 steps of an absolute move into a pixel.
+LONG pixel_of(LONG step, LONG first, LONG end) { return first + static_cast<LONG>(static_cast<std::int64_t>(step) * (end - first) / 65536); }
+
+TEST(InputEvents, AbsoluteMoveCoversTheWholeDesktop) {  // ADR 0030
+    const INPUT event = move_to_event({960, 0}, {0, 0, 1920, 1080});
+    EXPECT_EQ(event.type, static_cast<DWORD>(INPUT_MOUSE));
+    EXPECT_EQ(event.mi.dwFlags, static_cast<DWORD>(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK));
+    EXPECT_EQ(event.mi.dx, 32785);  // the middle of the pixel, 960.5 of 1920
+    EXPECT_EQ(event.mi.dy, 30);     // 0.5 of 1080
+}
+
+TEST(InputEvents, AbsoluteMoveReachesEveryPixel) {
+    const RECT desktops[] = {{0, 0, 1920, 1080},      {0, 0, 1366, 768},          {-1366, 0, 1366, 768},
+                             {-2560, -1440, 3840, 2160}, {-1080, -420, 1920, 1500}, {-7680, -4320, 7680, 4320}};
+    for (const RECT& desktop : desktops) {
+        for (LONG x = desktop.left; x < desktop.right; ++x) {
+            const LONG step = move_to_event({x, desktop.top}, desktop).mi.dx;
+            ASSERT_EQ(pixel_of(step, desktop.left, desktop.right), x) << desktop.left << " " << desktop.right;
+        }
+        for (LONG y = desktop.top; y < desktop.bottom; ++y) {
+            const LONG step = move_to_event({desktop.left, y}, desktop).mi.dy;
+            ASSERT_EQ(pixel_of(step, desktop.top, desktop.bottom), y) << desktop.top << " " << desktop.bottom;
+        }
+    }
+}
+
+TEST(InputEvents, AbsoluteMoveStopsAtTheEdges) {
+    const RECT desktop{-1366, -200, 1366, 768};
+    const auto same = [&](Position outside, Position edge) {
+        const INPUT a = move_to_event(outside, desktop);
+        const INPUT b = move_to_event(edge, desktop);
+        EXPECT_EQ(a.mi.dx, b.mi.dx) << outside.x;
+        EXPECT_EQ(a.mi.dy, b.mi.dy) << outside.y;
+        EXPECT_GE(a.mi.dx, 0);
+        EXPECT_LE(a.mi.dx, 65535);
+        EXPECT_GE(a.mi.dy, 0);
+        EXPECT_LE(a.mi.dy, 65535);
+    };
+    same({-1367, -201}, {-1366, -200});
+    same({-1866, 100}, {-1366, 100});
+    same({1366, 768}, {1365, 767});
+    same({1865, 1267}, {1365, 767});
+}
+
 TEST(InputEvents, TapsLockKeysTwice) {
     const struct {
         Key key;
@@ -310,6 +354,31 @@ TEST_F(SendTest, ReportsRefusedInput) {
     EXPECT_EQ(input.move_by(1, 1), Result(std::unexpected(5u)));
     EXPECT_EQ(input.tap(Key::shift), Result(std::unexpected(5u)));
     EXPECT_EQ(sent.size(), 2u);  // nothing to release
+}
+
+TEST_F(SendTest, MovesToThePositionPlusTheDistance) {  // ADR 0030
+    struct At : SystemInput {
+        At() : SystemInput(fake_send) {}
+        std::optional<Position> cursor() override { return position; }
+        std::optional<Position> position;
+    } at;
+    const int left = GetSystemMetrics(SM_XVIRTUALSCREEN), top = GetSystemMetrics(SM_YVIRTUALSCREEN);
+    const RECT desktop{left, top, left + GetSystemMetrics(SM_CXVIRTUALSCREEN), top + GetSystemMetrics(SM_CYVIRTUALSCREEN)};
+    at.position = Position{left + 200, top + 100};
+    EXPECT_TRUE(at.move_by(25, -25));
+    ASSERT_EQ(sent.size(), 1u);
+    ASSERT_EQ(sent[0].size(), 1u);
+    const INPUT expected = move_to_event({left + 225, top + 75}, desktop);
+    EXPECT_EQ(sent[0][0].mi.dwFlags, expected.mi.dwFlags);
+    EXPECT_EQ(sent[0][0].mi.dx, expected.mi.dx);
+    EXPECT_EQ(sent[0][0].mi.dy, expected.mi.dy);
+
+    at.position.reset();  // then the relative one, as before
+    EXPECT_TRUE(at.move_by(25, -25));
+    ASSERT_EQ(sent.size(), 2u);
+    EXPECT_EQ(sent[1][0].mi.dwFlags, static_cast<DWORD>(MOUSEEVENTF_MOVE));
+    EXPECT_EQ(sent[1][0].mi.dx, 25);
+    EXPECT_EQ(sent[1][0].mi.dy, -25);
 }
 
 // ADR 0006: no key stays down. Also, no lock stays changed (ADR 0005).
