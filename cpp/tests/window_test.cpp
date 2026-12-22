@@ -353,6 +353,16 @@ TEST_F(WindowTest, HasNoNoticeOfNewVersionsInTheStore) {
     EXPECT_GT(without.top, with.top);
 }
 
+// ADR 0029: saving may find that Windows has something else.
+TEST_F(WindowTest, ShowsTheAutostartOfWindows) {
+    go_to(Page::settings);
+    EXPECT_FALSE(checked(kAutostart));
+    settings.start_with_windows = true;
+    window.show_saved_autostart();
+    EXPECT_TRUE(checked(kAutostart));
+    EXPECT_FALSE(window.has_unsaved_changes());
+}
+
 // ADR 0025: saved at once, so it is never an unsaved change.
 TEST_F(WindowTest, TellsWhenTheNoticeOfNewVersionsChanges) {
     EXPECT_FALSE(checked(kUpdateCheck));

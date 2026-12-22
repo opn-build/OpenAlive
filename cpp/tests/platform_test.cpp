@@ -186,6 +186,7 @@ TEST(StartupTask, ReportsAnErrorWithoutAPackage) {
     StartupTask task;
     EXPECT_FALSE(task.set(true));
     EXPECT_FALSE(task.set(false));
+    EXPECT_EQ(task.is_on(), std::nullopt);
 }
 
 // Instances

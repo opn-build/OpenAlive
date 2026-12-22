@@ -23,7 +23,9 @@ Windows does not see a `Run` entry, and the Store already updates it.
    executable**, which asks Windows at startup whether it runs from a package.
 2. In the package, `config.json` is in its `LocalState` folder. `setup.json` is not read.
 3. In the package, starting with Windows is a `StartupTask`, off until the user checks
-   the box. The `Run` entry is neither read nor written.
+   the box. The `Run` entry is neither read nor written. The app takes the state from
+   Windows when it opens, and when it saves the settings with the box unchanged, so it
+   does not undo what the user chose in the settings of Windows.
 4. In the package there is no notice of new versions: no card in the Support tab, no
    request.
 5. Windows 10 version 1809 or later, x64, with `runFullTrust`.
@@ -42,16 +44,20 @@ Windows does not see a `Run` entry, and the Store already updates it.
 ## Consequences
 
 - **The files on GitHub still show the warning.**
-- What the user turns off in the settings of Windows, only they can turn on there. The
-  app then reports error 5, also when saving other settings with the box still checked;
-  those are saved.
+- What the user turns off in the settings of Windows, only they can turn on there. If
+  they check the box in the app, it reports error 5 and saves the other settings.
+- While the app is open, the box may be out of date until the settings are saved or the
+  app opens again.
+- If Windows does not tell the state in 3 seconds, the saved setting is used, as with the
+  installer.
 - The settings of the installer are not copied to the package, and uninstalling the
   package deletes its own.
 - The mutex is the same, so only one of the builds runs at a time.
-- The libraries of WinRT are loaded only when the box is saved in the package.
-- The executable grows from 377.5 to 386.0 KB.
+- The libraries of WinRT are loaded only in the package, at each start. Their memory is
+  still to be measured there.
+- The executable grows from 377.5 to 386.5 KB.
 
 ## Affected components
 
-`platform/package`, `platform/startup_task`, `platform/ui/main_window`, `app/`,
-`installer/msix/`, `tools/package_store.sh`.
+`core/autostart`, `core/presentation`, `platform/package`, `platform/startup_task`,
+`platform/ui/main_window`, `app/`, `installer/msix/`, `tools/package_store.sh`.

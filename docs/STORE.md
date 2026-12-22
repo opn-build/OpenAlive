@@ -23,6 +23,8 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
 - [ ] Settings are kept after closing and opening the app.
 - [ ] The box to start with Windows changes OpenAlive in Settings > Apps > Startup, and
       the app starts after signing in again.
+- [ ] Turned on in Windows with the app closed, the box is checked when it opens. Changed
+      in Windows with the app open, saving another setting keeps it and corrects the box.
 - [ ] Turned off in Windows, checking the box in the app reports an error.
 - [ ] The Support tab has no notice of new versions.
 - [ ] Tray icon, second start, and the pointer moves when the status is Active.

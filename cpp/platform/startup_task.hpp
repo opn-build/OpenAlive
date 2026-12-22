@@ -14,8 +14,9 @@ Result startup_result(StartupState state);
 // Windows, and what they turn off there only they can turn on again.
 class StartupTask : public Autostart {
 public:
-    // Waits up to 3 seconds for the answer.
+    // Both wait up to 3 seconds for the answer.
     Result set(bool enabled) override;
+    std::optional<bool> is_on() override;
 };
 
 }  // namespace oa

@@ -110,6 +110,8 @@ public:
     void reload_theme();
     // After the theme was saved apart from the form, which then shows it.
     void show_saved_theme();
+    // After the settings took it from Windows (ADR 0029).
+    void show_saved_autostart();
     bool is_dark() const { return theme_.dark; }
     const Theme& theme() const { return theme_; }
     // The height of the title bar the window draws in its client area, or 0 when the

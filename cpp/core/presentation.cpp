@@ -336,7 +336,11 @@ Message SettingsForm::save(Lang& lang, Settings& settings, SettingsStore& store,
     const bool started_with_windows = settings.start_with_windows;
     const Message message = apply(lang, settings);
     if (!message.ok) return message;
-    const Result changed = autostart.set(start_with_windows);
+    // The user may have changed it in the settings of Windows, and only a change of the
+    // box says otherwise (ADR 0029).
+    const std::optional<bool> on = start_with_windows == started_with_windows ? autostart.is_on() : std::nullopt;
+    if (on) settings.start_with_windows = *on;
+    const Result changed = on ? Result{} : autostart.set(start_with_windows);
     if (!changed) settings.start_with_windows = started_with_windows;
     if (const Result stored = store.save(settings); !stored)
         return failure(lang, "settings.err_save", stored.error());

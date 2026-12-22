@@ -453,8 +453,10 @@ struct FakeAutostart : Autostart {
         calls.push_back(enabled);
         return result;
     }
+    std::optional<bool> is_on() override { return on; }
     std::vector<bool> calls;
     Result result;
+    std::optional<bool> on;  // empty, as with the Run entry
 };
 
 struct Saving {
@@ -510,6 +512,34 @@ TEST(Saving, SetsAutostartOnEverySave) {
     EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
     EXPECT_EQ(t.autostart.calls, (std::vector<bool>{false, true}));
     EXPECT_TRUE(t.settings.start_with_windows);
+}
+
+// ADR 0029: the user may have changed it in the settings of Windows meanwhile.
+TEST(Saving, KeepsTheAutostartOfWindowsIfTheBoxDidNotChange) {
+    for (const bool on : {true, false}) {
+        Saving t;
+        t.settings.start_with_windows = !on;
+        t.autostart.on = on;
+        SettingsForm form = SettingsForm::from(t.settings, t.lang);
+        form.interval = 77;
+        EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
+        EXPECT_TRUE(t.autostart.calls.empty());
+        EXPECT_EQ(t.settings.start_with_windows, on);
+        EXPECT_EQ(parse_settings(*t.storage.text), t.settings);
+    }
+}
+
+TEST(Saving, ChangesTheAutostartOfWindowsIfTheBoxChanged) {
+    for (const bool wanted : {true, false}) {
+        Saving t;
+        t.settings.start_with_windows = !wanted;
+        t.autostart.on = !wanted;
+        SettingsForm form = SettingsForm::from(t.settings, t.lang);
+        form.start_with_windows = wanted;
+        EXPECT_TRUE(form.save(t.lang, t.settings, t.store, t.autostart).ok);
+        EXPECT_EQ(t.autostart.calls, std::vector<bool>{wanted});
+        EXPECT_EQ(t.settings.start_with_windows, wanted);
+    }
 }
 
 TEST(Saving, ReportsAnAutostartErrorAndSavesTheRest) {

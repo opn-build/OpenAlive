@@ -46,14 +46,18 @@ HRESULT wait(IAsyncOperation<T>* operation, Value* value) {
     return operation->GetResults(value);
 }
 
+enum class Order { read, turn_on, turn_off };
+
+using Found = std::expected<StartupState, ErrorCode>;
+
 struct Answer {
     Handle ready{require(CreateEventW(nullptr, TRUE, FALSE, nullptr))};
     std::mutex mutex;
-    Result result;  // guarded by mutex
+    Found found;  // guarded by mutex
     std::atomic<bool> abandoned = false;  // nobody waits for it: too late to change anything
 };
 
-HRESULT change(bool enabled, const Answer& answer, model::StartupTaskState& state) {
+HRESULT carry_out(Order order, const Answer& answer, model::StartupTaskState& state) {
     ComPtr<model::IStartupTaskStatics> tasks;
     HRESULT result = RoGetActivationFactory(HStringReference(RuntimeClass_Windows_ApplicationModel_StartupTask).Get(), IID_PPV_ARGS(&tasks));
     if (FAILED(result)) return result;
@@ -61,22 +65,47 @@ HRESULT change(bool enabled, const Answer& answer, model::StartupTaskState& stat
     if (FAILED(result = tasks->GetAsync(HStringReference(kTask).Get(), &finding))) return result;
     ComPtr<model::IStartupTask> task;
     if (FAILED(result = wait(finding.Get(), task.GetAddressOf()))) return result;
+    if (order == Order::read) return task->get_State(&state);
     // The user was already told that it failed, and may have asked for something else since.
     if (answer.abandoned) return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
-    if (!enabled) return task->Disable();
+    if (order == Order::turn_off) return task->Disable();
     ComPtr<IAsyncOperation<model::StartupTaskState>> enabling;
     if (FAILED(result = task->RequestEnableAsync(&enabling))) return result;
     return wait(enabling.Get(), &state);
 }
 
-Result change_in_this_thread(bool enabled, const Answer& answer) {
+Found carry_out_in_this_thread(Order order, const Answer& answer) {
     HRESULT result = RoInitialize(RO_INIT_MULTITHREADED);
     if (FAILED(result)) return std::unexpected(static_cast<ErrorCode>(result));
     model::StartupTaskState state = model::StartupTaskState_Disabled;
-    result = change(enabled, answer, state);
+    result = carry_out(order, answer, state);
     RoUninitialize();
     if (FAILED(result)) return std::unexpected(static_cast<ErrorCode>(result));
-    return enabled ? startup_result(static_cast<StartupState>(state)) : Result{};
+    return static_cast<StartupState>(state);
+}
+
+// In another thread, because the one of the windows must not wait without a limit. It
+// owns all it uses, so it can end later.
+Found ask(Order order) {
+    try {
+        const auto answer = std::make_shared<Answer>();
+        std::thread([answer, order] {
+            const Found found = carry_out_in_this_thread(order, *answer);
+            {
+                const std::lock_guard lock(answer->mutex);
+                answer->found = found;
+            }
+            SetEvent(answer->ready.get());
+        }).detach();
+        if (WaitForSingleObject(answer->ready.get(), kPatience) != WAIT_OBJECT_0) {
+            answer->abandoned = true;
+            return std::unexpected<ErrorCode>(ERROR_TIMEOUT);
+        }
+        const std::lock_guard lock(answer->mutex);
+        return answer->found;
+    } catch (const std::system_error& error) {
+        return std::unexpected(static_cast<ErrorCode>(error.code().value()));
+    }
 }
 
 }  // namespace
@@ -87,27 +116,15 @@ Result startup_result(StartupState state) {
 }
 
 Result StartupTask::set(bool enabled) {
-    // Another thread, because the one of the windows must not wait without a limit. It
-    // owns all it uses, so it can end later.
-    try {
-        const auto answer = std::make_shared<Answer>();
-        std::thread([answer, enabled] {
-            const Result result = change_in_this_thread(enabled, *answer);
-            {
-                const std::lock_guard lock(answer->mutex);
-                answer->result = result;
-            }
-            SetEvent(answer->ready.get());
-        }).detach();
-        if (WaitForSingleObject(answer->ready.get(), kPatience) != WAIT_OBJECT_0) {
-            answer->abandoned = true;
-            return std::unexpected<ErrorCode>(ERROR_TIMEOUT);
-        }
-        const std::lock_guard lock(answer->mutex);
-        return answer->result;
-    } catch (const std::system_error& error) {
-        return std::unexpected(static_cast<ErrorCode>(error.code().value()));
-    }
+    const Found found = ask(enabled ? Order::turn_on : Order::turn_off);
+    if (!found) return std::unexpected(found.error());
+    return enabled ? startup_result(*found) : Result{};
+}
+
+std::optional<bool> StartupTask::is_on() {
+    const Found found = ask(Order::read);
+    if (!found) return {};
+    return startup_result(*found).has_value();
 }
 
 }  // namespace oa

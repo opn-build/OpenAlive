@@ -21,6 +21,7 @@ App::App(const Environment& environment)
       manual_on_(settings_.start_active),
       notice_(OA_VERSION_STR, std::time(nullptr)) {
     notice_.recall(settings_);
+    if (const auto on = autostart_.is_on()) settings_.start_with_windows = *on;  // ADR 0029
     window_ = std::make_unique<MainWindow>(
         L"OpenAlive " OA_VERSION_WSTR, settings_, lang_,
         WindowEvents{.toggle = [this] {
@@ -193,6 +194,7 @@ Message App::save_settings(const SettingsForm& form) {
     const Lang before = lang_;
     const std::string theme = settings_.theme;
     const Message message = form.save(lang_, settings_, store_, autostart_);
+    if (message.ok) window_->show_saved_autostart();
     if (lang_ != before) window_->retranslate();
     if (settings_.theme != theme) window_->reload_theme();
     publish();

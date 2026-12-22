@@ -299,6 +299,8 @@ void MainWindow::show_saved_theme() {
     reload_theme();
 }
 
+void MainWindow::show_saved_autostart() { set_checked(kAutostart, settings_.start_with_windows); }
+
 const ToneColors& MainWindow::tone() const { return theme_.tones[static_cast<std::size_t>(look_of(status_).tone)]; }
 
 // The frame of the system comes down over the band of the title, so that it keeps its
