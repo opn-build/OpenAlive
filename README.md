@@ -15,7 +15,11 @@
 
 OpenAlive prevents your workstation from going idle by simulating subtle mouse movements and optional keystrokes at configurable intervals — so your status stays green and your screen stays on while you work.
 
-No installation of runtimes required. Single `.exe` — 2.2 MB installer, 0.4 MB portable program, about 3 MB of memory in the tray.
+**Tiny by design.** A single native program, with nothing else to install.
+
+| Portable (.zip) | Installer | Program on disk | Memory in the tray |
+|:---:|:---:|:---:|:---:|
+| **200 KB** | **2.2 MB** | **378 KB** | **~3 MB** |
 
 ---
 
@@ -27,25 +31,21 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 ## Features
 
-- **Mouse activity simulation** — moves the cursor by a configurable number of pixels and returns it to the exact position
-- **Out of your way** — acts only while you are not using the PC, and pauses while the session is locked
-- **Keystroke simulation** — optionally sends a configurable key (e.g. Shift) alongside the mouse movement
-- **Work schedule** — activates only during your configured work hours, overnight shifts included; pauses automatically outside them
-- **Lunch break** — define a lunch window inside your work hours and OpenAlive pauses itself during it
-- **Manual toggle** — enable or disable at any time regardless of the schedule
-- **System tray** — runs silently in the background with an icon that reflects the current state (Active, Inactive, Off hours, Lunch)
-- **Light and dark themes** — the one of Windows or the one you choose, sharp on every monitor
-- **Start with Windows** — optional autostart at login, no admin rights required
-- **Notice of new versions** — optional; it only tells you, and never while the status is Active
+- **Keeps your PC awake** — moves the mouse a few pixels and puts it back; can also press a key
+- **Stays out of your way** — waits while you're using the PC or the session is locked
+- **Follows your schedule** — work hours, night shifts and lunch break
+- **Lives in the tray** — the icon color shows the state, and you can turn it on or off at any time
+- **Starts with Windows** — optional, no admin rights
+- **Light and dark themes**
 - **8 languages** — English, Español, Português (BR), Français, 日本語, 中文 (简体), 한국어, Kreyòl ayisyen
-- **Single instance guard** — launching a second copy shows the existing window instead
+
 
 ---
 
 ## Screenshots
 
 <p align="center">
-  <img src="cpp/captures/window.png" alt="The Status, Schedule, Settings and Support tabs of OpenAlive, in the light and dark themes" />
+  <img src="cpp/captures/window.png" alt="The Status, Schedule and Settings tabs of OpenAlive, in the light and dark themes" />
 </p>
 
 ---
@@ -54,7 +54,7 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 **[⬇ Installer — OpenAlive_Setup_v2.0.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Setup_v2.0.0.exe)** (2.2 MB)
 
-**[⬇ Portable — OpenAlive_Portable_v2.0.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Portable_v2.0.0.zip)** (0.2 MB)
+**[⬇ Portable — OpenAlive_Portable_v2.0.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Portable_v2.0.0.zip)** (200 KB)
 
 Or browse all versions on the [Releases](https://github.com/opn-build/OpenAlive/releases) page, with the SHA-256 of each file. For Windows 10 and 11, 64-bit.
 
@@ -95,6 +95,16 @@ More in [cpp/README.md](cpp/README.md).
 ## Changelog
 
 ### v2.0.0
+
+**Rewritten from Go to native C++23.** Compared with v1.3.0:
+
+| | v1.3.0 | v2.0.0 | Reduction |
+|---|---:|---:|---:|
+| Portable (.zip) | 2.4 MB | 200 KB | 92% |
+| Installer | 3.7 MB | 2.2 MB | 42% |
+| Program on disk | 6.7 MB | 378 KB | 95% |
+| Memory in the tray | 19 MB | ~3 MB | 86% |
+
 - New compact window with a light and a dark theme, sharp on every monitor
 - It waits while you're using the PC, and while the session is locked
 - The cursor goes back to the exact spot, and Scroll Lock, Num Lock and Caps Lock stay as you had them
@@ -103,7 +113,6 @@ More in [cpp/README.md](cpp/README.md).
 - If your settings can't be saved, or Windows rejects the simulated input, the app tells you
 - The installer comes in 8 languages and asks you to close OpenAlive if it's running
 - The tray icon works from the keyboard
-- The program is 0.4 MB and uses about 3 MB of memory in the tray
 
 ### v1.3.0
 - Fix: program icon embedded again in the compiled binary (`build_release.sh` was missing the `goversioninfo -icon` flag)
@@ -130,7 +139,10 @@ More in [cpp/README.md](cpp/README.md).
 
 ## Privacy
 
-OpenAlive runs entirely on your machine. It sends no telemetry and stores no personal data. The only network request is the optional notice of new versions: when it is on, it asks GitHub for the latest release at most once a day, never while the status is Active, and GitHub sees your IP address and the version of the app. The portable version comes with it off; the installer lets you choose. It never downloads or installs anything. All configuration is saved locally in `config.json`, next to the executable — so a portable copy stays fully self-contained.
+No telemetry, no accounts, no personal data. Your settings stay in `config.json`, next to the program.
+
+The only time it goes online is the optional notice of new versions: it asks GitHub once a day at most, and never downloads or installs anything.
+
 
 ---
 
@@ -142,4 +154,4 @@ OpenAlive runs entirely on your machine. It sends no telemetry and stores no per
 
 ## Donate ❤️
 
-[Support OpenAlive on Ko-fi](https://ko-fi.com/openalive)
+<a href='https://ko-fi.com/J5D821HO3O' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>

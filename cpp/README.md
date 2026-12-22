@@ -3,7 +3,7 @@
 The application since version 2.0.0, with its installer and portable zip
 (`tools/package.sh`). See the [migration plan](../docs/MIGRATION.md) for how it was made.
 
-![The four tabs in both themes](captures/window.png)
+![The Status, Schedule and Settings tabs in both themes](captures/window.png)
 
 | Folder | Content |
 |---|---|
