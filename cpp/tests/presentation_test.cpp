@@ -13,6 +13,7 @@ using namespace oa;
 
 Settings scheduled() {
     Settings settings;
+    settings.work_start = "08:00";
     settings.schedule_enabled = true;
     return settings;
 }
@@ -90,6 +91,148 @@ TEST(Presentation, KeyNames) {  // ADR 0017
         EXPECT_EQ(key_label(Lang::es, key), key_label(Lang::en, key));
     EXPECT_EQ(key_label(Lang::ja, Key::ctrl), "Ctrl");
     EXPECT_EQ(key_label(Lang::ja, Key::f16), "F16");
+}
+
+// ADR 0022: green, red, and amber for the pauses of the schedule, as in v1.3.0.
+TEST(StatusCard, HasAToneAndATitle) {
+    const auto check = [](Status status, Tone tone, const char* en, const char* es) {
+        const StatusLook look = look_of(status);
+        EXPECT_EQ(look.tone, tone) << en;
+        EXPECT_EQ(text(Lang::en, look.title), en);
+        EXPECT_EQ(text(Lang::es, look.title), es);
+    };
+    check(Status::active, Tone::green, "Active", "Activo");
+    check(Status::manual_off, Tone::red, "Inactive", "Inactivo");
+    check(Status::outside_hours, Tone::orange, "Off hours", "Fuera de horario");
+    check(Status::lunch, Tone::orange, "Lunch", "Almuerzo");
+}
+
+// ADR 0023: the sun sets after the work hours and rises before them.
+TEST(StatusCard, HasAGlyphForEachStatus) {
+    Settings settings = scheduled();  // 08:00-18:00
+    EXPECT_EQ(glyph_of(Status::active, settings, 600), Glyph::pulse);
+    EXPECT_EQ(glyph_of(Status::manual_off, settings, 600), Glyph::flat);
+    EXPECT_EQ(glyph_of(Status::lunch, settings, 13 * 60 + 10), Glyph::flat);
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 19 * 60), Glyph::sunset);
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 23 * 60 + 59), Glyph::sunset);
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 0), Glyph::sunrise);
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 7 * 60 + 59), Glyph::sunrise);
+    // Overnight, 22:00-06:00: the nearer end decides.
+    settings.work_start = "22:00";
+    settings.work_end = "06:00";
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 7 * 60), Glyph::sunset);
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 21 * 60), Glyph::sunrise);
+    // Without times it can read, the sun just sets.
+    settings.work_start = "x";
+    EXPECT_EQ(glyph_of(Status::outside_hours, settings, 600), Glyph::sunset);
+}
+
+TEST(StatusCard, SplitsTheNextEventFromTheTimeLeft) {
+    using Kind = NextEvent::Kind;
+    EXPECT_EQ(event_view(Lang::en, {Kind::work_ends, 38}), (EventView{"Work ends", "in 38 min"}));
+    EXPECT_EQ(event_view(Lang::en, {Kind::work_starts, 90}), (EventView{"Work starts", "in 1h 30m"}));
+    EXPECT_EQ(event_view(Lang::es, {Kind::work_ends, 38}), (EventView{"Fin laboral", "en 38 min"}));
+    EXPECT_EQ(event_view(Lang::es, {Kind::lunch_starts, 5}), (EventView{"Almuerzo", "en 5 min"}));
+    EXPECT_EQ(event_view(Lang::es, {Kind::lunch_ends, 60}), (EventView{"Fin almuerzo", "en 1h 0m"}));
+    EXPECT_EQ(event_view(Lang::en, {Kind::switched_off}), (EventView{"No event", "manual OFF"}));
+    EXPECT_EQ(event_view(Lang::es, {Kind::switched_off}), (EventView{"Sin evento", "OFF manual"}));
+    EXPECT_EQ(event_view(Lang::en, {Kind::no_schedule}), (EventView{"No active schedule", ""}));
+    EXPECT_EQ(event_view(Lang::en, {Kind::unknown}), (EventView{"\u2014", ""}));
+}
+
+TEST(StatusCard, TitleAndChipSayWhatTheLogSays) {
+    using Kind = NextEvent::Kind;
+    for (const Lang lang : {Lang::es, Lang::en, Lang::pt_br, Lang::fr, Lang::ht}) {
+        for (const Kind kind : {Kind::work_starts, Kind::work_ends, Kind::lunch_starts, Kind::lunch_ends}) {
+            for (const int minutes : {7, 125}) {
+                const EventView view = event_view(lang, {kind, minutes});
+                EXPECT_EQ(view.title + " " + view.chip, next_event_text(lang, {kind, minutes}));
+            }
+        }
+    }
+}
+
+TEST(DayBar, ShowsTheWorkHoursGoneLunchAndNow) {
+    const auto bar = day_bar(scheduled(), 17 * 60 + 22);  // 08:00-18:00, lunch 13:00-14:00
+    ASSERT_TRUE(bar);
+    EXPECT_NEAR(bar->progress, 562.0 / 600, 1e-9);
+    ASSERT_TRUE(bar->now);
+    EXPECT_NEAR(*bar->now, 562.0 / 600, 1e-9);
+    ASSERT_TRUE(bar->lunch);
+    EXPECT_NEAR(bar->lunch->first, 0.5, 1e-9);
+    EXPECT_NEAR(bar->lunch->second, 0.6, 1e-9);
+}
+
+TEST(DayBar, HasNoMarkOutsideTheWorkHours) {
+    const auto before = day_bar(scheduled(), 7 * 60);
+    ASSERT_TRUE(before);
+    EXPECT_EQ(before->progress, 0);
+    EXPECT_FALSE(before->now);
+    const auto after = day_bar(scheduled(), 19 * 60);
+    ASSERT_TRUE(after);
+    EXPECT_EQ(after->progress, 1);
+    EXPECT_FALSE(after->now);
+    const auto at_end = day_bar(scheduled(), 18 * 60);
+    ASSERT_TRUE(at_end && at_end->now);
+    EXPECT_EQ(*at_end->now, 1);
+}
+
+TEST(DayBar, LeavesOutTheLunchWhenOffOrOutside) {
+    Settings settings = scheduled();
+    settings.lunch_enabled = false;
+    EXPECT_FALSE(day_bar(settings, 600)->lunch);
+    settings.lunch_enabled = true;
+    settings.lunch_start = "19:00";
+    settings.lunch_end = "20:00";
+    EXPECT_FALSE(day_bar(settings, 600)->lunch);
+    settings.lunch_start = "17:30";
+    settings.lunch_end = "18:30";
+    const auto bar = day_bar(settings, 600);
+    ASSERT_TRUE(bar->lunch);
+    EXPECT_NEAR(bar->lunch->first, 570.0 / 600, 1e-9);
+    EXPECT_EQ(bar->lunch->second, 1);
+}
+
+TEST(DayBar, IsHiddenWithoutAScheduleItCanDraw) {
+    Settings settings = scheduled();
+    settings.schedule_enabled = false;
+    EXPECT_FALSE(day_bar(settings, 600));
+    settings = scheduled();
+    settings.work_start = "22:00";  // overnight (ADR 0008)
+    settings.work_end = "06:00";
+    EXPECT_FALSE(day_bar(settings, 600));
+    settings.work_start = "08:00";
+    settings.work_end = "08:00";
+    EXPECT_FALSE(day_bar(settings, 600));
+    settings.work_end = "nope";
+    EXPECT_FALSE(day_bar(settings, 600));
+}
+
+TEST(Presentation, WritesTheLegendOfTheBar) {
+    EXPECT_EQ(legend(Lang::en, "sched.label_work", "08:00", "18:00"), "Work 08:00\u201318:00");
+    EXPECT_EQ(legend(Lang::es, "sched.label_lunch", "13:00", "14:00"), "Almuerzo 13:00\u201314:00");
+}
+
+TEST(Presentation, SplitsALogLineIntoTimeAndMessage) {
+    EXPECT_EQ(split_log("[08:05:09] Mouse \u00b125px"), (LogLine{"[08:05:09]", "Mouse \u00b125px"}));
+    EXPECT_EQ(split_log(""), (LogLine{"", ""}));
+    EXPECT_EQ(split_log("no time"), (LogLine{"", "no time"}));
+}
+
+TEST(Presentation, SplitsTheLinkOfTheSupportText) {  // ADR 0022
+    EXPECT_EQ(split_link("Free and <a href=\"https://x.org/l\">open source</a>.\nThanks!"),
+              (LinkedText{"Free and ", "open source", "https://x.org/l", ". Thanks!"}));
+    EXPECT_EQ(split_link("No link\nhere"), (LinkedText{"No link here", "", "", ""}));
+    const LinkedText support = split_link(text(Lang::en, "support.body"));
+    EXPECT_EQ(support.link, "open source");
+    EXPECT_EQ(support.url, "https://github.com/opn-build/OpenAlive/blob/main/LICENSE");
+    EXPECT_EQ(support.before + support.link + support.after,
+              "OpenAlive is free and open source. If useful, a voluntary contribution is welcome. Thank you for your support!");
+    const LinkedText japanese = split_link(text(Lang::ja, "support.body"));
+    EXPECT_EQ(japanese.after, "\u3067\u3059\u3002\u3054\u652f\u63f4\u306f\u4efb\u610f\u306e\u5bc4\u4ed8\u3068\u3057\u3066"
+                              "\u6b53\u8fce\u3044\u305f\u3057\u307e\u3059\u3002\u3042\u308a\u304c\u3068\u3046"
+                              "\u3054\u3056\u3044\u307e\u3059\uff01");
+    EXPECT_NE(split_link(text(Lang::ko, "support.body")).after.find(" "), std::string::npos);
 }
 
 TEST(ScheduleForm, StartsUnchanged) {
@@ -174,7 +317,7 @@ TEST(ScheduleForm, AcceptsOvernightHours) {
             ScheduleForm{true, "22:00", "06:00", true, c.lunch_start, c.lunch_end}.apply(Lang::en, settings);
         EXPECT_EQ(message.text, c.error ? std::string("\u2715 ") + c.error : "\u2713 Schedule saved")
             << c.lunch_start;
-        EXPECT_EQ(settings.work_start, c.error ? "08:00" : "22:00");
+        EXPECT_EQ(settings.work_start, c.error ? Settings{}.work_start : "22:00");
     }
 }
 

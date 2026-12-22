@@ -37,11 +37,13 @@ std::wstring executable_path() {
     }
 }
 
-ConfigFile::ConfigFile() {
-    path_ = executable_path();
-    path_.resize(path_.rfind(L'\\') + 1);
-    path_ += L"config.json";
+std::wstring path_beside_program(const wchar_t* name) {
+    std::wstring path = executable_path();
+    path.resize(path.rfind(L'\\') + 1);
+    return path + name;
 }
+
+ConfigFile::ConfigFile() : path_(path_beside_program(L"config.json")) {}
 
 std::expected<std::optional<std::string>, ErrorCode> ConfigFile::read() {
     const File file(CreateFileW(path_.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
@@ -71,6 +73,11 @@ Result ConfigFile::write(std::string_view text) {
 
 Result ConfigFile::keep_copy() {
     if (!CopyFileW(path_.c_str(), (path_ + L".damaged").c_str(), FALSE)) return last_error();
+    return {};
+}
+
+Result ConfigFile::remove() {
+    if (!DeleteFileW(path_.c_str())) return last_error();
     return {};
 }
 

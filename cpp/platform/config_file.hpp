@@ -7,6 +7,8 @@ namespace oa {
 
 // Full path of this program.
 std::wstring executable_path();
+// Of a file in the folder of this program.
+std::wstring path_beside_program(const wchar_t* name);
 
 class ConfigFile : public SettingsStorage {
 public:
@@ -19,6 +21,7 @@ public:
     Result write(std::string_view text) override;
     // To config.json.damaged, which replaces an earlier one.
     Result keep_copy() override;
+    Result remove();
 
 private:
     std::wstring path_;

@@ -19,7 +19,7 @@ int dpi_of(HWND window) {
     return dpi;
 }
 
-SIZE window_size(HWND window, SIZE client, int dpi) {
+RECT window_frame(HWND window, SIZE client, int dpi) {
     static const auto adjust = user32<BOOL(WINAPI*)(RECT*, DWORD, BOOL, DWORD, UINT)>("AdjustWindowRectExForDpi");
     const auto style = static_cast<DWORD>(GetWindowLongW(window, GWL_STYLE));
     const auto extended = static_cast<DWORD>(GetWindowLongW(window, GWL_EXSTYLE));
@@ -28,6 +28,11 @@ SIZE window_size(HWND window, SIZE client, int dpi) {
         adjust(&r, style, FALSE, extended, static_cast<UINT>(dpi));
     else
         AdjustWindowRectEx(&r, style, FALSE, extended);
+    return r;
+}
+
+SIZE window_size(HWND window, SIZE client, int dpi) {
+    const RECT r = window_frame(window, client, dpi);
     return {r.right - r.left, r.bottom - r.top};
 }
 

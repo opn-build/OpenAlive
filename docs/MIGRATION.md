@@ -36,7 +36,7 @@ in the same session.
 | 2. Core (done) | `config`, `schedule`, `i18n`, `engine`, `presentation` | Ported and new tests pass |
 | 3. Platform (done, except the checks by hand listed in [cpp/README.md](../cpp/README.md)) | `winput`, `autostart`, `single_instance`, `timer_thread`, `config_file`, `tray` | Contracts checked against v1.3.0 |
 | 4. Window (done, with the same exception) | The four tabs, in 8 languages | All `W` entries in the matrix accepted |
-| 5. Distribution | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
+| 5. Distribution (built; the checks of the last column are missing) | Installer and portable zip | Upgrade over v1.3.0 works, clean Windows 10 works |
 | 6. Parity review | Whole matrix, measurements, long run | Owner decides whether to move production, in a new ADR |
 
 ### Prototype rules
@@ -108,11 +108,22 @@ reproduce v1.3.0.
   ([ADR 0019](adr/0019-report-real-language-changes.md)).
 - **Approved, not defects of v1.3.0:** the Support tab opens Ko-fi instead of PayPal
   ([ADR 0020](adr/0020-support-on-ko-fi.md)), and the theme can be chosen
-  ([ADR 0021](adr/0021-choose-the-theme.md)).
-- PD-18 and the installer part of PD-17 are open.
+  ([ADR 0021](adr/0021-choose-the-theme.md)). The window is compact, with the same
+  size for its four tabs ([ADR 0022](adr/0022-compact-window.md)). Interface 2.0.0:
+  version in a title bar of its own, orange off-hours, animated console and a drawn
+  tray menu ([ADR 0023](adr/0023-interface-2-0-0.md)).
+- **PD-18 and the installer part of PD-17 are approved**: 8 languages, a check for a
+  running copy and links to this repository ([ADR 0026](adr/0026-installer.md)).
+- **Approved from v1.4.0:** the notice of new versions, optional and never while active
+  ([ADR 0025](adr/0025-new-version-notice.md)). It has a card of its own in the Support
+  tab ([ADR 0027](adr/0027-update-notice-card.md)).
+- **Approved default:** work starts at 09:00, not 08:00
+  ([ADR 0028](adr/0028-default-work-hours.md)).
+- **There will be no new versions in Go** ([ADR 0024](adr/0024-cpp-is-the-product.md)).
+  v1.3.0 stays the reference. Version 2.0.0 is published.
 
 ## Safety
 
 - The Go code, `main`, existing branches and releases stay as they are.
-- Go keeps shipping until the decision in phase 6.
+- v1.3.0 stays published until 2.0.0 is approved.
 - Nothing is pushed or released without approval.

@@ -48,8 +48,8 @@ public static class U {
 }
 '@
 # The numbers of ControlId in platform/ui/main_window.hpp.
-$id = @{ tabs = 100; badge = 101; next = 102; log = 104; workStart = 108; saveSchedule = 117; scheduleMessage = 118
-         pixels = 121; key = 127; language = 130; autostart = 133; theme = 136; saveSettings = 137; settingsMessage = 138 }
+$id = @{ tabs = 100; themeToggle = 101; badge = 102; next = 103; log = 104; workStart = 108; saveSchedule = 117; scheduleMessage = 118
+         pixels = 121; key = 126; language = 129; autostart = 133; theme = 131; saveSettings = 135; settingsMessage = 136; updateCheck = 141 }
 $dir = Join-Path $env:TEMP ('openalive-shell-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $dir | Out-Null
 $shell = Join-Path $dir 'shell.exe'; Copy-Item $Exe $shell
@@ -89,12 +89,12 @@ try {
 
   # Keyboard
   $seen = foreach ($i in 1..3) { [U]::FocusId($main); [U]::Key($main, 9); Start-Sleep -Milliseconds 150 }
-  Check ("$seen" -eq '100 101 100') "keyboard: Tab goes through the status page ($seen)"
-  if ([U]::FocusId($main) -ne 101) { [U]::Key($main, 9); Start-Sleep -Milliseconds 150 }
+  Check ("$seen" -eq '100 101 102') "keyboard: Tab goes through the status page ($seen)"
+  foreach ($i in 1..3) { if ([U]::FocusId($main) -eq 102) { break }; [U]::Key($main, 9); Start-Sleep -Milliseconds 150 }
   [U]::Key($main, 13); Start-Sleep -Milliseconds 300
-  Check ((Text 'badge') -match 'ACTIVE' -and (Text 'log') -match 'Manual toggle . Active') 'keyboard: Enter on the button switches the app on'
+  Check ((Text 'badge') -ceq 'Active' -and (Text 'log') -match 'Manual toggle . Active') 'keyboard: Enter on the button switches the app on'
   Click 'badge'; Start-Sleep -Milliseconds 200
-  Check ((Text 'badge') -match 'INACTIVE') 'mouse: the button switches it off'
+  Check ((Text 'badge') -ceq 'Inactive') 'mouse: the button switches it off'
 
   # Settings
   Tab 0x27; Tab 0x27
@@ -108,9 +108,13 @@ try {
   Check ((Get-ItemProperty $key).OpenAlive -eq "`"$shell`"") 'autostart: written when saving it on'
   $null = [U]::SendMessage((Item 'language'), 0x14E, [IntPtr]0, [IntPtr]0); Click 'saveSettings'
   Check ((Text 'settingsMessage') -match 'Idioma aplicado' -and (Text 'saveSettings') -match 'Guardar') 'settings: the language changes at once'
-  foreach ($t in @(@(2, 'dark', 0x202020), @(1, 'light', 0xF3F3F3), @(2, 'dark', 0x202020))) {
+  foreach ($t in @(@(2, 'dark', 0x181B16), @(1, 'light', 0xF5F6F4), @(2, 'dark', 0x181B16))) {
     $null = [U]::SendMessage((Item 'theme'), 0x14E, [IntPtr]$t[0], [IntPtr]0); Click 'saveSettings'; Start-Sleep -Milliseconds 200
     Check ((Saved).theme -eq $t[1] -and [U]::Background($main) -eq $t[2]) "theme: $($t[1]) is saved and used at once" }
+  foreach ($t in @(@('light', 1, 0xF5F6F4), @('dark', 2, 0x181B16))) {
+    Click 'themeToggle'; Start-Sleep -Milliseconds 200
+    $choice = [U]::SendMessage((Item 'theme'), 0x147, [IntPtr]0, [IntPtr]0).ToInt32()
+    Check ((Saved).theme -eq $t[0] -and $choice -eq $t[1] -and [U]::Background($main) -eq $t[2]) "theme: the button by the tabs saves $($t[0]) and the form shows it" }
   Set-ItemProperty $config IsReadOnly $true
   Click 'autostart'; Click 'saveSettings'
   Check ((Text 'settingsMessage') -match 'No se pudo guardar.*5') "settings: a read-only file is reported"
@@ -157,7 +161,7 @@ try {
 
   # On
   Open @{ start_active = $true; mouse_interval_seconds = 5; minimize_on_close = $true; theme = 'dark' }
-  Check (Until { [U]::Background($main) -eq 0x202020 }) 'theme: dark from the start'
+  Check (Until { [U]::Background($main) -eq 0x181B16 }) 'theme: dark from the start'
   Check (Until { (Actions) -eq 1 } 8000) 'on: the first action is in the log'
   $first = Text 'log'
   Tray 0x205; $null = Until { Has '#32768' }
@@ -166,12 +170,29 @@ try {
   Tab 0x27; [U]::Type((Item 'workStart'), '07:00'); Tab 0x25; $null = Until { Has '#32770' }
   $before = Text 'log'
   Check ((Until { (Text 'log') -ne $before } 8000) -and (Has '#32770')) 'on: actions continue while the app asks'
-  Answer 6
+  Answer 6; Start-Sleep -Milliseconds 300
   Check ((Saved).work_start -eq '07:00' -and (Selected) -eq 0) 'unsaved: Yes saves and changes the tab'
   Check (-not (Saved).tray_hint_shown) 'balloon: not shown yet'
-  Close; $null = Until { -not (Visible) }
+  Close; $null = Until { -not (Visible) }; Start-Sleep 1  # reading at once could keep the app from replacing the file
   Check (Until { (Saved).tray_hint_shown }) 'balloon: shown once and remembered'
   Host 0x12; Check ($p.WaitForExit(5000) -and $p.ExitCode -eq 0) 'it closes while on'
+
+  # The choices of the installer, and the notice of new versions (ADR 0025 and 0026)
+  function Release([string]$tag) { "{`"tag_name`":`"$tag`",`"html_url`":`"https://github.com/opn-build/OpenAlive/releases/tag/$tag`"}" | Set-Content (Join-Path $dir 'release.json') -Encoding ASCII }
+  Release 'v9.0.0'
+  '{"language":"es","update_check":true}' | Set-Content (Join-Path $dir 'setup.json') -Encoding ASCII
+  Open @{ start_active = $true; mouse_interval_seconds = 5; language = 'en' }
+  Check ((Saved).language -eq 'es' -and (Saved).update_check -and -not (Test-Path (Join-Path $dir 'setup.json'))) 'installer: its choices are saved and setup.json is deleted'
+  Check ((Text 'updateCheck') -match '^Avisarme cuando') 'installer: the app is in its language'
+  Click 'updateCheck'; $off = -not (Saved).update_check; Click 'updateCheck'; Start-Sleep 2
+  Check ($off -and (Saved).update_check) 'updates: the option is saved at once'
+  Check ((Saved).update_checked -eq 0 -and -not (Saved).update_notified) 'updates: nothing is asked while active'
+  Click 'badge'; Start-Sleep 1  # reading the file at the same time would keep the app from replacing it
+  Check ((Saved).update_notified -eq 'v9.0.0' -and (Saved).update_checked -gt 0) 'updates: asks and tells when it stops being active'
+  $asked = (Saved).update_checked; Release 'v9.1.0'; Start-Sleep 1
+  Click 'updateCheck'; Click 'updateCheck'; Start-Sleep 1
+  Check ((Saved).update_checked -eq $asked -and (Saved).update_notified -eq 'v9.0.0') 'updates: not asked again the same day'
+  Host 0x12; $null = $p.WaitForExit(5000)
 } finally {
   if ($p -and -not $p.HasExited) { $p.Kill(); $null = $p.WaitForExit(2000) }
   Remove-Item $key -Recurse -ErrorAction Ignore

@@ -1,17 +1,28 @@
 #include "app/app.hpp"
 
+#include "core/version.h"
+
 #include <shellapi.h>
 
+#include <ctime>
+
 namespace oa {
+namespace {
+
+void open_page(const std::wstring& url) { ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL); }
+
+}  // namespace
 
 App::App(const Environment& environment)
     : autostart_(environment.autostart),
       store_(environment.storage),
       settings_(store_.load()),
       lang_(language_or_english(settings_.language)),
-      manual_on_(settings_.start_active) {
+      manual_on_(settings_.start_active),
+      notice_(OA_VERSION_STR, std::time(nullptr)) {
+    notice_.recall(settings_);
     window_ = std::make_unique<MainWindow>(
-        L"OpenAlive " OPENALIVE_VERSION, settings_, lang_,
+        L"OpenAlive " OA_VERSION_WSTR, settings_, lang_,
         WindowEvents{.toggle = [this] {
                          toggle();
                          window_->add_log(toggle_text(lang_, status()));
@@ -25,10 +36,9 @@ App::App(const Environment& environment)
                              if (host_->tray().is_present()) hide();
                          },
                      .close = [this] { close(); },
-                     .open_url =
-                         [](const std::wstring& url) {
-                             ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-                         }});
+                     .open_url = open_page,
+                     .toggle_theme = [this] { toggle_theme(); },
+                     .update_check = [this](bool on) { set_update_check(on); }});
     host_ = std::make_unique<HostWindow>(
         environment.host_class,
         HostEvents{.command = [this](TrayCommand command) { on_tray(command); },
@@ -37,7 +47,11 @@ App::App(const Environment& environment)
                        [this] {
                            if (thread_) thread_->wake();
                            refresh();
-                       }});
+                           look_for_update();  // the PC may have slept for days
+                       },
+                   .update_answered = [this] { on_update_answer(); },
+                   .update_due = [this] { look_for_update(); }});
+    update_check_ = std::make_unique<UpdateCheck>(environment.fetch, host_->handle(), HostWindow::kUpdateMessage);
     sink_ = std::make_unique<PostingSink>(host_->handle(), HostWindow::kEngineMessage);
     thread_ = std::make_unique<TimerThread>(engine_clock_, environment.input, *sink_, TimerThread::Inputs{settings_, manual_on_});
 }
@@ -47,6 +61,7 @@ App::~App() {
 }
 
 void App::run() {
+    look_for_update();
     window_->show();
     MSG message;
     while (GetMessageW(&message, nullptr, 0, 0) > 0) {
@@ -60,8 +75,13 @@ Status App::status() { return status_at(settings_, manual_on_, clock_.minute_of_
 
 void App::refresh() {
     const Status now = status();
-    window_->update(now, next_event_text(lang_, next_event(settings_, now, clock_)));
-    host_->tray().update(lang_, now);
+    window_->update(now, next_event(settings_, now, clock_), clock_.minute_of_day());
+    host_->tray().update(lang_, now, window_->theme());
+    if (last_status_ && *last_status_ != now) {
+        last_status_ = now;
+        look_for_update();  // nothing of this happens while active (ADR 0025)
+    }
+    last_status_ = now;
 }
 
 void App::publish() {
@@ -109,6 +129,9 @@ void App::on_tray(TrayCommand command) {
         case TrayCommand::exit:
             quit();
             break;
+        case TrayCommand::download:
+            if (const auto& release = notice_.available()) open_page(to_wide(release->url));
+            break;
     }
 }
 
@@ -122,6 +145,47 @@ Message App::save_schedule(const ScheduleForm& form) {
     const Message message = form.save(lang_, settings_, store_);
     publish();
     return message;
+}
+
+// The button by the tabs saves the theme at once, apart from the form (ADR 0022). If the
+// file cannot be written, the theme still lasts until the app closes; there is no form
+// to report it in.
+void App::toggle_theme() {
+    settings_.theme = window_->is_dark() ? "light" : "dark";
+    (void)store_.save(settings_);
+    window_->show_saved_theme();
+    refresh();  // the tray menu follows the theme
+}
+
+// Saved at once. If the file cannot be written it still lasts until the app closes, and
+// the console tells.
+void App::set_update_check(bool on) {
+    settings_.update_check = on;
+    if (on) notice_.turned_on();
+    if (const Result saved = store_.save(settings_); !saved)
+        window_->add_log(text(lang_, "settings.err_save", {{"code", std::to_string(saved.error())}}));
+    look_for_update();
+}
+
+void App::look_for_update() {
+    if (!update_check_) return;
+    const auto& release = notice_.available();
+    host_->tray().offer(settings_.update_check && release ? release->tag : "");
+    const std::int64_t now = std::time(nullptr);
+    const UpdateNotice::Step step = notice_.next(settings_, status(), now);
+    if (step.notify && host_->tray().notify_update()) {
+        settings_.update_notified = *step.notify;
+        (void)store_.save(settings_);  // if it fails, the balloon appears again in the next run
+    }
+    if (step.check && !update_check_->start()) notice_.finish(settings_, std::nullopt, now);
+    host_->wait_for_update(static_cast<UINT>(step.again.value_or(0) * 1000));
+}
+
+void App::on_update_answer() {
+    const std::int64_t before = settings_.update_checked;
+    notice_.finish(settings_, update_check_->take(), std::time(nullptr));
+    if (settings_.update_checked != before) (void)store_.save(settings_);
+    look_for_update();
 }
 
 Message App::save_settings(const SettingsForm& form) {

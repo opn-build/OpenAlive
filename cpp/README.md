@@ -1,7 +1,7 @@
 # OpenAlive in C++23
 
-Work in progress, see the [migration plan](../docs/MIGRATION.md). The application is
-complete, with the version `dev`; the installer and the release are missing.
+The application since version 2.0.0, with its installer and portable zip
+(`tools/package.sh`). See the [migration plan](../docs/MIGRATION.md) for how it was made.
 
 ![The four tabs in both themes](captures/window.png)
 
@@ -48,6 +48,7 @@ window code. Its tests come from reading it; the next event text is the exceptio
 | `window_test` | The real window, hidden: forms, unsaved changes, and that every text fits in 8 languages and 4 scalings. Part of the build | No |
 | `shell` with `tools/behavior.ps1` | The whole application: keyboard, settings file, autostart, tray, second instance, activity with a menu or a question open, and no growth after 100 repetitions | No |
 | `shell` with `tools/capture.ps1` | Pictures of each tab, by language and theme | No |
+| `real_update_check` | Asks GitHub for the latest release, for real | No |
 | `real_input_check --send` | Cursor, lock keys and engine with real input, 45 s. `--send-moves` only moves the mouse, 5 s. **Nobody may use the PC** | Yes |
 
 `shell` is the same application with its own mutex, registry key and `config.json`.

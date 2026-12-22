@@ -9,7 +9,8 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(core_test
-  config_test.cpp engine_test.cpp i18n_test.cpp json_test.cpp presentation_test.cpp schedule_test.cpp settings_store_test.cpp)
+  config_test.cpp engine_test.cpp i18n_test.cpp json_test.cpp presentation_test.cpp schedule_test.cpp settings_store_test.cpp
+  update_test.cpp)
 target_compile_definitions(core_test PRIVATE
   GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden"
   GO_STRINGS="${PROJECT_SOURCE_DIR}/../internal/i18n/strings.json")
@@ -29,6 +30,10 @@ set_tests_properties(core platform window PROPERTIES TIMEOUT 60)
 
 add_executable(shell WIN32 shell.cpp ${PROJECT_SOURCE_DIR}/app/app.rc ${PROJECT_SOURCE_DIR}/app/app.manifest)
 target_link_libraries(shell PRIVATE app)
+
+# Asks GitHub for real, so it is never run by the tests.
+add_executable(real_update_check real_update_check.cpp)
+target_link_libraries(real_update_check PRIVATE app)
 
 # Sends real input, so it is never run by the tests.
 add_executable(real_input_check real_input_check.cpp)

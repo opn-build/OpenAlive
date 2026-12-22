@@ -72,4 +72,40 @@ TEST(SettingsStore, DoesNotOverwriteWithoutTheCopy) {
     EXPECT_EQ(storage.copy, "{");
 }
 
+// ADR 0026: the choices made in the installer.
+TEST(SettingsStore, TakesTheChoicesOfTheInstaller) {
+    FakeStorage storage, setup;
+    storage.text = R"({"mouse_move_pixels":7,"language":"es"})";
+    EXPECT_FALSE(SettingsStore(storage).take_setup(setup));  // no file
+    setup.text = "\xEF\xBB\xBF{\"language\":\"pt-BR\",\"update_check\":true,\"mouse_move_pixels\":9}";
+    EXPECT_TRUE(SettingsStore(storage).take_setup(setup));
+    const Settings settings = SettingsStore(storage).load();
+    EXPECT_EQ(settings.language, "pt-BR");
+    EXPECT_TRUE(settings.update_check);
+    EXPECT_EQ(settings.mouse_move_pixels, 7);
+}
+
+TEST(SettingsStore, IgnoresADamagedFileOfTheInstaller) {
+    for (const char* damaged : {"", "{", "[]", R"({"language":"xx","update_check":1})"}) {
+        FakeStorage storage, setup;
+        storage.text = R"({"language":"es"})";
+        setup.text = damaged;
+        EXPECT_TRUE(SettingsStore(storage).take_setup(setup)) << damaged;
+        EXPECT_EQ(storage.text, R"({"language":"es"})") << damaged;
+    }
+}
+
+TEST(SettingsStore, KeepsTheChoicesOfTheInstallerUntilTheyAreSaved) {
+    FakeStorage storage, setup;
+    setup.text = R"({"language":"fr"})";
+    storage.write_result = std::unexpected(5u);
+    EXPECT_FALSE(SettingsStore(storage).take_setup(setup));
+    storage.write_result = {};
+    setup.read_error = 32;
+    EXPECT_FALSE(SettingsStore(storage).take_setup(setup));
+    setup.read_error.reset();
+    EXPECT_TRUE(SettingsStore(storage).take_setup(setup));
+    EXPECT_EQ(SettingsStore(storage).load().language, "fr");
+}
+
 }  // namespace

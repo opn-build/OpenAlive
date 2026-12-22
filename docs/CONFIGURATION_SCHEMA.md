@@ -10,7 +10,7 @@ file is created by the first save, not at startup.
 
 | Key | Type | Default | Limits in the UI | Notes |
 |---|---|---|---|---|
-| `work_start` | string | `"08:00"` | `HH:MM` | Before `work_end` |
+| `work_start` | string | `"08:00"` | `HH:MM` | Before `work_end`. `"09:00"` in the C++ build ([ADR 0028](adr/0028-default-work-hours.md)) |
 | `work_end` | string | `"18:00"` | `HH:MM` | Inclusive |
 | `lunch_start` | string | `"13:00"` | `HH:MM` | Within work hours |
 | `lunch_end` | string | `"14:00"` | `HH:MM` | Inclusive |
@@ -26,9 +26,19 @@ file is created by the first save, not at startup.
 | `language` | string | `""` | 8 codes | Empty or unknown means English |
 | `tray_hint_shown` | boolean | `false` | not shown | Set after the first tray balloon |
 
-The C++ build adds one key, always last: `theme`, a string with `"system"` (the
-default), `"light"` or `"dark"` ([ADR 0021](adr/0021-choose-the-theme.md)). v1.3.0
-ignores it and drops it when saving.
+The C++ build adds four keys, always last. v1.3.0 ignores them and drops them when
+saving.
+
+| Key | Type | Default | Notes |
+|---|---|---|---|
+| `theme` | string | `"system"` | Or `"light"` or `"dark"` ([ADR 0021](adr/0021-choose-the-theme.md)) |
+| `update_check` | boolean | `false` | The notice of new versions ([ADR 0025](adr/0025-new-version-notice.md)) |
+| `update_notified` | string | `""` | Last version told about |
+| `update_checked` | integer | `0` | Last answer of GitHub, in seconds since 1970 |
+
+The installer leaves its choices in `setup.json`, in the same folder:
+`{"language":"es","update_check":true}`. The app applies them at the next start and
+deletes the file ([ADR 0026](adr/0026-installer.md)).
 
 ### Loading
 
@@ -55,7 +65,7 @@ copy of a damaged file as `config.json.damaged` before the next save
 
 ### Saving
 
-All 15 keys, in the order of the table (then `theme` in the C++ build), as UTF-8 without BOM, with two-space
+All 15 keys, in the order of the table (then the four of the C++ build), as UTF-8 without BOM, with two-space
 indentation, line feeds and no final newline. The file is overwritten in place; the
 C++ build replaces it with a complete new one.
 

@@ -305,12 +305,14 @@ TEST(Engine, WakesOnlyForActions) {
 TEST(Engine, SleepsUntilTheScheduleChanges) {
     Harness h(19h);
     h.settings.schedule_enabled = true;
+    h.settings.work_start = "08:00";
     EXPECT_EQ(h.engine.run(h.settings, true), 13h);
 }
 
 TEST(Engine, RecomputesAfterTheClockChanges) {
     Harness h(19h);
     h.settings.schedule_enabled = true;
+    h.settings.work_start = "08:00";
     h.at(10s, [](Harness& t) { t.clock.set_local(9h), t.engine.notify(); });
     h.run_until(20s);
     const auto statuses = h.of<oa::StatusChanged>();
@@ -323,6 +325,7 @@ TEST(Engine, RecomputesAfterTheClockChanges) {
 TEST(Engine, ChecksAgainIfItWokeTooEarlyForAScheduleChange) {
     Harness h(7h + 59min + 50s);
     h.settings.schedule_enabled = true;
+    h.settings.work_start = "08:00";
     h.at(9s, [](Harness& t) { t.clock.set_local(7h + 59min + 58500ms); });
     h.run_until(14s);
     ASSERT_EQ(h.of<oa::StatusChanged>().size(), 2u);

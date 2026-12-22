@@ -2,7 +2,10 @@
 
 <p align="center">
   <a href="https://opn-build.github.io/">
-    <img src="https://opn-build.github.io/og-image.png" alt="OpenAlive — Keep your PC alive" width="600" />
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="https://opn-build.github.io/og-image-light.png" />
+      <img src="https://opn-build.github.io/og-image.png" alt="OpenAlive — Keep your PC alive" width="600" />
+    </picture>
   </a>
 </p>
 
@@ -12,7 +15,7 @@
 
 OpenAlive prevents your workstation from going idle by simulating subtle mouse movements and optional keystrokes at configurable intervals — so your status stays green and your screen stays on while you work.
 
-No installation of runtimes required. Single `.exe` — ~4 MB installer, ~6.5 MB installed, ~5–15 MB of RAM at idle.
+No installation of runtimes required. Single `.exe` — 2.2 MB installer, 0.4 MB portable program, about 3 MB of memory in the tray.
 
 ---
 
@@ -24,35 +27,40 @@ Working remotely or in a monitored environment, your PC going to sleep or showin
 
 ## Features
 
-- **Mouse activity simulation** — moves the cursor by a configurable number of pixels and returns it to the exact position, imperceptibly
+- **Mouse activity simulation** — moves the cursor by a configurable number of pixels and returns it to the exact position
+- **Out of your way** — acts only while you are not using the PC, and pauses while the session is locked
 - **Keystroke simulation** — optionally sends a configurable key (e.g. Shift) alongside the mouse movement
-- **Work schedule** — activates only during your configured work hours; pauses automatically outside them
+- **Work schedule** — activates only during your configured work hours, overnight shifts included; pauses automatically outside them
 - **Lunch break** — define a lunch window inside your work hours and OpenAlive pauses itself during it
 - **Manual toggle** — enable or disable at any time regardless of the schedule
-- **System tray** — runs silently in the background with a colored icon that reflects the current state (Active, Inactive, Outside hours, Lunch)
+- **System tray** — runs silently in the background with an icon that reflects the current state (Active, Inactive, Off hours, Lunch)
+- **Light and dark themes** — the one of Windows or the one you choose, sharp on every monitor
 - **Start with Windows** — optional autostart at login, no admin rights required
-- **Minimize to tray** — closing the window keeps OpenAlive running in the background
-- **Start active on open** — skip the manual toggle on launch
+- **Notice of new versions** — optional; it only tells you, and never while the status is Active
 - **8 languages** — English, Español, Português (BR), Français, 日本語, 中文 (简体), 한국어, Kreyòl ayisyen
-- **Single instance guard** — launching a second copy focuses the existing window instead
+- **Single instance guard** — launching a second copy shows the existing window instead
 
 ---
 
 ## Screenshots
 
 <p align="center">
-  <img src="https://opn-build.github.io/images/01-status.jpg" width="320" alt="OpenAlive Status tab — activity toggle and live log" />
-  <img src="https://opn-build.github.io/images/02-schedule.jpg" width="320" alt="OpenAlive Schedule tab — work hours and lunch break configuration" />
-  <img src="https://opn-build.github.io/images/03-settings.jpg" width="320" alt="OpenAlive Settings tab — movement interval, keystroke and language options" />
+  <img src="cpp/captures/window.png" alt="The Status, Schedule, Settings and Support tabs of OpenAlive, in the light and dark themes" />
 </p>
 
 ---
 
 ## Download
 
-Get the latest installer from the [Releases](https://github.com/opn-build/OpenAlive/releases) page.
+**[⬇ Installer — OpenAlive_Setup_v2.0.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Setup_v2.0.0.exe)** (2.2 MB)
 
-Run the installer, launch OpenAlive, and it will appear in your system tray.
+**[⬇ Portable — OpenAlive_Portable_v2.0.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Portable_v2.0.0.zip)** (0.2 MB)
+
+Or browse all versions on the [Releases](https://github.com/opn-build/OpenAlive/releases) page, with the SHA-256 of each file. For Windows 10 and 11, 64-bit.
+
+Run the installer, launch OpenAlive, and it will appear in your system tray. The installer updates an earlier version and keeps its settings. The portable build works the same way: unzip anywhere (including a USB drive), run `OpenAlive.exe`, and it will create its `config.json` right next to itself.
+
+The files are not signed, so Windows SmartScreen may show a warning the first time.
 
 ---
 
@@ -65,7 +73,7 @@ OpenAlive has four tabs:
 | **Status** | Current state, manual on/off toggle, live activity log |
 | **Schedule** | Work hours (start/end) and optional lunch break window |
 | **Settings** | Movement pixels, interval, keystroke, language, startup behavior |
-| ☕ | Support the project |
+| **♥** | Support the project, and the notice of new versions |
 
 The tray icon changes color to show the current state at a glance. Right-clicking it gives you a quick toggle and exit option.
 
@@ -73,28 +81,29 @@ The tray icon changes color to show the current state at a glance. Right-clickin
 
 ## Build
 
-<details>
-<summary>Build from source (Linux / WSL)</summary>
-
-The exe cross-compiles from Linux/WSL — no C toolchain required.
+OpenAlive 2 is written in C++23 with the Windows API, without other libraries. It needs Visual Studio 2026 with the C++ workload.
 
 ```bash
-GOOS=windows GOARCH=amd64 go build -ldflags "-H windowsgui -s -w" \
-  -o build/OpenAlive.exe ./cmd/openalive
+cpp/tools/build.sh     # from WSL: builds and runs the tests
+cpp/tools/package.sh   # also the installer (Inno Setup 6) and the portable zip
 ```
 
-### Tests
-
-```bash
-go test ./...
-go vet ./...
-```
-
-</details>
+More in [cpp/README.md](cpp/README.md). The Go code of the 1.x versions stays in this repository as a reference.
 
 ---
 
 ## Changelog
+
+### v2.0.0
+- Rewritten in C++: a program of 0.4 MB instead of 6.5 MB, with less memory
+- New compact interface with light and dark themes, sharp on every monitor
+- Acts only while you are not using the PC, and pauses while the session is locked
+- The cursor returns to its exact position; Scroll Lock, Num Lock and Caps Lock keep their state
+- Work hours can cross midnight; the default is now 09:00 to 18:00, with lunch from 13:00 to 14:00
+- Optional notice of new versions, at most once a day and never while the status is Active
+- Settings are saved safely, and errors when saving or simulating input are shown
+- Installer in 8 languages, which asks to close a running copy; SHA-256 for each file
+- The tray icon works from the keyboard
 
 ### v1.3.0
 - Fix: program icon embedded again in the compiled binary (`build_release.sh` was missing the `goversioninfo -icon` flag)
@@ -121,7 +130,7 @@ go vet ./...
 
 ## Privacy
 
-OpenAlive runs entirely on your machine. It makes no network requests, sends no telemetry, and stores no personal data. All configuration is saved locally in `%APPDATA%\OpenAlive\config.json`.
+OpenAlive runs entirely on your machine. It sends no telemetry and stores no personal data. The only network request is the optional notice of new versions: when it is on, it asks GitHub for the latest release at most once a day, never while the status is Active, and GitHub sees your IP address and the version of the app. The portable version comes with it off; the installer lets you choose. It never downloads or installs anything. All configuration is saved locally in `config.json`, next to the executable — so a portable copy stays fully self-contained.
 
 ---
 

@@ -13,6 +13,8 @@ struct HostEvents {
     std::function<void(const EngineEvent&)> engine;
     // The clock or the session changed, or the PC resumed: wake the engine.
     std::function<void()> conditions_changed;
+    std::function<void()> update_answered;  // see UpdateCheck
+    std::function<void()> update_due;       // the time of wait_for_update() passed
 };
 
 class HostWindow {
@@ -26,8 +28,12 @@ public:
     HWND handle() const { return window_; }
     Tray& tray() { return *tray_; }
 
+    // Calls update_due once after that time; 0 cancels it.
+    void wait_for_update(UINT ms);
+
     static constexpr UINT kEngineMessage = WM_APP + 1;
     static constexpr UINT kTrayMessage = WM_APP + 2;
+    static constexpr UINT kUpdateMessage = WM_APP + 3;
 
 private:
     static LRESULT CALLBACK procedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam);

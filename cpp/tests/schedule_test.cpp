@@ -20,6 +20,7 @@ using oa::until_status_change;
 
 Settings scheduled() {
     Settings settings;
+    settings.work_start = "08:00";
     settings.schedule_enabled = true;
     return settings;
 }

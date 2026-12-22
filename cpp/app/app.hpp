@@ -2,10 +2,12 @@
 // that changes them. Runs on the thread of the windows.
 #pragma once
 #include "core/settings_store.hpp"
+#include "core/update.hpp"
 #include "platform/host_window.hpp"
 #include "platform/system_clock.hpp"
 #include "platform/timer_thread.hpp"
 #include "platform/ui/main_window.hpp"
+#include "platform/update_check.hpp"
 
 #include <memory>
 
@@ -17,6 +19,7 @@ struct Environment {
     SettingsStorage& storage;
     Autostart& autostart;
     Input& input;
+    Fetch fetch;  // the latest release (ADR 0025)
 };
 
 class App {
@@ -34,6 +37,10 @@ private:
     void refresh();
     void publish();
     void toggle();
+    void toggle_theme();
+    void set_update_check(bool on);
+    void look_for_update();
+    void on_update_answer();
     void hide();
     void close();
     void quit();
@@ -49,8 +56,11 @@ private:
     bool manual_on_;
     SystemClock clock_;         // of this thread
     SystemClock engine_clock_;  // of the timer thread
+    UpdateNotice notice_;
+    std::optional<Status> last_status_;
     std::unique_ptr<MainWindow> window_;
     std::unique_ptr<HostWindow> host_;
+    std::unique_ptr<UpdateCheck> update_check_;
     std::unique_ptr<PostingSink> sink_;
     std::unique_ptr<TimerThread> thread_;
 };

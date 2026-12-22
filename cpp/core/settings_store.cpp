@@ -28,4 +28,13 @@ Result SettingsStore::save(const Settings& settings) {
     return storage_.write(to_json(settings));
 }
 
+bool SettingsStore::take_setup(SettingsStorage& setup) {
+    const auto file = setup.read();
+    if (!file || !*file) return false;
+    Settings settings = load();
+    const Settings before = settings;
+    apply_setup(**file, settings);
+    return settings == before || save(settings).has_value();
+}
+
 }  // namespace oa

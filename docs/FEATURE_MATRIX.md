@@ -89,12 +89,12 @@ executable** (see [baseline.md](baseline.md) for its hash).
 | Y2 | Autostart written or removed on every save of Settings | `main.go:163` | none | Same registry value |
 | Y3 | Settings load, defaults and save | `config` `Defaults`, `Path`, `Load`, `Snapshot`, `Apply`, `Save` | `config_test.go` | Files exchanged both ways |
 | Y4 | Eight languages with fallback to English | `i18n` `Available`, `SetLang`, `Lang`, `T` | `i18n_test.go` | Same string for every key and language |
-| Y5 | No network requests and no telemetry | whole tag | none | No network imports in the executable |
+| Y5 | No network requests and no telemetry (changed by [ADR 0025](adr/0025-new-version-notice.md)) | whole tag | none | No telemetry; no request with the notice off |
 
 ## Distribution
 
 | ID | Feature and exact behavior | Source | Acceptance against v1.3.0 |
 |---|---|---|---|
-| D1 | Per-user installer, no admin rights, Spanish and English wizard, optional desktop icon | `setup.iss` | Installs over v1.3.0 and keeps `config.json` |
+| D1 | Per-user installer, no admin rights, Spanish and English wizard, optional desktop icon (changed by [ADR 0026](adr/0026-installer.md)) | `setup.iss` | Installs over v1.3.0 and keeps `config.json` |
 | D2 | Uninstalling removes the autostart entry | `setup.iss:67` | Same result |
 | D3 | Portable zip with only the executable, which runs from any writable folder | release asset | Runs on a clean Windows 10 with no extra runtime |

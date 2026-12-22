@@ -35,6 +35,9 @@ constexpr Field kFields[] = {
     {"language", &Settings::language},
     {"tray_hint_shown", &Settings::tray_hint_shown},
     {"theme", &Settings::theme},
+    {"update_check", &Settings::update_check},
+    {"update_notified", &Settings::update_notified},
+    {"update_checked", &Settings::update_checked},
 };
 
 // Go ignores case in names, and for that purpose two other characters are also
@@ -132,6 +135,18 @@ std::string to_json(const Settings& settings) {
         std::visit(Writer{settings, out}, field.member);
     }
     return out + "\n}";
+}
+
+void apply_setup(std::string_view json, Settings& settings) {
+    const auto members = json::parse_object(without_bom(json));
+    if (!members) return;
+    for (const auto& [key, value] : *members) {
+        if (key == "language") {
+            if (auto code = value.as_string(); code && find_language(*code)) settings.language = *std::move(code);
+        } else if (key == "update_check") {
+            assign(settings.update_check, value.as_bool());
+        }
+    }
 }
 
 }  // namespace oa

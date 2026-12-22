@@ -8,6 +8,11 @@
 #include <system_error>
 
 namespace oa {
+namespace {
+
+constexpr UINT_PTR kUpdateTimer = 1;
+
+}  // namespace
 
 HostWindow::HostWindow(const wchar_t* class_name, HostEvents events)
     : class_name_(class_name), events_(std::move(events)), taskbar_created_(RegisterWindowMessageW(L"TaskbarCreated")) {
@@ -33,6 +38,13 @@ HostWindow::~HostWindow() {
     WTSUnRegisterSessionNotification(window_);
     DestroyWindow(window_);
     UnregisterClassW(class_name_, GetModuleHandleW(nullptr));
+}
+
+void HostWindow::wait_for_update(UINT ms) {
+    if (ms == 0)
+        KillTimer(window_, kUpdateTimer);
+    else
+        SetTimer(window_, kUpdateTimer, ms, nullptr);
 }
 
 LRESULT CALLBACK HostWindow::procedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
@@ -61,6 +73,21 @@ LRESULT HostWindow::on_message(UINT message, WPARAM wparam, LPARAM lparam) {
         case kTrayMessage:
             if (const TrayCommand command = tray_->handle(lparam); command != TrayCommand::none) events_.command(command);
             return 0;
+        case kUpdateMessage:
+            if (events_.update_answered) events_.update_answered();
+            return 0;
+        case WM_TIMER:
+            if (wparam != kUpdateTimer) break;
+            KillTimer(window_, kUpdateTimer);
+            if (events_.update_due) events_.update_due();
+            return 0;
+        // The tray menu is drawn (ADR 0023).
+        case WM_MEASUREITEM:
+            if (tray_->measure(*reinterpret_cast<MEASUREITEMSTRUCT*>(lparam))) return TRUE;
+            break;
+        case WM_DRAWITEM:
+            if (tray_->draw(*reinterpret_cast<const DRAWITEMSTRUCT*>(lparam))) return TRUE;
+            break;
         case WM_TIMECHANGE:
             events_.conditions_changed();
             return 0;

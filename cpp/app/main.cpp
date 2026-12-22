@@ -26,10 +26,13 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
             return 0;
         }
 
+        oa::ConfigFile setup(oa::path_beside_program(L"setup.json"));
+        if (oa::SettingsStore(file).take_setup(setup)) (void)setup.remove();  // ADR 0026
+
         oa::RunEntry autostart;
         (void)autostart.update_path();  // ADR 0014: nobody asked for it, so errors are not shown
         oa::SystemInput input;
-        oa::App({kHostClass, file, autostart, input}).run();
+        oa::App({kHostClass, file, autostart, input, oa::fetch_latest_release}).run();
         return 0;
     } catch (const std::exception& error) {
         show_message(error.what());

@@ -30,6 +30,9 @@ public:
     Settings load();
     // The first save after loading a damaged file keeps a copy of it (ADR 0012).
     Result save(const Settings& settings);
+    // Saves the choices of the installer (ADR 0026). True if setup.json is not needed
+    // any more; false if it is missing, or must wait for the next start.
+    bool take_setup(SettingsStorage& setup);
 
 private:
     SettingsStorage& storage_;

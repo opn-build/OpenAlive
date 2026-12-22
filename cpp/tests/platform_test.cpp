@@ -6,6 +6,8 @@
 #include "platform/system_input.hpp"
 #include "platform/timer_thread.hpp"
 #include "platform/tray.hpp"
+#include "platform/update_check.hpp"
+#include "core/version.h"
 
 #include <gtest/gtest.h>
 #include <shellapi.h>
@@ -14,6 +16,8 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <memory>
+#include <stdexcept>
 #include <thread>
 
 namespace {
@@ -358,6 +362,124 @@ TEST(HostWindow, PassesOnWhatItReceives) {
 }
 
 // Tray
+
+// ADR 0023: the menu says the status, and what the click on the toggle will do.
+TEST(Tray, SaysTheStatusAndWhatTheToggleDoes) {
+    HostWindow host(L"OpenAliveHostTest", {.command = [](TrayCommand) {}, .engine = [](const EngineEvent&) {},
+                                           .conditions_changed = [] {}});
+    Tray& tray = host.tray();
+    const Theme theme = current_theme(ThemeChoice::light);
+    tray.update(Lang::es, Status::active, theme);
+    EXPECT_EQ(tray.header(), L"OpenAlive \u00b7 Activo");
+    EXPECT_EQ(tray.toggle_label(), L"Desactivar");
+    EXPECT_EQ(tray.tooltip(), L"OpenAlive " OA_VERSION_WSTR L" \u2014 Activo");
+    const HICON active = tray.icon();
+    tray.update(Lang::es, Status::outside_hours, theme);
+    EXPECT_EQ(tray.header(), L"OpenAlive \u00b7 Fuera de horario");
+    EXPECT_EQ(tray.toggle_label(), L"Desactivar");  // it is still on, waiting for the hours
+    const HICON paused = tray.icon();
+    tray.update(Lang::en, Status::manual_off, theme);
+    EXPECT_EQ(tray.toggle_label(), L"Activate");
+    EXPECT_EQ(tray.tooltip(), L"OpenAlive " OA_VERSION_WSTR L" \u2014 Inactive");
+    const HICON off = tray.icon();
+    EXPECT_NE(active, paused);
+    EXPECT_NE(active, off);
+    EXPECT_NE(paused, off);
+    tray.update(Lang::en, Status::lunch, theme);
+    EXPECT_EQ(tray.icon(), paused);
+
+    // Rows of 32 and separators of 9, at least 220 wide, at 96 dpi.
+    MEASUREITEMSTRUCT row{.CtlType = ODT_MENU, .itemID = static_cast<UINT>(TrayCommand::show)};
+    ASSERT_TRUE(tray.measure(row));
+    EXPECT_GE(row.itemWidth, 220u);
+    EXPECT_EQ(row.itemHeight, 32u);
+    MEASUREITEMSTRUCT line{.CtlType = ODT_MENU, .itemID = 11};
+    ASSERT_TRUE(tray.measure(line));
+    EXPECT_EQ(line.itemHeight, 9u);
+}
+
+// ADR 0025
+TEST(Tray, OffersTheNewVersion) {
+    std::vector<TrayCommand> commands;
+    HostWindow host(L"OpenAliveHostTest", {.command = [&](TrayCommand c) { commands.push_back(c); },
+                                           .engine = [](const EngineEvent&) {}, .conditions_changed = [] {}});
+    Tray& tray = host.tray();
+    const auto click = [&] { SendMessageW(host.handle(), HostWindow::kTrayMessage, 1, NIN_BALLOONUSERCLICK); };
+    tray.update(Lang::es, Status::manual_off, current_theme(ThemeChoice::light));
+    EXPECT_EQ(tray.download_label(), L"");
+    EXPECT_FALSE(tray.notify_update());
+    tray.offer("v2.1.0");
+    EXPECT_EQ(tray.download_label(), L"Descargar v2.1.0");
+    click();
+    EXPECT_TRUE(commands.empty());
+    if (tray.is_present() && tray.notify_update()) {
+        click();
+        EXPECT_EQ(commands, std::vector{TrayCommand::download});
+        tray.show_hint();  // a click on this one opens nothing
+        click();
+        EXPECT_EQ(commands.size(), 1u);
+    }
+    tray.offer("");
+    EXPECT_EQ(tray.download_label(), L"");
+}
+
+struct Answers {
+    int count = 0, due = 0;
+    HostWindow host{L"OpenAliveHostTest", {.command = [](TrayCommand) {}, .engine = [](const EngineEvent&) {},
+                                           .conditions_changed = [] {}, .update_answered = [this] { ++count; },
+                                           .update_due = [this] { ++due; }}};
+    void pump(const int& until) {
+        const ULONGLONG end = GetTickCount64() + 5000;
+        for (MSG message; until == 0 && GetTickCount64() < end; Sleep(5))
+            while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) DispatchMessageW(&message);
+    }
+};
+
+TEST(UpdateCheck, PostsTheAnswerOfTheOtherThread) {
+    const DWORD here = GetCurrentThreadId();
+    for (const std::optional<std::string>& body : {std::optional<std::string>{"{}"}, std::optional<std::string>{}}) {
+        Answers answers;
+        std::atomic<bool> elsewhere = false;
+        UpdateCheck check([&] { elsewhere = GetCurrentThreadId() != here; return body; }, answers.host.handle(), HostWindow::kUpdateMessage);
+        ASSERT_TRUE(check.start());
+        answers.pump(answers.count);
+        EXPECT_EQ(answers.count, 1);
+        EXPECT_TRUE(elsewhere);
+        EXPECT_EQ(check.take(), body);
+        EXPECT_FALSE(check.take());
+    }
+    Answers answers;
+    UpdateCheck check([]() -> std::optional<std::string> { throw std::runtime_error("x"); }, answers.host.handle(), HostWindow::kUpdateMessage);
+    ASSERT_TRUE(check.start());
+    answers.pump(answers.count);
+    EXPECT_FALSE(check.take());
+}
+
+TEST(UpdateCheck, DoesNotDelayTheExit) {
+    const std::shared_ptr<void> go(CreateEventW(nullptr, TRUE, FALSE, nullptr), CloseHandle);
+    const std::shared_ptr<void> done(CreateEventW(nullptr, TRUE, FALSE, nullptr), CloseHandle);
+    const ULONGLONG start = GetTickCount64();
+    {
+        Answers answers;
+        UpdateCheck check([go, done]() -> std::optional<std::string> { WaitForSingleObject(go.get(), 5000); SetEvent(done.get()); return "{}"; },
+                          answers.host.handle(), HostWindow::kUpdateMessage);
+        ASSERT_TRUE(check.start());
+    }
+    EXPECT_LT(GetTickCount64() - start, 1000u);
+    SetEvent(go.get());  // it ends without anyone left
+    EXPECT_EQ(WaitForSingleObject(done.get(), 5000), WAIT_OBJECT_0);
+}
+
+TEST(HostWindow, TellsOnceWhenTheUpdateIsDue) {
+    Answers answers;
+    answers.host.wait_for_update(10);
+    answers.pump(answers.due);
+    EXPECT_EQ(answers.due, 1);
+    EXPECT_FALSE(KillTimer(answers.host.handle(), 1));
+    answers.host.wait_for_update(60'000);
+    answers.host.wait_for_update(0);
+    EXPECT_FALSE(KillTimer(answers.host.handle(), 1));
+}
 
 TEST(Tray, MenuOpensAtThePointerOrAtTheIcon) {  // ADR 0015
     const RECT icon{100, 200, 124, 240};

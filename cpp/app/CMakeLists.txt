@@ -1,7 +1,7 @@
 add_library(app STATIC app.cpp)
-# The number is decided with the first release.
-target_compile_definitions(app PUBLIC OPENALIVE_VERSION="dev")
-target_link_libraries(app PUBLIC platform)
+target_link_libraries(app PUBLIC platform delayimp)
+# Loaded only when the user wants the notice of new versions (ADR 0025).
+target_link_options(app PUBLIC /DELAYLOAD:winhttp.dll)
 
 add_executable(openalive WIN32 main.cpp app.rc app.manifest)
 set_target_properties(openalive PROPERTIES OUTPUT_NAME OpenAlive)

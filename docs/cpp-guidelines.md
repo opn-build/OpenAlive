@@ -40,7 +40,8 @@ yet, and must be before use.
 | GDI, native controls | Interface | Chosen in [ADR 0007](adr/0007-native-controls-and-gdi.md) |
 | Direct2D, DirectWrite | none | Rejected in ADR 0007: over the memory goal |
 
-No telemetry, and no network code: v1.3.0 makes no requests.
+No telemetry. The only network code is the optional notice of new versions, with WinHTTP
+([ADR 0025](adr/0025-new-version-notice.md)).
 
 ## Code
 

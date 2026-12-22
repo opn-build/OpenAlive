@@ -1,5 +1,6 @@
 #include "core/presentation.hpp"
 
+#include <algorithm>
 #include <utility>
 
 namespace oa {
@@ -63,15 +64,127 @@ std::string next_event_text(Lang lang, const NextEvent& event) {
     return "\u2014";
 }
 
+std::string legend(Lang lang, StringKey label, const std::string& start, const std::string& end) {
+    return std::string(text(lang, label)) + " " + start + "\u2013" + end;
+}
+
 std::string schedule_summary(Lang lang, const Settings& settings) {
     if (!settings.schedule_enabled) return {};
-    const auto range = [&](StringKey label, const std::string& start, const std::string& end) {
-        return std::string(text(lang, label)) + " " + start + "\u2013" + end;
-    };
-    std::string summary = range("sched.label_work", settings.work_start, settings.work_end);
+    std::string summary = legend(lang, "sched.label_work", settings.work_start, settings.work_end);
     if (settings.lunch_enabled)
-        summary += " \u00b7 " + range("sched.label_lunch", settings.lunch_start, settings.lunch_end);
+        summary += " \u00b7 " + legend(lang, "sched.label_lunch", settings.lunch_start, settings.lunch_end);
     return summary;
+}
+
+StatusLook look_of(Status status) {
+    switch (status) {
+        case Status::active:
+            return {Tone::green, "status.title.active"};
+        case Status::outside_hours:
+            return {Tone::orange, "status.title.outside_hours"};
+        case Status::lunch:
+            return {Tone::orange, "status.title.lunch"};
+        case Status::manual_off:
+            break;
+    }
+    return {Tone::red, "status.title.manual_off"};
+}
+
+Glyph glyph_of(Status status, const Settings& settings, int minute_of_day) {
+    if (status == Status::active) return Glyph::pulse;
+    if (status != Status::outside_hours) return Glyph::flat;
+    const auto start = parse_time(settings.work_start);
+    const auto end = parse_time(settings.work_end);
+    if (!start || !end) return Glyph::sunset;
+    // The day splits at midnight; a night shift, at the middle of the time off.
+    if (*start < *end) return minute_of_day < *start ? Glyph::sunrise : Glyph::sunset;
+    constexpr int day = 24 * 60;
+    const int since_end = ((minute_of_day - *end) % day + day) % day;
+    const int until_start = ((*start - minute_of_day) % day + day) % day;
+    return since_end < until_start ? Glyph::sunset : Glyph::sunrise;
+}
+
+EventView event_view(Lang lang, const NextEvent& event) {
+    using Kind = NextEvent::Kind;
+    StringKey title = "event.work_starts";
+    switch (event.kind) {
+        case Kind::work_starts:
+            break;
+        case Kind::work_ends:
+            title = "event.work_ends";
+            break;
+        case Kind::lunch_starts:
+            title = "event.lunch_starts";
+            break;
+        case Kind::lunch_ends:
+            title = "event.lunch_ends";
+            break;
+        case Kind::switched_off:
+            return {std::string(text(lang, "event.none")), std::string(text(lang, "status.chip_manual_off"))};
+        case Kind::no_schedule:
+        case Kind::unknown:
+            return {next_event_text(lang, event), ""};
+    }
+    return {std::string(text(lang, title)), time_left(lang, "status.chip", "status.chip_m", event.minutes)};
+}
+
+std::optional<DayBar> day_bar(const Settings& settings, int minute_of_day) {
+    if (!settings.schedule_enabled) return std::nullopt;
+    const auto start = parse_time(settings.work_start);
+    const auto end = parse_time(settings.work_end);
+    if (!start || !end || *end <= *start) return std::nullopt;  // an end before the start is overnight
+    const double length = *end - *start;
+    const auto fraction = [&](int minute) { return std::clamp((minute - *start) / length, 0.0, 1.0); };
+
+    DayBar bar{fraction(minute_of_day), std::nullopt, std::nullopt};
+    if (minute_of_day >= *start && minute_of_day <= *end) bar.now = bar.progress;
+    if (settings.lunch_enabled) {
+        const auto lunch_start = parse_time(settings.lunch_start);
+        const auto lunch_end = parse_time(settings.lunch_end);
+        if (lunch_start && lunch_end && *lunch_start < *lunch_end) {
+            const double from = fraction(*lunch_start);
+            const double to = fraction(*lunch_end);
+            if (from < to) bar.lunch = {from, to};
+        }
+    }
+    return bar;
+}
+
+LogLine split_log(std::string_view line) {
+    const auto close = line.find("] ");
+    if (!line.starts_with('[') || close == std::string_view::npos) return {"", std::string(line)};
+    return {std::string(line.substr(0, close + 1)), std::string(line.substr(close + 2))};
+}
+
+LinkedText split_link(std::string_view html) {
+    // A break after Chinese or Japanese joins the lines, which have no spaces; any other
+    // becomes one. Korean has spaces.
+    std::string flat;
+    char32_t last = 0;
+    for (std::size_t i = 0; i < html.size(); ++i) {
+        const auto byte = static_cast<unsigned char>(html[i]);
+        if (byte == '\n') {
+            const bool joined = (last >= 0x3000 && last <= 0x9FFF) || (last >= 0xFF00 && last <= 0xFFEF);
+            if (!joined) flat += ' ';
+            continue;
+        }
+        flat += html[i];
+        if (byte < 0x80)
+            last = byte;
+        else if (byte >= 0xE0 && byte < 0xF0 && i + 2 < html.size())  // three bytes, as all of these
+            last = (byte & 0x0Fu) << 12 | (static_cast<unsigned char>(html[i + 1]) & 0x3Fu) << 6 |
+                   (static_cast<unsigned char>(html[i + 2]) & 0x3Fu);
+        else if (byte >= 0xC0)
+            last = 0x80;  // another letter, whose value does not matter here
+    }
+    const std::string_view all = flat;
+    constexpr std::string_view open = "<a href=\"";
+    const auto start = all.find(open);
+    const auto url_end = start == all.npos ? all.npos : all.find("\">", start + open.size());
+    const auto close = url_end == all.npos ? all.npos : all.find("</a>", url_end);
+    if (close == all.npos) return {flat, "", "", ""};
+    return {std::string(all.substr(0, start)), std::string(all.substr(url_end + 2, close - url_end - 2)),
+            std::string(all.substr(start + open.size(), url_end - start - open.size())), std::string(all.substr(close + 4))};
 }
 
 bool should_show_tray_hint(const Settings& settings, Status status) {

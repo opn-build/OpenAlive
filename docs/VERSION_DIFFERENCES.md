@@ -13,7 +13,9 @@ Compared: tag `v1.3.0` (`82b4ad6`) and the development branch
 [ADR 0003](adr/0003-pause-while-session-is-locked.md); PD-03,
 [ADR 0004](adr/0004-restore-exact-cursor-position.md); PD-04,
 [ADR 0005](adr/0005-keep-lock-key-state.md); PD-05,
-[ADR 0006](adr/0006-report-input-failures.md). The pause log line, the shorter key
+[ADR 0006](adr/0006-report-input-failures.md); the new-version notice,
+[ADR 0025](adr/0025-new-version-notice.md); the languages of the installer and the check of a
+running copy, [ADR 0026](adr/0026-installer.md). The pause log line, the shorter key
 list and the new default key of v1.4.0 are not included.
 
 ## Behavior
