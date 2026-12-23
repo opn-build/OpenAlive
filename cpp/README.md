@@ -62,32 +62,39 @@ scaling are only simulated.
 
 Results with real input, on one PC with Windows 11: the cursor returns to the exact
 position, lock keys keep their state, and the engine is not delayed by its own
-input. A move of 1 px sometimes does not move the cursor (1 of 4 tries), while 2 px
-or more always did. Pointer acceleration, which was on, is the likely reason.
-v1.3.0 also sends relative moves, so it should do the same.
+input. Since 2.1.0 the pointer moves the exact distance of the setting, whatever its
+speed and acceleration in Windows ([ADR 0030](../docs/adr/0030-exact-pointer-distance.md)):
+33 of 33 moves, from 1 to 500 px, on two monitors. v1.3.0 and v2.0.0 send relative
+moves, which Windows changes with those two settings.
 
 Known limit of ADR 0006: Windows does not say when it blocks input to a program that
 runs as administrator, so that case is still logged as done.
 
 ## Memory and CPU
 
-Both measured in the same session, with the activity off and the method of
-[baseline.md](../docs/baseline.md). Windows 11, 96 DPI.
+The published v1.3.0 and v2.0.0 executables, measured in turns in the same session,
+with the activity off and the method of [baseline.md](../docs/baseline.md). Medians of
+three runs. Windows 11, 96 DPI, 2026-12-22.
 
-| | v1.3.0 | C++ | Goal |
+| | v1.3.0 | v2.0.0 | Goal |
 |---|---|---|---|
-| Tray: private memory | 19.07 MB | 2.56 MB | 9.5 MB |
-| Tray: private working set | 7.19 MB | 1.93 MB | 3.6 MB |
-| Visible: private memory | 19.02 MB | 2.50 MB | |
-| Visible: private working set | 7.16 MB | 1.89 MB | |
-| Tray: CPU | 0.483 M cycles/s | 0.084 M cycles/s | 0.405 |
-| Visible: CPU | 0.498 M cycles/s | 0.026 M cycles/s | |
-| First launch | 583 ms | 253 ms | 660 ms |
-| Next launches | 182 and 167 ms | 141 and 143 ms | 165 ms |
-| Executable | 6.74 MB | 0.30 MB | 1.5 MB |
+| Tray: private memory | 19.16 MB | 2.64 MB | 9.5 MB |
+| Tray: private working set | 7.19 MB | 1.89 MB | 3.6 MB |
+| Visible: private memory | 19.09 MB | 2.58 MB | |
+| Visible: private working set | 7.16 MB | 1.85 MB | |
+| Tray: CPU | 0.172 M cycles/s | 0.020 M cycles/s | 0.405 |
+| Visible: CPU | 0.612 M cycles/s | 1.423 M cycles/s | |
+| Tray: threads | 12 | 7 | |
+| Tray: handles | 274 | 211 | |
+| First launch | 705 ms | 247 ms | 660 ms |
+| Next launches | 172 ms | 159 ms | 165 ms |
+| Executable | 6.74 MB | 0.39 MB | 1.5 MB |
 
-Memory and size of the C++ build were measured again after adding the choice of theme;
-the rest did not change beyond the variation between runs.
+- With the window visible on the Status tab, v2.0.0 uses more CPU than v1.3.0: the
+  console cursor blinks (ADR 0023). It ranged from 0.81 to 2.38 M cycles/s. Hidden in
+  the tray that timer does not run.
+- The next launches overlap (153 to 227 ms against 127 to 211 ms), so the difference
+  is within the noise.
 
 ## Size
 

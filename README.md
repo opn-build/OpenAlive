@@ -9,13 +9,13 @@
   </a>
 </p>
 
-> Keep your PC active. Automatically.
+> Keeps your PC active while you work.
 
 **[Website](https://opn-build.github.io/) · [Download](https://github.com/opn-build/OpenAlive/releases) · [License](LICENSE)**
 
-OpenAlive prevents your workstation from going idle by simulating subtle mouse movements and optional keystrokes at configurable intervals — so your status stays green and your screen stays on while you work.
+OpenAlive stops your PC from going idle. It makes small mouse movements at the interval you set, and can also press a key you choose. Your status stays green and your screen stays on while you work.
 
-**Tiny by design.** A single native program, with nothing else to install.
+It's a single native program, with nothing else to install.
 
 | Portable (.zip) | Installer | Program on disk | Memory in the tray |
 |:---:|:---:|:---:|:---:|
@@ -25,13 +25,15 @@ OpenAlive prevents your workstation from going idle by simulating subtle mouse m
 
 ## Why OpenAlive?
 
-Working remotely or in a monitored environment, your PC going to sleep or showing "Away" on Teams/Slack breaks your workflow. OpenAlive keeps Windows 10 and Windows 11 awake without requiring admin rights, installing drivers, or using physical mouse jigglers. It runs silently in the system tray, respects your work schedule, and collects zero telemetry.
+If you work remotely, it's annoying when your PC goes to sleep or Teams/Slack shows you as "Away". OpenAlive keeps Windows 10 and Windows 11 awake. It doesn't need admin rights, drivers or a physical mouse jiggler. It sits in the system tray, follows your work schedule and has no telemetry.
+
+Follow the rules of your workplace about locking your PC.
 
 ---
 
 ## Features
 
-- **Keeps your PC awake** — moves the mouse a few pixels and puts it back; can also press a key
+- **Keeps your PC awake** — moves the mouse the distance you set and puts it back; can also press a key
 - **Stays out of your way** — waits while you're using the PC or the session is locked
 - **Follows your schedule** — work hours, night shifts and lunch break
 - **Lives in the tray** — the icon color shows the state, and you can turn it on or off at any time
@@ -104,6 +106,10 @@ More in [cpp/README.md](cpp/README.md).
 | Installer | 3.7 MB | 2.2 MB | 42% |
 | Program on disk | 6.7 MB | 378 KB | 95% |
 | Memory in the tray | 19 MB | ~3 MB | 86% |
+| CPU in the tray, idle (million cycles/s) | 0.17 | 0.02 | 88% |
+| Threads in the tray | 12 | 7 | 42% |
+| Handles in the tray | 274 | 211 | 23% |
+| Time to open | ~170 ms | ~160 ms | Similar |
 
 - New compact window with a light and a dark theme, sharp on every monitor
 - It waits while you're using the PC, and while the session is locked

@@ -46,17 +46,18 @@ Add-AppxPackage -Register cpp\build\store\AppxManifest.xml
 
 **Description**
 
-> OpenAlive keeps your Windows session active while you are away from the keyboard. It
-> moves the pointer a short distance, or presses a key you choose, at the interval you
-> set.
+> OpenAlive keeps your Windows session active while you are away from the keyboard. At the
+> interval you set, it moves the pointer a short distance. It can also press a key you
+> choose.
 >
-> - Work hours and a lunch break: outside of them it does nothing
-> - It waits while you are using the PC, and while the session is locked
-> - Light and dark themes, and 8 languages
-> - Small: about 3 MB of memory in the tray
+> - You can set work hours and a lunch break. It does nothing outside those hours or
+>   during lunch
+> - It waits while you are using the PC or the session is locked
+> - Light and dark themes, 8 languages
+> - Uses about 3 MB of memory in the tray
 > - No accounts, ads or telemetry
 >
-> Free and open source, under the GPL v3. Follow the rules of your workplace about
+> Free and open source (GPL v3). Follow the rules of your workplace about
 > locking your PC.
 
 **Privacy policy:** `PRIVACY.md`, at a public address.
