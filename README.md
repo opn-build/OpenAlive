@@ -19,7 +19,7 @@ It's a single native program, with nothing else to install.
 
 | Portable (.zip) | Installer | Program on disk | Memory in the tray |
 |:---:|:---:|:---:|:---:|
-| **200 KB** | **2.2 MB** | **378 KB** | **~3 MB** |
+| **205 KB** | **2.2 MB** | **387 KB** | **~3 MB** |
 
 ---
 
@@ -54,9 +54,9 @@ Follow the rules of your workplace about locking your PC.
 
 ## Download
 
-**[⬇ Installer — OpenAlive_Setup_v2.0.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Setup_v2.0.0.exe)** (2.2 MB)
+**[⬇ Installer — OpenAlive_Setup_v2.1.0.exe](https://github.com/opn-build/OpenAlive/releases/download/v2.1.0/OpenAlive_Setup_v2.1.0.exe)** (2.2 MB)
 
-**[⬇ Portable — OpenAlive_Portable_v2.0.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v2.0.0/OpenAlive_Portable_v2.0.0.zip)** (200 KB)
+**[⬇ Portable — OpenAlive_Portable_v2.1.0.zip](https://github.com/opn-build/OpenAlive/releases/download/v2.1.0/OpenAlive_Portable_v2.1.0.zip)** (205 KB)
 
 Or browse all versions on the [Releases](https://github.com/opn-build/OpenAlive/releases) page, with the SHA-256 of each file. For Windows 10 and 11, 64-bit.
 
@@ -95,6 +95,10 @@ More in [cpp/README.md](cpp/README.md).
 ---
 
 ## Changelog
+
+### v2.1.0
+- The pointer moves the exact distance you set, whatever its speed and acceleration in Windows. With a fast pointer it moves less than before
+- If Windows rejects the change to start with Windows, the box goes back to how it was
 
 ### v2.0.0
 
